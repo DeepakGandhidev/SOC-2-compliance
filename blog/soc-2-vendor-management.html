@@ -1,0 +1,460 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#f4f6f9" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0b1018" media="(prefers-color-scheme: dark)">
+<title>SOC 2 Vendor and Subprocessor Management, Explained</title>
+<meta name="description" content="What SOC 2 asks of your vendors, how to build a subprocessor list that matches your privacy policy, what to read in a vendor's report, and what to do without one.">
+<link rel="preload" href="/assets/fonts/public-sans.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/newsreader.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/style.css?v=478da6c7">
+<link rel="icon" href="/assets/favicon.png" type="image/png">
+<link rel="apple-touch-icon" href="/assets/favicon.png">
+<link rel="canonical" href="https://soc-2-compliance.vercel.app/blog/soc-2-vendor-management">
+<meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1">
+<link rel="alternate" hreflang="en" href="https://soc-2-compliance.vercel.app/blog/soc-2-vendor-management">
+<link rel="alternate" hreflang="x-default" href="https://soc-2-compliance.vercel.app/blog/soc-2-vendor-management">
+<meta name="author" content="Deepak Gandhi">
+<meta property="og:title" content="SOC 2 Vendor and Subprocessor Management, Explained">
+<meta property="og:description" content="What SOC 2 asks of your vendors, how to build a subprocessor list that matches your privacy policy, what to read in a vendor's report, and what to do without one.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://soc-2-compliance.vercel.app/blog/soc-2-vendor-management">
+<meta property="og:site_name" content="SOC2Starter">
+<meta property="article:published_time" content="2026-11-07T00:00:00+00:00">
+<meta property="article:modified_time" content="2026-11-07T00:00:00+00:00">
+<meta property="article:author" content="Deepak Gandhi">
+<meta property="article:section" content="Readiness">
+<meta property="article:tag" content="SOC 2">
+<meta property="og:image" content="https://soc-2-compliance.vercel.app/assets/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://soc-2-compliance.vercel.app/assets/og-image.png">
+</head>
+<body>
+<header class="site">
+  <div class="wrap">
+    <a class="brand" href="/"><span class="mark">S2</span> SOC2Starter</a>
+    <nav class="site">
+      <a href="/features">Features</a>
+      <a href="/pricing">Pricing</a>
+      <a href="/blog" aria-current="page">Blog</a>
+      <a href="/about">About</a>
+      <a href="/contact">Contact</a>
+      <a href="/app/auth/login">Sign in</a>
+      <a class="btn btn-primary" href="/app/auth/signup" style="padding:9px 16px">Start free trial</a>
+    </nav>
+  </div>
+</header>
+
+<article class="article">
+  <div class="wrap">
+    <p class="crumbs"><a href="/">Home</a> &rsaquo; <a href="/blog">Guides</a> &rsaquo; Vendor management</p>
+    <h1>SOC 2 vendor and subprocessor management</h1>
+    <p class="post-meta">Updated 2026-11-07 &middot; 8 min read &middot; by Deepak Gandhi, who builds
+    <a href="/features">SOC2Starter</a></p>
+
+    <div class="answer">
+      <span class="label">The short answer</span>
+      <p>SOC 2 asks you to identify the vendors that touch your system, assess the risk each one poses, and review them on a schedule &mdash; that is <strong>CC9.2</strong>. In practice it means a vendor inventory with a risk tier and an owner for each vendor, your critical vendors' own SOC 2 or ISO 27001 reports collected and actually read once a year, and a <strong>subprocessor list that matches your public privacy policy exactly</strong>. Enterprise reviewers cross-check those documents, and a mismatch is one of the quickest ways to lose their trust. You do not need to send a questionnaire to every tool you pay for.</p>
+    </div>
+
+    <nav class="toc" aria-label="On this page">
+      <p class="toc-title">On this page</p>
+      <ol>
+        <li><a href="#what-counts-as-a-vendor-in-scope">What counts as a vendor in scope</a></li>
+        <li><a href="#building-the-subprocessor-list">Building the subprocessor list</a></li>
+        <li><a href="#why-it-must-match-your-privacy-policy">Why it must match your privacy policy</a></li>
+        <li><a href="#reviewing-a-vendor-without-a-questionnaire">Reviewing a vendor without a questionnaire</a></li>
+        <li><a href="#collecting-their-soc-2-reports">Collecting their SOC 2 reports</a></li>
+        <li><a href="#annual-review-cadence">Annual review cadence</a></li>
+        <li><a href="#what-to-do-about-vendors-with-no-report">What to do about vendors with no report</a></li>
+        <li><a href="#questions-people-ask">Questions people ask</a></li>
+      </ol>
+    </nav>
+
+    <h2 id="what-counts-as-a-vendor-in-scope">What counts as a vendor in scope</h2>
+    <p>Not every company you pay. A vendor is in scope when it can affect the security of the system described in your report, which in practice means one of three things: it <strong>stores or processes customer data</strong>, it has <strong>access to your production environment or code</strong>, or your service <strong>would fail without it</strong>.</p>
+    <p>For a typical SaaS startup that is a short list: the cloud provider, the database host if it is separate, the identity provider, source control and CI, the email delivery service, the logging and error-tracking tools that receive production data, the support desk, and any AI or analytics service that sees customer content. The office coffee subscription is not in scope. Neither, usually, is the design tool &mdash; unless customer data ends up in it.</p>
+    <p>Two kinds need particular attention. <strong>Subprocessors</strong> are vendors that process your customers' personal data on your behalf; they matter for contracts and privacy law as well as for SOC 2. <strong>Subservice organisations</strong> are vendors whose own controls your system relies on &mdash; your cloud provider is the classic case &mdash; and they are named in your SOC 2 report itself.</p>
+
+    <h2 id="building-the-subprocessor-list">Building the subprocessor list</h2>
+    <p>Start from money and from data, because each finds what the other misses. Export a year of card and bank transactions and list every software vendor. Then trace where customer data actually goes: from the signup form to the database, the backups, the logs, the support tickets and the outgoing email. Anything that appears in the data trace belongs on the list whether you pay for it or not &mdash; free tiers process data too.</p>
+    <p>For each vendor in scope, record:</p>
+    <div class="table-wrap">
+    <table>
+      <thead><tr><th>Field</th><th>Why it is there</th></tr></thead>
+      <tbody>
+        <tr><td>Vendor and service</td><td>Name the product, not just the company; one company can be several vendors</td></tr>
+        <tr><td>Data it handles</td><td>Customer personal data, customer content, internal only, or none</td></tr>
+        <tr><td>Risk tier</td><td>Critical, important or low &mdash; it decides how much review the vendor gets</td></tr>
+        <tr><td>Owner</td><td>The person who answers for the relationship and does the review</td></tr>
+        <tr><td>Assurance held</td><td>SOC 2 Type 2, ISO 27001 or neither, with the report date</td></tr>
+        <tr><td>Data location</td><td>The region, because customers and your privacy policy both ask</td></tr>
+        <tr><td>Last reviewed</td><td>The date, with a link to the review notes</td></tr>
+      </tbody>
+    </table>
+    </div>
+    <p>Three tiers is enough. <strong>Critical</strong>: holds customer data or has production access. <strong>Important</strong>: holds confidential internal data, or an outage would genuinely hurt. <strong>Low</strong>: neither. Tiering is what keeps the exercise proportionate.</p>
+
+    <h2 id="why-it-must-match-your-privacy-policy">Why it must match your privacy policy</h2>
+    <p>Your public privacy policy or subprocessor page names the companies that handle customer personal data. Your vendor inventory and your SOC 2 report describe the vendors in your system. An enterprise security reviewer reads all of them, and contradictions are exactly what they are looking for.</p>
+    <p>The usual mismatches are mundane: a session-replay tool added by marketing that records logged-in screens; an AI provider swapped last quarter without updating the policy; an email service listed in the policy that was replaced a year ago; a region stated as the EU while backups replicate somewhere else. None of these is a security failure in itself. Each one tells the reviewer that your documents are not maintained, which undermines every other answer you have given them.</p>
+    <p>Make the update part of adopting a vendor, not part of the annual review: no new subprocessor goes live until the inventory and the public list both say so. If your contracts promise customers advance notice of new subprocessors &mdash; many data processing agreements do &mdash; that notice has to go out before the switch, too.</p>
+
+    <h2 id="reviewing-a-vendor-without-a-questionnaire">Reviewing a vendor without a questionnaire</h2>
+    <p>The reflex is to send every vendor a two-hundred-question security questionnaire. Large vendors will not fill it in, and it would tell you little if they did. For most vendors, a review means reading what they already publish and writing down your conclusion.</p>
+    <p>For a critical vendor, the review covers:</p>
+    <ul>
+      <li><strong>Their assurance report</strong> &mdash; a current SOC 2 Type 2 report or <a href="/blog/soc-2-vs-iso-27001">ISO 27001 certificate</a>, read rather than filed.</li>
+      <li><strong>Their contract terms</strong>: a data processing agreement, a breach notification commitment, and what happens to your data when you leave.</li>
+      <li><strong>How you have configured them.</strong> SSO and MFA enforced, the minimum data sent, admin access limited to the people who need it. A secure vendor configured badly is your risk, not theirs.</li>
+      <li><strong>What changed since last time</strong>: a breach they disclosed, an acquisition, a new data location.</li>
+    </ul>
+    <p>Write a short note per vendor: the date, the reviewer, what you looked at, any concerns, and a decision &mdash; continue, continue with conditions, or replace. Important vendors get a lighter version. Low-tier vendors need to be on the inventory and little else.</p>
+
+    <h2 id="collecting-their-soc-2-reports">Collecting their SOC 2 reports</h2>
+    <p>Most established vendors share their SOC 2 report through a trust centre, usually behind an NDA click-through. Download it, but do not stop at the opinion. Three parts are worth ten minutes each:</p>
+    <ul>
+      <li><strong>The period and the opinion.</strong> Check the report is recent and the opinion unqualified. If the period ended months ago, ask for a <a href="/blog/soc-2-bridge-letter">bridge letter</a> covering the gap.</li>
+      <li><strong>The exceptions.</strong> The testing section lists the tests that found deviations. Most are minor; note any that touch the service you actually use.</li>
+      <li><strong>The complementary user entity controls.</strong> The part almost everyone skips. It lists the controls the vendor assumes <em>you</em> operate &mdash; managing your own users, enforcing MFA on your accounts, protecting your API keys. Your auditor may ask how you meet them for your critical vendors, so map each one to something you actually do.</li>
+    </ul>
+    <p>Your cloud provider is normally treated as a subservice organisation using the <strong>carve-out method</strong>: its controls are excluded from your report, and your report says so. Carve-out does not mean ignore. You are still expected to monitor it, and reading its SOC 2 report each year is how that is usually evidenced.</p>
+
+    <h2 id="annual-review-cadence">Annual review cadence</h2>
+    <p>Annually for critical vendors is the standard commitment and what most auditors expect, with the inventory itself kept current as vendors come and go. Pick a month &mdash; ideally early in your observation window &mdash; and review every critical vendor in one sitting. At most startups that is fewer than fifteen vendors and a single day's work.</p>
+    <p>Two events should trigger a review outside the cycle. <strong>Adopting a new critical vendor</strong> deserves the same review before it touches any data. <strong>A vendor incident</strong> &mdash; a disclosed breach or a major outage &mdash; deserves a note of what you checked and what you decided, and probably a row in your <a href="/blog/soc-2-risk-assessment">risk assessment</a>.</p>
+    <p>Leaving a vendor matters as much as joining one. Revoke its access, rotate any credentials it held, request deletion of your data and keep the confirmation, and update the inventory and the privacy policy on the same day.</p>
+
+    <h2 id="what-to-do-about-vendors-with-no-report">What to do about vendors with no report</h2>
+    <p>Plenty of well-run vendors have no SOC 2 report, especially small or early-stage ones. That is not automatically disqualifying, but it moves the burden to you to show you thought about it.</p>
+    <ul>
+      <li><strong>Look for other assurance.</strong> ISO 27001, a recent penetration test summary, a published security page, or a completed standard questionnaire such as the CAIQ or SIG Lite.</li>
+      <li><strong>Ask a few pointed questions</strong> rather than many: do they encrypt data at rest, enforce MFA for their own staff, commit to telling you about breaches, and delete data on request?</li>
+      <li><strong>Reduce what they hold.</strong> Send the minimum data, pseudonymise where you can, and limit which of your people can connect to it.</li>
+      <li><strong>Record the decision.</strong> A short, signed risk acceptance that names the vendor, the gap, the compensating measures and a date to revisit it.</li>
+    </ul>
+    <p>What an auditor will not accept is a critical vendor with no report, no review and no recorded decision. The missing report is rarely the problem; the missing decision is.</p>
+
+<h2 id="questions-people-ask">Questions people ask</h2>
+<h3 id="what-vendors-are-in-scope-for-soc-2">What vendors are in scope for SOC 2?</h3>
+<p>Vendors that store or process customer data, have access to your production environment or code, or whose failure would take your service down. For a typical SaaS startup that means the cloud provider, identity provider, source control, email delivery, the logging and error-tracking tools that receive production data, support tooling and any AI service that sees customer content. Vendors with no data access and no operational dependency are generally out of scope.</p>
+<h3 id="do-we-need-our-vendors-soc-2-reports">Do we need our vendors' SOC 2 reports?</h3>
+<p>For critical vendors, collecting and reviewing a current SOC 2 Type 2 report or ISO 27001 certificate each year is the normal way to show you monitor them, and it is what auditors expect to see. Read the exceptions and the complementary user entity controls rather than just filing the document, because those controls are the ones the vendor relies on you to operate.</p>
+<h3 id="how-often-must-vendors-be-reviewed">How often must vendors be reviewed?</h3>
+<p>Annually for critical vendors is the standard commitment, plus a review before adopting any new critical vendor and after a vendor discloses a breach or major outage. Lower-risk vendors can have lighter checks. SOC 2 does not fix the frequency; your vendor management policy does, and the report tests what that policy says.</p>
+<h3 id="what-if-a-critical-vendor-has-no-soc-2-report">What if a critical vendor has no SOC 2 report?</h3>
+<p>Gather whatever assurance they do have, such as ISO 27001, a penetration test summary or a completed standard questionnaire, reduce the data you send them, and record a signed risk acceptance naming the gap and the compensating measures. A vendor without a report can be acceptable; a critical vendor without a report and without a documented decision is not.</p>
+<h3 id="does-the-subprocessor-list-have-to-be-public">Does the subprocessor list have to be public?</h3>
+<p>SOC 2 does not require it. Data protection law such as the GDPR does require processors to have their customers' authorisation before engaging subprocessors, and most B2B SaaS companies meet that by publishing the list and committing to notice of changes. If you publish one, it must match your vendor inventory and your SOC 2 report exactly, because enterprise reviewers cross-check them.</p>
+
+    <div class="callout">
+      <p><strong>See this against your own company.</strong> SOC2Starter turns 19 questions
+      into a personalised list of what you are missing, drafts the policies, and files the
+      evidence against the requirement it proves. Fourteen days free, no card.</p>
+      <p><a class="btn btn-primary" href="/app/auth/signup">Start free</a>
+      <a href="/features" style="margin-left:12px">See everything it does &rarr;</a></p>
+    </div>
+
+    <div class="next-up">
+      <h2 id="read-next">Read next</h2>
+      <ul>
+      <li><a href="/blog/soc-2-readiness-checklist">A SOC 2 readiness checklist for a 10-person startup</a></li>
+      <li><a href="/blog/soc-2-type-1-vs-type-2">SOC 2 Type 1 vs Type 2: which one do you actually need?</a></li>
+      <li><a href="/blog/soc-2-cost-for-startups">What SOC 2 really costs a startup</a></li>      <li><a href="/blog/soc-2-penetration-test">Do you need a penetration test for SOC 2?</a></li>      <li><a href="/blog/soc-2-choosing-an-auditor">How to choose a SOC 2 auditor</a></li>
+
+
+      </ul>
+    </div>
+  </div>
+</article>
+
+<footer class="site">
+  <div class="wrap">
+    <div class="cols">
+      <div>
+        <h2 class="foot-h">SOC2Starter</h2>
+        <p style="color:#7C8698;max-width:26ch;margin:0">SOC 2 readiness and evidence management for 5&ndash;50 person startups.</p>
+      </div>
+      <div>
+        <h2 class="foot-h">Product</h2>
+        <ul>
+          <li><a href="/">Overview</a></li>
+          <li><a href="/features">Features</a></li>
+          <li><a href="/pricing">Pricing</a></li>
+          <li><a href="/about">About us</a></li>
+          <li><a href="/contact">Contact us</a></li>
+          <li><a href="/app/auth/login">Sign in</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2 class="foot-h">Learn</h2>
+        <ul>
+          <li><a href="/blog">All guides</a></li>
+          <li><a href="/blog/soc-2-evidence-checklist">Evidence checklist</a></li>
+          <li><a href="/blog/soc-2-cost-for-startups">What SOC 2 costs</a></li>
+          <li><a href="/blog/soc-2-type-1-vs-type-2">Type 1 vs Type 2</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2 class="foot-h">Legal</h2>
+        <ul>
+          <li><a href="/terms">Terms of service</a></li>
+          <li><a href="/privacy">Privacy policy</a></li>
+          <li><a href="/refund">Refund policy</a></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="next-up">
+      <h2 id="read-next">Read next</h2>
+      <ul>
+      <li><a href="/blog/soc-2-risk-assessment">How to run a SOC 2 risk assessment</a></li>
+      <li><a href="/blog/soc-2-bridge-letter">SOC 2 bridge letters, explained</a></li>
+      <li><a href="/blog/soc-2-security-questionnaire">How to answer an enterprise security questionnaire</a></li>
+      <li><a href="/blog/soc-2-incident-response-plan">The SOC 2 incident response plan, and testing it</a></li>
+      <li><a href="/blog/soc-2-evidence-checklist">What evidence a SOC 2 auditor actually asks for</a></li>
+      </ul>
+    </div>
+  </div>
+</article>
+
+<footer class="site">
+  <div class="wrap">
+    <div class="cols">
+      <div>
+        <h2 class="foot-h">SOC2Starter</h2>
+        <p style="color:#7C8698;max-width:26ch;margin:0">SOC 2 readiness and evidence management for 5&ndash;50 person startups.</p>
+      </div>
+      <div>
+        <h2 class="foot-h">Product</h2>
+        <ul>
+          <li><a href="/">Overview</a></li>
+          <li><a href="/features">Features</a></li>
+          <li><a href="/pricing">Pricing</a></li>
+          <li><a href="/about">About us</a></li>
+          <li><a href="/contact">Contact us</a></li>
+          <li><a href="/app/auth/login">Sign in</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2 class="foot-h">Learn</h2>
+        <ul>
+          <li><a href="/blog">All guides</a></li>
+          <li><a href="/blog/soc-2-evidence-checklist">Evidence checklist</a></li>
+          <li><a href="/blog/soc-2-cost-for-startups">What SOC 2 costs</a></li>
+          <li><a href="/blog/soc-2-type-1-vs-type-2">Type 1 vs Type 2</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2 class="foot-h">Legal</h2>
+        <ul>
+          <li><a href="/terms">Terms of service</a></li>
+          <li><a href="/privacy">Privacy policy</a></li>
+          <li><a href="/refund">Refund policy</a></li>
+        </ul>
+      </div>
+    </div>
+    <p class="fine">
+      &copy; <span id="yr">2026</span> Deepak Gandhi (trading as SOC2Starter). All rights reserved.
+      SOC2Starter helps you prepare for a SOC 2 examination. It does not perform the
+      examination, does not issue an attestation, and is not a substitute for an auditor &mdash;
+      an independent CPA firm performs the SOC 2 examination.
+    </p>
+  </div>
+  <script>document.getElementById('yr').textContent = new Date().getFullYear();</script>
+</footer>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://soc-2-compliance.vercel.app/#organization",
+      "name": "SOC2Starter",
+      "legalName": "Deepak Gandhi (trading as SOC2Starter)",
+      "url": "https://soc-2-compliance.vercel.app/",
+      "logo": {
+        "@id": "https://soc-2-compliance.vercel.app/#logo"
+      },
+      "image": {
+        "@id": "https://soc-2-compliance.vercel.app/#logo"
+      },
+      "email": "deepakgandhi2007@gmail.com",
+      "description": "SOC 2 readiness and evidence management for 5-50 person B2B SaaS startups.",
+      "founder": {
+        "@id": "https://soc-2-compliance.vercel.app/#deepak"
+      },
+      "knowsAbout": [
+        "SOC 2",
+        "SOC 2 Type 2",
+        "Trust Services Criteria",
+        "Security compliance",
+        "Evidence collection",
+        "Access reviews",
+        "Information security policies"
+      ],
+      "contactPoint": {
+        "@type": "ContactPoint",
+        "email": "deepakgandhi2007@gmail.com",
+        "contactType": "customer support",
+        "availableLanguage": "English",
+        "url": "https://soc-2-compliance.vercel.app/contact"
+      }
+    },
+    {
+      "@type": "ImageObject",
+      "@id": "https://soc-2-compliance.vercel.app/#logo",
+      "url": "https://soc-2-compliance.vercel.app/assets/og-image.png",
+      "contentUrl": "https://soc-2-compliance.vercel.app/assets/og-image.png",
+      "width": 1200,
+      "height": 630,
+      "caption": "SOC2Starter"
+    },
+    {
+      "@type": "Person",
+      "@id": "https://soc-2-compliance.vercel.app/#deepak",
+      "name": "Deepak Gandhi",
+      "url": "https://soc-2-compliance.vercel.app/about",
+      "jobTitle": "Founder",
+      "worksFor": {
+        "@id": "https://soc-2-compliance.vercel.app/#organization"
+      },
+      "knowsAbout": [
+        "SOC 2 readiness",
+        "Security compliance for startups",
+        "Evidence management"
+      ],
+      "description": "Builds SOC2Starter, a SOC 2 readiness and evidence tool for small B2B SaaS teams."
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://soc-2-compliance.vercel.app/#website",
+      "url": "https://soc-2-compliance.vercel.app/",
+      "name": "SOC2Starter",
+      "description": "SOC 2 readiness and evidence management for 5-50 person B2B SaaS startups.",
+      "publisher": {
+        "@id": "https://soc-2-compliance.vercel.app/#organization"
+      },
+      "inLanguage": "en"
+    },
+    {
+      "@type": "WebPage",
+      "@id": "https://soc-2-compliance.vercel.app/blog/soc-2-vendor-management#webpage",
+      "url": "https://soc-2-compliance.vercel.app/blog/soc-2-vendor-management",
+      "name": "SOC 2 Vendor and Subprocessor Management, Explained",
+      "description": "What SOC 2 asks of your vendors, how to build a subprocessor list that matches your privacy policy, what to read in a vendor's report, and what to do without one.",
+      "isPartOf": {
+        "@id": "https://soc-2-compliance.vercel.app/#website"
+      },
+      "inLanguage": "en",
+      "datePublished": "2026-11-07",
+      "dateModified": "2026-11-07",
+      "primaryImageOfPage": {
+        "@id": "https://soc-2-compliance.vercel.app/#logo"
+      },
+      "breadcrumb": {
+        "@id": "https://soc-2-compliance.vercel.app/blog/soc-2-vendor-management#breadcrumb"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://soc-2-compliance.vercel.app/blog/soc-2-vendor-management#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://soc-2-compliance.vercel.app/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Guides",
+          "item": "https://soc-2-compliance.vercel.app/blog"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Vendor management",
+          "item": "https://soc-2-compliance.vercel.app/blog/soc-2-vendor-management"
+        }
+      ]
+    },
+    {
+      "@type": "BlogPosting",
+      "@id": "https://soc-2-compliance.vercel.app/blog/soc-2-vendor-management#post",
+      "headline": "SOC 2 Vendor and Subprocessor Management, Explained",
+      "description": "What SOC 2 asks of your vendors, how to build a subprocessor list that matches your privacy policy, what to read in a vendor's report, and what to do without one.",
+      "url": "https://soc-2-compliance.vercel.app/blog/soc-2-vendor-management",
+      "datePublished": "2026-11-07",
+      "dateModified": "2026-11-07",
+      "author": {
+        "@id": "https://soc-2-compliance.vercel.app/#deepak"
+      },
+      "publisher": {
+        "@id": "https://soc-2-compliance.vercel.app/#organization"
+      },
+      "mainEntityOfPage": {
+        "@id": "https://soc-2-compliance.vercel.app/blog/soc-2-vendor-management#webpage"
+      },
+      "image": "https://soc-2-compliance.vercel.app/assets/og-image.png",
+      "inLanguage": "en",
+      "articleSection": "Readiness",
+      "wordCount": 1272,
+      "timeRequired": "PT8M"
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://soc-2-compliance.vercel.app/blog/soc-2-vendor-management#faq",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "What vendors are in scope for SOC 2?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Vendors that store or process customer data, have access to your production environment or code, or whose failure would take your service down. For a typical SaaS startup that means the cloud provider, identity provider, source control, email delivery, the logging and error-tracking tools that receive production data, support tooling and any AI service that sees customer content. Vendors with no data access and no operational dependency are generally out of scope."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Do we need our vendors' SOC 2 reports?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "For critical vendors, collecting and reviewing a current SOC 2 Type 2 report or ISO 27001 certificate each year is the normal way to show you monitor them, and it is what auditors expect to see. Read the exceptions and the complementary user entity controls rather than just filing the document, because those controls are the ones the vendor relies on you to operate."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How often must vendors be reviewed?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Annually for critical vendors is the standard commitment, plus a review before adopting any new critical vendor and after a vendor discloses a breach or major outage. Lower-risk vendors can have lighter checks. SOC 2 does not fix the frequency; your vendor management policy does, and the report tests what that policy says."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What if a critical vendor has no SOC 2 report?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Gather whatever assurance they do have, such as ISO 27001, a penetration test summary or a completed standard questionnaire, reduce the data you send them, and record a signed risk acceptance naming the gap and the compensating measures. A vendor without a report can be acceptable; a critical vendor without a report and without a documented decision is not."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Does the subprocessor list have to be public?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "SOC 2 does not require it. Data protection law such as the GDPR does require processors to have their customers' authorisation before engaging subprocessors, and most B2B SaaS companies meet that by publishing the list and committing to notice of changes. If you publish one, it must match your vendor inventory and your SOC 2 report exactly, because enterprise reviewers cross-check them."
+          }
+        }
+      ]
+    }
+  ]
+}
+</script>
+</body>
+</html>

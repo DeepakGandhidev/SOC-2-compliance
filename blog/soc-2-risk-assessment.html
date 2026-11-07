@@ -1,0 +1,485 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#f4f6f9" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0b1018" media="(prefers-color-scheme: dark)">
+<title>How to Run a SOC 2 Risk Assessment, With the Table</title>
+<meta name="description" content="SOC 2 requires a documented risk assessment under CC3, not a risk programme. The table that satisfies an auditor, how to score it, and what gets rejected.">
+<link rel="preload" href="/assets/fonts/public-sans.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/newsreader.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/style.css?v=478da6c7">
+<link rel="icon" href="/assets/favicon.png" type="image/png">
+<link rel="apple-touch-icon" href="/assets/favicon.png">
+<link rel="canonical" href="https://soc-2-compliance.vercel.app/blog/soc-2-risk-assessment">
+<meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1">
+<link rel="alternate" hreflang="en" href="https://soc-2-compliance.vercel.app/blog/soc-2-risk-assessment">
+<link rel="alternate" hreflang="x-default" href="https://soc-2-compliance.vercel.app/blog/soc-2-risk-assessment">
+<meta name="author" content="Deepak Gandhi">
+<meta property="og:title" content="How to Run a SOC 2 Risk Assessment, With the Table">
+<meta property="og:description" content="SOC 2 requires a documented risk assessment under CC3, not a risk programme. The table that satisfies an auditor, how to score it, and what gets rejected.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://soc-2-compliance.vercel.app/blog/soc-2-risk-assessment">
+<meta property="og:site_name" content="SOC2Starter">
+<meta property="article:published_time" content="2026-11-07T00:00:00+00:00">
+<meta property="article:modified_time" content="2026-11-07T00:00:00+00:00">
+<meta property="article:author" content="Deepak Gandhi">
+<meta property="article:section" content="Readiness">
+<meta property="article:tag" content="SOC 2">
+<meta property="og:image" content="https://soc-2-compliance.vercel.app/assets/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://soc-2-compliance.vercel.app/assets/og-image.png">
+</head>
+<body>
+<header class="site">
+  <div class="wrap">
+    <a class="brand" href="/"><span class="mark">S2</span> SOC2Starter</a>
+    <nav class="site">
+      <a href="/features">Features</a>
+      <a href="/pricing">Pricing</a>
+      <a href="/blog" aria-current="page">Blog</a>
+      <a href="/about">About</a>
+      <a href="/contact">Contact</a>
+      <a href="/app/auth/login">Sign in</a>
+      <a class="btn btn-primary" href="/app/auth/signup" style="padding:9px 16px">Start free trial</a>
+    </nav>
+  </div>
+</header>
+
+<article class="article">
+  <div class="wrap">
+    <p class="crumbs"><a href="/">Home</a> &rsaquo; <a href="/blog">Guides</a> &rsaquo; Risk assessment</p>
+    <h1>How to run a SOC 2 risk assessment</h1>
+    <p class="post-meta">Updated 2026-11-07 &middot; 8 min read &middot; by Deepak Gandhi, who builds
+    <a href="/features">SOC2Starter</a></p>
+
+    <div class="answer">
+      <span class="label">The short answer</span>
+      <p>SOC 2 requires a risk assessment under <strong>CC3</strong>, but not a risk management programme. At startup size the artefact is one table: fifteen to thirty risks, each with a likelihood, an impact, the controls that address it, what you decided to do about it, and an owner &mdash; approved by management and <strong>dated, at least once a year</strong>, and again when something material changes. An afternoon of honest thinking produces it. What auditors reject is not a simple table; it is a table with no link to your controls, no mention of fraud, or the same contents as last year.</p>
+    </div>
+
+    <nav class="toc" aria-label="On this page">
+      <p class="toc-title">On this page</p>
+      <ol>
+        <li><a href="#what-cc3-actually-asks-for">What CC3 actually asks for</a></li>
+        <li><a href="#the-table-that-satisfies-it">The table that satisfies it</a></li>
+        <li><a href="#identifying-risks-without-a-framework">Identifying risks without a framework</a></li>
+        <li><a href="#scoring-without-pretending-to-precision">Scoring without pretending to precision</a></li>
+        <li><a href="#what-to-do-with-the-output">What to do with the output</a></li>
+        <li><a href="#how-often-to-redo-it">How often to redo it</a></li>
+        <li><a href="#what-auditors-reject">What auditors reject</a></li>
+        <li><a href="#questions-people-ask">Questions people ask</a></li>
+      </ol>
+    </nav>
+
+    <h2 id="what-cc3-actually-asks-for">What CC3 actually asks for</h2>
+    <p>CC3 is the risk assessment series in the <a href="/blog/soc-2-trust-services-criteria">Trust Services Criteria</a>, and it has four criteria. Translated out of AICPA prose, they ask whether you:</p>
+    <ul>
+      <li><strong>CC3.1</strong> &mdash; stated your objectives clearly enough to tell what threatens them. For most startups this is one sentence: keep customer data confidential, keep it intact, and keep the service available.</li>
+      <li><strong>CC3.2</strong> &mdash; identified the risks to those objectives and analysed them well enough to decide what to do about each.</li>
+      <li><strong>CC3.3</strong> &mdash; considered the potential for fraud. This is the one almost every first draft leaves out.</li>
+      <li><strong>CC3.4</strong> &mdash; identified changes that could significantly affect your controls: a new product, new infrastructure, a new critical vendor, a key person leaving.</li>
+    </ul>
+    <p>Notice what is missing. Nothing requires a named methodology, a risk management platform, quantitative loss modelling or a risk committee. NIST SP 800-30 and ISO 27005 are useful references, but the criteria require neither. The requirement is that you did the thinking, wrote it down, acted on it, and can show when.</p>
+    <p>The risk assessment is also what justifies everything else. CC5 asks that your controls be selected to mitigate the risks you identified, so an auditor reads the two together. A control with no risk behind it looks like a template; a serious risk with no control against it, and no decision to accept it, looks like a gap.</p>
+
+    <h2 id="the-table-that-satisfies-it">The table that satisfies it</h2>
+    <p>One row per risk. These columns are enough, and each one earns its place:</p>
+    <div class="table-wrap">
+    <table>
+      <thead><tr><th>Column</th><th>What goes in it</th></tr></thead>
+      <tbody>
+        <tr><td>ID</td><td>R-01, R-02&hellip; so controls and tickets can refer to it</td></tr>
+        <tr><td>Risk</td><td>What could happen, to what, and why: &ldquo;an engineer's laptop is stolen and exposes source code and cached credentials&rdquo;</td></tr>
+        <tr><td>Likelihood and impact</td><td>Low, medium or high for each, before counting your controls</td></tr>
+        <tr><td>Existing controls</td><td>What already reduces it: disk encryption enforced by device management, SSO session revocation</td></tr>
+        <tr><td>Treatment</td><td>Mitigate, accept, transfer or avoid &mdash; one word, deliberately chosen</td></tr>
+        <tr><td>Action and owner</td><td>What happens next, who does it, by when. Blank only if the treatment is accept</td></tr>
+        <tr><td>Residual rating</td><td>Where the risk lands once the controls are counted</td></tr>
+      </tbody>
+    </table>
+    </div>
+    <p>Here are four rows the way they might read at a twelve-person SaaS company:</p>
+    <div class="table-wrap">
+    <table>
+      <thead><tr><th>Risk</th><th>L / I</th><th>Treatment</th></tr></thead>
+      <tbody>
+        <tr><td>R-01 A former employee or contractor keeps access to production or the code repository</td><td>Medium / High</td><td>Mitigate: offboarding checklist and quarterly access review. Owner: CTO</td></tr>
+        <tr><td>R-04 A cloud access key is committed to a public repository</td><td>Medium / High</td><td>Mitigate: secret scanning on every push, no long-lived keys for people. Owner: engineering lead</td></tr>
+        <tr><td>R-09 A staff member is tricked into paying a fake supplier invoice</td><td>Medium / Medium</td><td>Mitigate: changes to payment details confirmed by phone to a known number. Owner: CEO</td></tr>
+        <tr><td>R-12 The primary cloud region suffers an extended outage</td><td>Low / High</td><td>Accept: multi-region is not justified at current scale; revisit at the next review. Owner: CEO</td></tr>
+      </tbody>
+    </table>
+    </div>
+    <p>Above the table, write four lines: the date, who took part, the scope (the system in your report, not the whole company), and who approved it. Those four lines are what turn a spreadsheet into evidence.</p>
+
+    <h2 id="identifying-risks-without-a-framework">Identifying risks without a framework</h2>
+    <p>The blank page is the hard part. Rather than starting from a catalogue of three hundred generic threats, walk through your own company in five passes and ask what would hurt at each stop:</p>
+    <ul>
+      <li><strong>People.</strong> Joiners and leavers, phishing, the one person who holds knowledge or credentials nobody else has, misuse by an insider.</li>
+      <li><strong>Access.</strong> Admin rights, shared accounts, service credentials, the cloud root account.</li>
+      <li><strong>Infrastructure and code.</strong> A bad deployment, an unpatched dependency, a misconfigured storage bucket, losing the database with no restore that has ever been tested.</li>
+      <li><strong>Vendors.</strong> Each critical vendor failing, being breached or changing its terms. Your cloud provider and identity provider belong here by name.</li>
+      <li><strong>Money and fraud.</strong> Invoice fraud, a compromised finance account, someone altering usage or billing data, one person able to both create and approve a payment.</li>
+    </ul>
+    <p>Then two shortcut passes catch what the walk missed. Read the last six months of incidents, near misses and customer security questions &mdash; each one is a risk somebody already worried about. And read your own <a href="/blog/soc-2-policies-you-need">policies</a>: every policy exists because of a risk, and if that risk is not in the table, either the table or the policy is wrong.</p>
+    <p>Fifteen to thirty risks is a sensible range at this size. Fewer than ten usually means the exercise was rushed; more than fifty usually means it was copied.</p>
+
+    <h2 id="scoring-without-pretending-to-precision">Scoring without pretending to precision</h2>
+    <p>Use three levels for likelihood and three for impact. A five-by-five matrix with numeric scores implies a precision nobody at a small company has &mdash; the difference between a likelihood of 3 and a 4 is a guess, and auditors know it. All the scale has to do is separate the risks you act on now from the ones you can live with.</p>
+    <p>Define the levels once, in a line each, so that two people scoring the same risk land in the same place:</p>
+    <ul>
+      <li><strong>Likelihood.</strong> High: expected within a year, or it has happened before. Medium: plausible within a year. Low: possible, but not expected.</li>
+      <li><strong>Impact.</strong> High: customer data exposed, or the service down for more than a day. Medium: internal data exposed, or a few hours of disruption. Low: an inconvenience customers never notice.</li>
+    </ul>
+    <p>Score twice. The <strong>inherent</strong> rating is the risk with no controls; the <strong>residual</strong> rating is the risk with the controls you actually have. The gap between them is how you show your controls are doing something. If a risk scores the same before and after, either the controls are not relevant to it or the scoring was not thought through.</p>
+    <p>Disagreement is useful. If the CTO thinks a risk is high and the CEO thinks it is low, that conversation is the most valuable ten minutes of the exercise. Write down where it landed and why.</p>
+
+    <h2 id="what-to-do-with-the-output">What to do with the output</h2>
+    <p>Every row ends in one of four decisions, and the treatment column is the one an auditor reads most closely.</p>
+    <ul>
+      <li><strong>Mitigate</strong> &mdash; add or strengthen a control. Give it an owner and a date, and track it wherever the rest of your work is tracked, so that finishing it leaves a record.</li>
+      <li><strong>Accept</strong> &mdash; a legitimate answer, not an admission. Accepting the risk of a regional outage at twelve people is a reasonable business decision. Record who accepted it and why, and look at it again next year.</li>
+      <li><strong>Transfer</strong> &mdash; usually insurance, or a contract that moves an obligation to a vendor. Transfer moves the financial consequence, not the risk itself, so most transferred risks keep a control as well.</li>
+      <li><strong>Avoid</strong> &mdash; stop doing the risky thing. Stop copying production data to laptops; retire the integration nobody uses.</li>
+    </ul>
+    <p>Then close the loop. Each high residual risk should map to a named control in your policies or control list, and each mitigation action should be finished, or visibly in progress, by the next review. A risk assessment whose actions never happened is evidence that the process does not work.</p>
+
+    <h2 id="how-often-to-redo-it">How often to redo it</h2>
+    <p>At least annually is what nearly every startup commits to and what auditors expect to see. The criteria do not fix a frequency, but your policy will, and the report tests the frequency you wrote down.</p>
+    <p>CC3.4 adds a second trigger: <strong>significant change</strong>. A new product line, a move to a different cloud provider, the first enterprise customer with genuinely sensitive data, or the departure of the one person who ran infrastructure should each prompt a short update. That does not mean rerunning the whole exercise &mdash; add or rescore the affected rows, and date the revision.</p>
+    <p>For a first <a href="/blog/soc-2-type-1-vs-type-2">Type 2 report</a>, run the assessment early in the observation window rather than the week before fieldwork. A risk assessment dated after the controls it supposedly informed is backwards, and an attentive auditor will notice.</p>
+
+    <h2 id="what-auditors-reject">What auditors reject</h2>
+    <ul>
+      <li><strong>No fraud risks.</strong> CC3.3 asks for them explicitly. Two or three honest rows on payment fraud, data manipulation and misuse of admin access are enough.</li>
+      <li><strong>A downloaded template, barely edited.</strong> Generic rows about data centres you do not run, and no mention of the systems you actually use.</li>
+      <li><strong>No link to controls.</strong> Risks rated high, nothing in the controls column, and no acceptance recorded.</li>
+      <li><strong>No approval and no date.</strong> The single most common evidence defect, here as everywhere.</li>
+      <li><strong>The same document as last year.</strong> If nothing was added, rescored or closed in twelve months at a growing company, the review did not really happen.</li>
+      <li><strong>Owned by the consultant.</strong> Outside help can facilitate, but the judgements have to be management's, and so does the approval.</li>
+    </ul>
+    <p>None of these is about sophistication. A plain table that is specific, dated, approved and connected to your controls passes; a polished one that is generic does not.</p>
+
+<h2 id="questions-people-ask">Questions people ask</h2>
+<h3 id="does-soc-2-require-a-risk-assessment">Does SOC 2 require a risk assessment?</h3>
+<p>Yes. CC3 of the Trust Services Criteria requires you to identify and analyse risks to your objectives, consider the potential for fraud, and assess significant changes, and it applies to every SOC 2 report because it sits within the Security criteria. It does not require any particular methodology or tool. A documented, approved and dated assessment that links each risk to the controls addressing it satisfies it.</p>
+<h3 id="how-often-must-a-soc-2-risk-assessment-be-done">How often must a SOC 2 risk assessment be done?</h3>
+<p>At least annually is the standard commitment and what auditors expect, plus an update whenever something significant changes, such as a new product, a new infrastructure provider or a new critical vendor. The criteria do not mandate a frequency, but the report tests the frequency stated in your own policy, so commit to one you will keep.</p>
+<h3 id="who-should-perform-it">Who should perform it?</h3>
+<p>Management, meaning the founders or leadership team, with input from whoever runs engineering and operations. A consultant or a compliance platform can facilitate and supply prompts, but the judgements and the approval need to belong to management, because the auditor is assessing whether management understands its own risks.</p>
+<h3 id="what-format-does-an-auditor-expect">What format does an auditor expect?</h3>
+<p>No particular format. A spreadsheet or document table listing each risk with a likelihood and impact rating, the existing controls, the treatment decision, an owner and a residual rating is normal at startup size. Add the date, the participants, the scope and the approver at the top. A simple three-level scale is fine; precision is not what is being tested.</p>
+<h3 id="do-we-need-a-risk-register-as-well">Do we need a risk register as well?</h3>
+<p>At startup size they are usually the same document. The risk assessment is the exercise; the risk register is the table it produces and keeps current between assessments. Keep one table, version it each time it is reviewed, and keep the old versions, because the history is part of the evidence that the process actually runs.</p>
+
+    <div class="callout">
+      <p><strong>See this against your own company.</strong> SOC2Starter turns 19 questions
+      into a personalised list of what you are missing, drafts the policies, and files the
+      evidence against the requirement it proves. Fourteen days free, no card.</p>
+      <p><a class="btn btn-primary" href="/app/auth/signup">Start free</a>
+      <a href="/features" style="margin-left:12px">See everything it does &rarr;</a></p>
+    </div>
+
+    <div class="next-up">
+      <h2 id="read-next">Read next</h2>
+      <ul>
+      <li><a href="/blog/soc-2-readiness-checklist">A SOC 2 readiness checklist for a 10-person startup</a></li>
+      <li><a href="/blog/soc-2-type-1-vs-type-2">SOC 2 Type 1 vs Type 2: which one do you actually need?</a></li>
+      <li><a href="/blog/soc-2-cost-for-startups">What SOC 2 really costs a startup</a></li>      <li><a href="/blog/soc-2-penetration-test">Do you need a penetration test for SOC 2?</a></li>      <li><a href="/blog/soc-2-choosing-an-auditor">How to choose a SOC 2 auditor</a></li>
+
+
+      </ul>
+    </div>
+  </div>
+</article>
+
+<footer class="site">
+  <div class="wrap">
+    <div class="cols">
+      <div>
+        <h2 class="foot-h">SOC2Starter</h2>
+        <p style="color:#7C8698;max-width:26ch;margin:0">SOC 2 readiness and evidence management for 5&ndash;50 person startups.</p>
+      </div>
+      <div>
+        <h2 class="foot-h">Product</h2>
+        <ul>
+          <li><a href="/">Overview</a></li>
+          <li><a href="/features">Features</a></li>
+          <li><a href="/pricing">Pricing</a></li>
+          <li><a href="/about">About us</a></li>
+          <li><a href="/contact">Contact us</a></li>
+          <li><a href="/app/auth/login">Sign in</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2 class="foot-h">Learn</h2>
+        <ul>
+          <li><a href="/blog">All guides</a></li>
+          <li><a href="/blog/soc-2-evidence-checklist">Evidence checklist</a></li>
+          <li><a href="/blog/soc-2-cost-for-startups">What SOC 2 costs</a></li>
+          <li><a href="/blog/soc-2-type-1-vs-type-2">Type 1 vs Type 2</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2 class="foot-h">Legal</h2>
+        <ul>
+          <li><a href="/terms">Terms of service</a></li>
+          <li><a href="/privacy">Privacy policy</a></li>
+          <li><a href="/refund">Refund policy</a></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="next-up">
+      <h2 id="read-next">Read next</h2>
+      <ul>
+      <li><a href="/blog/soc-2-trust-services-criteria">The Trust Services Criteria in plain English</a></li>
+      <li><a href="/blog/soc-2-vendor-management">SOC 2 vendor and subprocessor management</a></li>
+      <li><a href="/blog/soc-2-incident-response-plan">The SOC 2 incident response plan, and testing it</a></li>
+      <li><a href="/blog/soc-2-evidence-checklist">What evidence a SOC 2 auditor actually asks for</a></li>
+      <li><a href="/blog/soc-2-without-a-security-team">SOC 2 when nobody's job title says security</a></li>
+      </ul>
+    </div>
+  </div>
+</article>
+
+<footer class="site">
+  <div class="wrap">
+    <div class="cols">
+      <div>
+        <h2 class="foot-h">SOC2Starter</h2>
+        <p style="color:#7C8698;max-width:26ch;margin:0">SOC 2 readiness and evidence management for 5&ndash;50 person startups.</p>
+      </div>
+      <div>
+        <h2 class="foot-h">Product</h2>
+        <ul>
+          <li><a href="/">Overview</a></li>
+          <li><a href="/features">Features</a></li>
+          <li><a href="/pricing">Pricing</a></li>
+          <li><a href="/about">About us</a></li>
+          <li><a href="/contact">Contact us</a></li>
+          <li><a href="/app/auth/login">Sign in</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2 class="foot-h">Learn</h2>
+        <ul>
+          <li><a href="/blog">All guides</a></li>
+          <li><a href="/blog/soc-2-evidence-checklist">Evidence checklist</a></li>
+          <li><a href="/blog/soc-2-cost-for-startups">What SOC 2 costs</a></li>
+          <li><a href="/blog/soc-2-type-1-vs-type-2">Type 1 vs Type 2</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2 class="foot-h">Legal</h2>
+        <ul>
+          <li><a href="/terms">Terms of service</a></li>
+          <li><a href="/privacy">Privacy policy</a></li>
+          <li><a href="/refund">Refund policy</a></li>
+        </ul>
+      </div>
+    </div>
+    <p class="fine">
+      &copy; <span id="yr">2026</span> Deepak Gandhi (trading as SOC2Starter). All rights reserved.
+      SOC2Starter helps you prepare for a SOC 2 examination. It does not perform the
+      examination, does not issue an attestation, and is not a substitute for an auditor &mdash;
+      an independent CPA firm performs the SOC 2 examination.
+    </p>
+  </div>
+  <script>document.getElementById('yr').textContent = new Date().getFullYear();</script>
+</footer>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://soc-2-compliance.vercel.app/#organization",
+      "name": "SOC2Starter",
+      "legalName": "Deepak Gandhi (trading as SOC2Starter)",
+      "url": "https://soc-2-compliance.vercel.app/",
+      "logo": {
+        "@id": "https://soc-2-compliance.vercel.app/#logo"
+      },
+      "image": {
+        "@id": "https://soc-2-compliance.vercel.app/#logo"
+      },
+      "email": "deepakgandhi2007@gmail.com",
+      "description": "SOC 2 readiness and evidence management for 5-50 person B2B SaaS startups.",
+      "founder": {
+        "@id": "https://soc-2-compliance.vercel.app/#deepak"
+      },
+      "knowsAbout": [
+        "SOC 2",
+        "SOC 2 Type 2",
+        "Trust Services Criteria",
+        "Security compliance",
+        "Evidence collection",
+        "Access reviews",
+        "Information security policies"
+      ],
+      "contactPoint": {
+        "@type": "ContactPoint",
+        "email": "deepakgandhi2007@gmail.com",
+        "contactType": "customer support",
+        "availableLanguage": "English",
+        "url": "https://soc-2-compliance.vercel.app/contact"
+      }
+    },
+    {
+      "@type": "ImageObject",
+      "@id": "https://soc-2-compliance.vercel.app/#logo",
+      "url": "https://soc-2-compliance.vercel.app/assets/og-image.png",
+      "contentUrl": "https://soc-2-compliance.vercel.app/assets/og-image.png",
+      "width": 1200,
+      "height": 630,
+      "caption": "SOC2Starter"
+    },
+    {
+      "@type": "Person",
+      "@id": "https://soc-2-compliance.vercel.app/#deepak",
+      "name": "Deepak Gandhi",
+      "url": "https://soc-2-compliance.vercel.app/about",
+      "jobTitle": "Founder",
+      "worksFor": {
+        "@id": "https://soc-2-compliance.vercel.app/#organization"
+      },
+      "knowsAbout": [
+        "SOC 2 readiness",
+        "Security compliance for startups",
+        "Evidence management"
+      ],
+      "description": "Builds SOC2Starter, a SOC 2 readiness and evidence tool for small B2B SaaS teams."
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://soc-2-compliance.vercel.app/#website",
+      "url": "https://soc-2-compliance.vercel.app/",
+      "name": "SOC2Starter",
+      "description": "SOC 2 readiness and evidence management for 5-50 person B2B SaaS startups.",
+      "publisher": {
+        "@id": "https://soc-2-compliance.vercel.app/#organization"
+      },
+      "inLanguage": "en"
+    },
+    {
+      "@type": "WebPage",
+      "@id": "https://soc-2-compliance.vercel.app/blog/soc-2-risk-assessment#webpage",
+      "url": "https://soc-2-compliance.vercel.app/blog/soc-2-risk-assessment",
+      "name": "How to Run a SOC 2 Risk Assessment, With the Table",
+      "description": "SOC 2 requires a documented risk assessment under CC3, not a risk programme. The table that satisfies an auditor, how to score it, and what gets rejected.",
+      "isPartOf": {
+        "@id": "https://soc-2-compliance.vercel.app/#website"
+      },
+      "inLanguage": "en",
+      "datePublished": "2026-11-07",
+      "dateModified": "2026-11-07",
+      "primaryImageOfPage": {
+        "@id": "https://soc-2-compliance.vercel.app/#logo"
+      },
+      "breadcrumb": {
+        "@id": "https://soc-2-compliance.vercel.app/blog/soc-2-risk-assessment#breadcrumb"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://soc-2-compliance.vercel.app/blog/soc-2-risk-assessment#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://soc-2-compliance.vercel.app/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Guides",
+          "item": "https://soc-2-compliance.vercel.app/blog"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Risk assessment",
+          "item": "https://soc-2-compliance.vercel.app/blog/soc-2-risk-assessment"
+        }
+      ]
+    },
+    {
+      "@type": "BlogPosting",
+      "@id": "https://soc-2-compliance.vercel.app/blog/soc-2-risk-assessment#post",
+      "headline": "How to Run a SOC 2 Risk Assessment, With the Table",
+      "description": "SOC 2 requires a documented risk assessment under CC3, not a risk programme. The table that satisfies an auditor, how to score it, and what gets rejected.",
+      "url": "https://soc-2-compliance.vercel.app/blog/soc-2-risk-assessment",
+      "datePublished": "2026-11-07",
+      "dateModified": "2026-11-07",
+      "author": {
+        "@id": "https://soc-2-compliance.vercel.app/#deepak"
+      },
+      "publisher": {
+        "@id": "https://soc-2-compliance.vercel.app/#organization"
+      },
+      "mainEntityOfPage": {
+        "@id": "https://soc-2-compliance.vercel.app/blog/soc-2-risk-assessment#webpage"
+      },
+      "image": "https://soc-2-compliance.vercel.app/assets/og-image.png",
+      "inLanguage": "en",
+      "articleSection": "Readiness",
+      "wordCount": 1443,
+      "timeRequired": "PT8M"
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://soc-2-compliance.vercel.app/blog/soc-2-risk-assessment#faq",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Does SOC 2 require a risk assessment?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. CC3 of the Trust Services Criteria requires you to identify and analyse risks to your objectives, consider the potential for fraud, and assess significant changes, and it applies to every SOC 2 report because it sits within the Security criteria. It does not require any particular methodology or tool. A documented, approved and dated assessment that links each risk to the controls addressing it satisfies it."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How often must a SOC 2 risk assessment be done?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "At least annually is the standard commitment and what auditors expect, plus an update whenever something significant changes, such as a new product, a new infrastructure provider or a new critical vendor. The criteria do not mandate a frequency, but the report tests the frequency stated in your own policy, so commit to one you will keep."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Who should perform it?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Management, meaning the founders or leadership team, with input from whoever runs engineering and operations. A consultant or a compliance platform can facilitate and supply prompts, but the judgements and the approval need to belong to management, because the auditor is assessing whether management understands its own risks."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What format does an auditor expect?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No particular format. A spreadsheet or document table listing each risk with a likelihood and impact rating, the existing controls, the treatment decision, an owner and a residual rating is normal at startup size. Add the date, the participants, the scope and the approver at the top. A simple three-level scale is fine; precision is not what is being tested."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Do we need a risk register as well?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "At startup size they are usually the same document. The risk assessment is the exercise; the risk register is the table it produces and keeps current between assessments. Keep one table, version it each time it is reviewed, and keep the old versions, because the history is part of the evidence that the process actually runs."
+          }
+        }
+      ]
+    }
+  ]
+}
+</script>
+</body>
+</html>

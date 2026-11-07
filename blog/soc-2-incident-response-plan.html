@@ -1,0 +1,475 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#f4f6f9" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0b1018" media="(prefers-color-scheme: dark)">
+<title>SOC 2 Incident Response Plan: Writing It and Testing It</title>
+<meta name="description" content="SOC 2 needs an incident response plan and evidence it was exercised. What the plan must contain, how to run an hour-long tabletop, and the record to keep.">
+<link rel="preload" href="/assets/fonts/public-sans.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/newsreader.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/style.css?v=478da6c7">
+<link rel="icon" href="/assets/favicon.png" type="image/png">
+<link rel="apple-touch-icon" href="/assets/favicon.png">
+<link rel="canonical" href="https://soc-2-compliance.vercel.app/blog/soc-2-incident-response-plan">
+<meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1">
+<link rel="alternate" hreflang="en" href="https://soc-2-compliance.vercel.app/blog/soc-2-incident-response-plan">
+<link rel="alternate" hreflang="x-default" href="https://soc-2-compliance.vercel.app/blog/soc-2-incident-response-plan">
+<meta name="author" content="Deepak Gandhi">
+<meta property="og:title" content="SOC 2 Incident Response Plan: Writing It and Testing It">
+<meta property="og:description" content="SOC 2 needs an incident response plan and evidence it was exercised. What the plan must contain, how to run an hour-long tabletop, and the record to keep.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://soc-2-compliance.vercel.app/blog/soc-2-incident-response-plan">
+<meta property="og:site_name" content="SOC2Starter">
+<meta property="article:published_time" content="2026-11-07T00:00:00+00:00">
+<meta property="article:modified_time" content="2026-11-07T00:00:00+00:00">
+<meta property="article:author" content="Deepak Gandhi">
+<meta property="article:section" content="Policies">
+<meta property="article:tag" content="SOC 2">
+<meta property="og:image" content="https://soc-2-compliance.vercel.app/assets/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://soc-2-compliance.vercel.app/assets/og-image.png">
+</head>
+<body>
+<header class="site">
+  <div class="wrap">
+    <a class="brand" href="/"><span class="mark">S2</span> SOC2Starter</a>
+    <nav class="site">
+      <a href="/features">Features</a>
+      <a href="/pricing">Pricing</a>
+      <a href="/blog" aria-current="page">Blog</a>
+      <a href="/about">About</a>
+      <a href="/contact">Contact</a>
+      <a href="/app/auth/login">Sign in</a>
+      <a class="btn btn-primary" href="/app/auth/signup" style="padding:9px 16px">Start free trial</a>
+    </nav>
+  </div>
+</header>
+
+<article class="article">
+  <div class="wrap">
+    <p class="crumbs"><a href="/">Home</a> &rsaquo; <a href="/blog">Guides</a> &rsaquo; Incident response</p>
+    <h1>The SOC 2 incident response plan, and testing it</h1>
+    <p class="post-meta">Updated 2026-11-07 &middot; 8 min read &middot; by Deepak Gandhi, who builds
+    <a href="/features">SOC2Starter</a></p>
+
+    <div class="answer">
+      <span class="label">The short answer</span>
+      <p>Yes, SOC 2 requires one &mdash; but the plan on its own is only half the control. CC7.3 to CC7.5 ask that you detect, respond to and recover from security incidents through a defined process, and auditors expect evidence the process was exercised during the period: a real incident with a written review, or a <strong>tabletop exercise</strong>, usually once a year. A tabletop takes an hour, needs no tooling, and leaves a short dated record. The plan itself can be three pages: severity levels, who leads, how to reach them, when customers are told, and a review at the end of every incident.</p>
+    </div>
+
+    <nav class="toc" aria-label="On this page">
+      <p class="toc-title">On this page</p>
+      <ol>
+        <li><a href="#why-the-plan-alone-is-not-enough">Why the plan alone is not enough</a></li>
+        <li><a href="#what-the-plan-has-to-contain">What the plan has to contain</a></li>
+        <li><a href="#notification-windows-become-contractual">Notification windows become contractual</a></li>
+        <li><a href="#running-a-tabletop-exercise">Running a tabletop exercise</a></li>
+        <li><a href="#the-record-the-exercise-has-to-leave">The record the exercise has to leave</a></li>
+        <li><a href="#what-counts-as-an-incident">What counts as an incident</a></li>
+        <li><a href="#common-findings">Common findings</a></li>
+        <li><a href="#questions-people-ask">Questions people ask</a></li>
+      </ol>
+    </nav>
+
+    <h2 id="why-the-plan-alone-is-not-enough">Why the plan alone is not enough</h2>
+    <p>Incident response is the control most often written once and never touched again. The plan is drafted during readiness, approved alongside the <a href="/blog/soc-2-policies-you-need">other policies</a>, and then nothing happens &mdash; because at most small companies nothing <em>does</em> happen. There is no serious incident in the period.</p>
+    <p>A Type 2 report tests whether controls operated, and a plan that has never been used has not operated. The criteria behind it, CC7.3 to CC7.5, cover evaluating security events, responding to incidents through a defined programme, and recovering from them; their points of focus include evaluating whether the response worked and testing the recovery plan periodically. In practice the auditor will ask for one of two things from the observation window:</p>
+    <ul>
+      <li><strong>A real incident</strong>, handled under the plan, with a written post-incident review; or</li>
+      <li><strong>A test of the plan</strong>, most commonly a tabletop exercise, with a record of what happened.</li>
+    </ul>
+    <p>Ask your auditor which they will accept before the window opens. Most accept either; some want a test regardless of real incidents. Both are far cheaper than an exception in the report.</p>
+
+    <h2 id="what-the-plan-has-to-contain">What the plan has to contain</h2>
+    <p>A plan is useful at two in the morning only if it is short. Three pages is plenty. It needs:</p>
+    <ul>
+      <li><strong>A definition of an incident</strong>, separate from an ordinary event, so people know when to invoke it.</li>
+      <li><strong>Severity levels</strong> &mdash; three is enough &mdash; each with an example and an expected response.</li>
+      <li><strong>An incident lead</strong>: one person who makes decisions, named at the start of each incident, with a backup if the usual lead cannot be reached.</li>
+      <li><strong>How to reach people</strong> out of hours, by a channel that does not depend on the systems that might be down. A phone list beats a chat channel when the chat account is what was compromised.</li>
+      <li><strong>The first-hour steps</strong>: contain, preserve evidence, start a timeline, set the severity.</li>
+      <li><strong>Notification criteria</strong> for customers, regulators and law enforcement, and who makes that call.</li>
+      <li><strong>A post-incident review</strong> for everything above the lowest severity, with actions and owners.</li>
+    </ul>
+    <div class="table-wrap">
+    <table>
+      <thead><tr><th>Severity</th><th>Example</th><th>Expected response</th></tr></thead>
+      <tbody>
+        <tr><td>SEV1</td><td>Confirmed exposure of customer data; production compromised</td><td>Lead named immediately, founders told within the hour, customer notification assessed the same day</td></tr>
+        <tr><td>SEV2</td><td>A staff account possibly taken over; a leaked credential revoked before any known misuse</td><td>Lead named within hours, contained the same day, reviewed afterwards</td></tr>
+        <tr><td>SEV3</td><td>A phishing email reported and not clicked; a lost laptop with encryption confirmed</td><td>Logged, and looked at in the next weekly check-in</td></tr>
+      </tbody>
+    </table>
+    </div>
+    <p>Leave out what you do not have. A plan that names a security operations centre, a forensics retainer and a crisis communications firm that do not exist will be tested against them. Describe the company you are: at twelve people the incident lead is probably the CTO and the backup is the CEO, and saying so is fine.</p>
+
+    <h2 id="notification-windows-become-contractual">Notification windows become contractual</h2>
+    <p>The SOC 2 criteria do not set a deadline for telling customers about an incident. Your contracts do, and so does the law in many places, and this is where small companies quietly overcommit.</p>
+    <p>Enterprise data processing agreements routinely ask to be told about a personal data breach within 24, 48 or 72 hours. Under the GDPR a processor must tell its customer without undue delay, so that the customer can meet its own 72-hour deadline to the regulator. Some regimes are tighter still: India's CERT-In directions require certain cyber incidents to be reported within six hours of being noticed. Whatever you have signed, your plan has to make achievable.</p>
+    <p>Two practical rules. First, measure the window from when you <em>confirm</em> an incident affecting the customer's data, not from the first alert, and define confirmation in the plan. Second, keep one list of every notification commitment you have signed, because the strictest one is your real deadline. <a href="/blog/soc-2-security-questionnaire">Security questionnaires</a> will ask what it is, and your answer should match the contract.</p>
+
+    <h2 id="running-a-tabletop-exercise">Running a tabletop exercise</h2>
+    <p>A tabletop is a meeting in which you walk through a realistic incident on paper and see whether the plan holds up. No systems are touched. An hour is enough.</p>
+    <ol>
+      <li><strong>Pick a facilitator</strong> who is not the incident lead, so the lead has to make decisions rather than narrate them.</li>
+      <li><strong>Choose one scenario</strong> that could genuinely happen to you. Good ones for a SaaS startup: a cloud access key is found in a public repository; a customer reports seeing another customer's data; a founder's email is taken over and used to request a payment; a laptop with production access is stolen from a car.</li>
+      <li><strong>Run it in rounds.</strong> Give the first piece of information and ask who does what, now. After ten minutes, add the next development: the key was used, the customer is your largest, it is a Sunday. Three or four rounds is enough.</li>
+      <li><strong>Make people open the real things.</strong> Find the phone list. Check who can actually revoke the key. Look up which contract has the shortest notification window. The gaps appear exactly here.</li>
+      <li><strong>Spend the last fifteen minutes on what did not work</strong>, and turn each gap into an action with an owner.</li>
+    </ol>
+    <p>Change the scenario every year. Rehearsing the same one teaches you that scenario and nothing else.</p>
+
+    <h2 id="the-record-the-exercise-has-to-leave">The record the exercise has to leave</h2>
+    <p>A tabletop is evidence only if it leaves a trail. One page is enough:</p>
+    <ul>
+      <li>The <strong>date</strong> and <strong>who took part</strong>.</li>
+      <li>The <strong>scenario</strong> and how it developed.</li>
+      <li>The <strong>decisions</strong> made at each stage, briefly.</li>
+      <li>The <strong>gaps found</strong> &mdash; and there should be some. A tabletop that found nothing was not hard enough.</li>
+      <li>The <strong>actions</strong>, each with an owner and a due date, and later the evidence they were done.</li>
+      <li>Any <strong>changes to the plan</strong> that followed, with the new version and its approval date.</li>
+    </ul>
+    <p>File it with the incident log. A real incident needs the same treatment: a timeline, the decisions, the root cause, whether customers were notified and when, and the follow-up actions closed out. A real incident handled well and written up is some of the strongest evidence a report can contain.</p>
+
+    <h2 id="what-counts-as-an-incident">What counts as an incident</h2>
+    <p>Not every alert is an incident, and a plan that treats every phishing email as one will be ignored within a month. Draw the line in the plan itself:</p>
+    <ul>
+      <li>An <strong>event</strong> is anything observable: a failed login, a blocked download, a reported phishing email. Most go no further.</li>
+      <li>An <strong>incident</strong> is an event that actually or potentially compromises the confidentiality, integrity or availability of the system or its data: a credential used by somebody else, data sent to the wrong customer, a long outage, a lost device that turns out not to be encrypted.</li>
+    </ul>
+    <p>Keep an incident log regardless &mdash; one row per incident with the date, severity, a summary, the lead and a link to the review. If the period had none, that is normal for a small company: keep the empty log and a signed statement that there were no incidents. As the <a href="/blog/soc-2-evidence-checklist">evidence checklist</a> puts it, an empty log is fine and a missing one is not.</p>
+
+    <h2 id="common-findings">Common findings</h2>
+    <ul>
+      <li><strong>The plan was never tested</strong> during the observation window, and no real incident stood in for a test.</li>
+      <li><strong>The contact list is stale</strong> &mdash; it names someone who left, or has no out-of-hours number for anyone. <a href="/blog/soc-2-offboarding-checklist">Offboarding</a> should update it.</li>
+      <li><strong>Incidents were handled in chat</strong> and nothing was written down, so there is no evidence the plan was followed.</li>
+      <li><strong>No post-incident review</strong>, or reviews whose actions were never completed.</li>
+      <li><strong>The plan describes a team that does not exist</strong>: an on-call rotation, a security operations centre, a legal department.</li>
+      <li><strong>Contracts promise notification windows</strong> the plan gives no way of meeting.</li>
+    </ul>
+    <p>Every one of these is cheaper to fix in an hour now than to explain in a report later.</p>
+
+<h2 id="questions-people-ask">Questions people ask</h2>
+<h3 id="does-soc-2-require-an-incident-response-plan">Does SOC 2 require an incident response plan?</h3>
+<p>Yes. The Security criteria, specifically CC7.3 to CC7.5, require that you evaluate security events, respond to incidents through a defined process and recover from them, and a written, approved incident response plan is how almost every company meets that. It is one of the policies auditors ask for first.</p>
+<h3 id="does-the-plan-have-to-be-tested">Does the plan have to be tested?</h3>
+<p>In practice, yes. Auditors expect evidence that the plan was exercised during the observation window, either through a real incident handled under the plan with a written review, or through a test such as a tabletop exercise, usually once a year. A plan that was approved and never used is the most common incident response gap. Confirm with your auditor which they accept.</p>
+<h3 id="what-is-a-tabletop-exercise">What is a tabletop exercise?</h3>
+<p>A structured meeting, typically about an hour, in which the people who would respond to an incident walk through a realistic scenario on paper. A facilitator introduces the scenario in stages and the team decides what they would do at each one. No systems are touched. The output is a short record of the scenario, the decisions, the gaps found and the follow-up actions.</p>
+<h3 id="what-notification-window-should-we-commit-to">What notification window should we commit to?</h3>
+<p>The shortest one you can reliably meet, measured from when you confirm an incident affects the customer rather than from the first alert. Enterprise contracts commonly ask for 24 to 72 hours, and some laws are shorter. SOC 2 itself sets no window, but whatever you sign becomes the standard your incident records are measured against.</p>
+<h3 id="do-we-have-to-report-incidents-to-customers">Do we have to report incidents to customers?</h3>
+<p>SOC 2 does not itself require customer notification, but your contracts, data processing agreements and applicable breach notification laws very often do, especially where personal data is involved. Your plan should state who decides whether notification is required and how quickly, and the incident record should show what was decided and when.</p>
+
+    <div class="callout">
+      <p><strong>See this against your own company.</strong> SOC2Starter turns 19 questions
+      into a personalised list of what you are missing, drafts the policies, and files the
+      evidence against the requirement it proves. Fourteen days free, no card.</p>
+      <p><a class="btn btn-primary" href="/app/auth/signup">Start free</a>
+      <a href="/features" style="margin-left:12px">See everything it does &rarr;</a></p>
+    </div>
+
+    <div class="next-up">
+      <h2 id="read-next">Read next</h2>
+      <ul>
+      <li><a href="/blog/soc-2-readiness-checklist">A SOC 2 readiness checklist for a 10-person startup</a></li>
+      <li><a href="/blog/soc-2-type-1-vs-type-2">SOC 2 Type 1 vs Type 2: which one do you actually need?</a></li>
+      <li><a href="/blog/soc-2-cost-for-startups">What SOC 2 really costs a startup</a></li>      <li><a href="/blog/soc-2-penetration-test">Do you need a penetration test for SOC 2?</a></li>      <li><a href="/blog/soc-2-choosing-an-auditor">How to choose a SOC 2 auditor</a></li>
+
+
+      </ul>
+    </div>
+  </div>
+</article>
+
+<footer class="site">
+  <div class="wrap">
+    <div class="cols">
+      <div>
+        <h2 class="foot-h">SOC2Starter</h2>
+        <p style="color:#7C8698;max-width:26ch;margin:0">SOC 2 readiness and evidence management for 5&ndash;50 person startups.</p>
+      </div>
+      <div>
+        <h2 class="foot-h">Product</h2>
+        <ul>
+          <li><a href="/">Overview</a></li>
+          <li><a href="/features">Features</a></li>
+          <li><a href="/pricing">Pricing</a></li>
+          <li><a href="/about">About us</a></li>
+          <li><a href="/contact">Contact us</a></li>
+          <li><a href="/app/auth/login">Sign in</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2 class="foot-h">Learn</h2>
+        <ul>
+          <li><a href="/blog">All guides</a></li>
+          <li><a href="/blog/soc-2-evidence-checklist">Evidence checklist</a></li>
+          <li><a href="/blog/soc-2-cost-for-startups">What SOC 2 costs</a></li>
+          <li><a href="/blog/soc-2-type-1-vs-type-2">Type 1 vs Type 2</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2 class="foot-h">Legal</h2>
+        <ul>
+          <li><a href="/terms">Terms of service</a></li>
+          <li><a href="/privacy">Privacy policy</a></li>
+          <li><a href="/refund">Refund policy</a></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="next-up">
+      <h2 id="read-next">Read next</h2>
+      <ul>
+      <li><a href="/blog/soc-2-policies-you-need">The 10 policies SOC 2 requires, and what each one has to say</a></li>
+      <li><a href="/blog/soc-2-risk-assessment">How to run a SOC 2 risk assessment</a></li>
+      <li><a href="/blog/soc-2-evidence-checklist">What evidence a SOC 2 auditor actually asks for</a></li>
+      <li><a href="/blog/soc-2-vendor-management">SOC 2 vendor and subprocessor management</a></li>
+      <li><a href="/blog/soc-2-security-questionnaire">How to answer an enterprise security questionnaire</a></li>
+      </ul>
+    </div>
+  </div>
+</article>
+
+<footer class="site">
+  <div class="wrap">
+    <div class="cols">
+      <div>
+        <h2 class="foot-h">SOC2Starter</h2>
+        <p style="color:#7C8698;max-width:26ch;margin:0">SOC 2 readiness and evidence management for 5&ndash;50 person startups.</p>
+      </div>
+      <div>
+        <h2 class="foot-h">Product</h2>
+        <ul>
+          <li><a href="/">Overview</a></li>
+          <li><a href="/features">Features</a></li>
+          <li><a href="/pricing">Pricing</a></li>
+          <li><a href="/about">About us</a></li>
+          <li><a href="/contact">Contact us</a></li>
+          <li><a href="/app/auth/login">Sign in</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2 class="foot-h">Learn</h2>
+        <ul>
+          <li><a href="/blog">All guides</a></li>
+          <li><a href="/blog/soc-2-evidence-checklist">Evidence checklist</a></li>
+          <li><a href="/blog/soc-2-cost-for-startups">What SOC 2 costs</a></li>
+          <li><a href="/blog/soc-2-type-1-vs-type-2">Type 1 vs Type 2</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2 class="foot-h">Legal</h2>
+        <ul>
+          <li><a href="/terms">Terms of service</a></li>
+          <li><a href="/privacy">Privacy policy</a></li>
+          <li><a href="/refund">Refund policy</a></li>
+        </ul>
+      </div>
+    </div>
+    <p class="fine">
+      &copy; <span id="yr">2026</span> Deepak Gandhi (trading as SOC2Starter). All rights reserved.
+      SOC2Starter helps you prepare for a SOC 2 examination. It does not perform the
+      examination, does not issue an attestation, and is not a substitute for an auditor &mdash;
+      an independent CPA firm performs the SOC 2 examination.
+    </p>
+  </div>
+  <script>document.getElementById('yr').textContent = new Date().getFullYear();</script>
+</footer>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://soc-2-compliance.vercel.app/#organization",
+      "name": "SOC2Starter",
+      "legalName": "Deepak Gandhi (trading as SOC2Starter)",
+      "url": "https://soc-2-compliance.vercel.app/",
+      "logo": {
+        "@id": "https://soc-2-compliance.vercel.app/#logo"
+      },
+      "image": {
+        "@id": "https://soc-2-compliance.vercel.app/#logo"
+      },
+      "email": "deepakgandhi2007@gmail.com",
+      "description": "SOC 2 readiness and evidence management for 5-50 person B2B SaaS startups.",
+      "founder": {
+        "@id": "https://soc-2-compliance.vercel.app/#deepak"
+      },
+      "knowsAbout": [
+        "SOC 2",
+        "SOC 2 Type 2",
+        "Trust Services Criteria",
+        "Security compliance",
+        "Evidence collection",
+        "Access reviews",
+        "Information security policies"
+      ],
+      "contactPoint": {
+        "@type": "ContactPoint",
+        "email": "deepakgandhi2007@gmail.com",
+        "contactType": "customer support",
+        "availableLanguage": "English",
+        "url": "https://soc-2-compliance.vercel.app/contact"
+      }
+    },
+    {
+      "@type": "ImageObject",
+      "@id": "https://soc-2-compliance.vercel.app/#logo",
+      "url": "https://soc-2-compliance.vercel.app/assets/og-image.png",
+      "contentUrl": "https://soc-2-compliance.vercel.app/assets/og-image.png",
+      "width": 1200,
+      "height": 630,
+      "caption": "SOC2Starter"
+    },
+    {
+      "@type": "Person",
+      "@id": "https://soc-2-compliance.vercel.app/#deepak",
+      "name": "Deepak Gandhi",
+      "url": "https://soc-2-compliance.vercel.app/about",
+      "jobTitle": "Founder",
+      "worksFor": {
+        "@id": "https://soc-2-compliance.vercel.app/#organization"
+      },
+      "knowsAbout": [
+        "SOC 2 readiness",
+        "Security compliance for startups",
+        "Evidence management"
+      ],
+      "description": "Builds SOC2Starter, a SOC 2 readiness and evidence tool for small B2B SaaS teams."
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://soc-2-compliance.vercel.app/#website",
+      "url": "https://soc-2-compliance.vercel.app/",
+      "name": "SOC2Starter",
+      "description": "SOC 2 readiness and evidence management for 5-50 person B2B SaaS startups.",
+      "publisher": {
+        "@id": "https://soc-2-compliance.vercel.app/#organization"
+      },
+      "inLanguage": "en"
+    },
+    {
+      "@type": "WebPage",
+      "@id": "https://soc-2-compliance.vercel.app/blog/soc-2-incident-response-plan#webpage",
+      "url": "https://soc-2-compliance.vercel.app/blog/soc-2-incident-response-plan",
+      "name": "SOC 2 Incident Response Plan: Writing It and Testing It",
+      "description": "SOC 2 needs an incident response plan and evidence it was exercised. What the plan must contain, how to run an hour-long tabletop, and the record to keep.",
+      "isPartOf": {
+        "@id": "https://soc-2-compliance.vercel.app/#website"
+      },
+      "inLanguage": "en",
+      "datePublished": "2026-11-07",
+      "dateModified": "2026-11-07",
+      "primaryImageOfPage": {
+        "@id": "https://soc-2-compliance.vercel.app/#logo"
+      },
+      "breadcrumb": {
+        "@id": "https://soc-2-compliance.vercel.app/blog/soc-2-incident-response-plan#breadcrumb"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://soc-2-compliance.vercel.app/blog/soc-2-incident-response-plan#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://soc-2-compliance.vercel.app/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Guides",
+          "item": "https://soc-2-compliance.vercel.app/blog"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Incident response",
+          "item": "https://soc-2-compliance.vercel.app/blog/soc-2-incident-response-plan"
+        }
+      ]
+    },
+    {
+      "@type": "BlogPosting",
+      "@id": "https://soc-2-compliance.vercel.app/blog/soc-2-incident-response-plan#post",
+      "headline": "SOC 2 Incident Response Plan: Writing It and Testing It",
+      "description": "SOC 2 needs an incident response plan and evidence it was exercised. What the plan must contain, how to run an hour-long tabletop, and the record to keep.",
+      "url": "https://soc-2-compliance.vercel.app/blog/soc-2-incident-response-plan",
+      "datePublished": "2026-11-07",
+      "dateModified": "2026-11-07",
+      "author": {
+        "@id": "https://soc-2-compliance.vercel.app/#deepak"
+      },
+      "publisher": {
+        "@id": "https://soc-2-compliance.vercel.app/#organization"
+      },
+      "mainEntityOfPage": {
+        "@id": "https://soc-2-compliance.vercel.app/blog/soc-2-incident-response-plan#webpage"
+      },
+      "image": "https://soc-2-compliance.vercel.app/assets/og-image.png",
+      "inLanguage": "en",
+      "articleSection": "Policies",
+      "wordCount": 1267,
+      "timeRequired": "PT8M"
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://soc-2-compliance.vercel.app/blog/soc-2-incident-response-plan#faq",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Does SOC 2 require an incident response plan?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. The Security criteria, specifically CC7.3 to CC7.5, require that you evaluate security events, respond to incidents through a defined process and recover from them, and a written, approved incident response plan is how almost every company meets that. It is one of the policies auditors ask for first."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Does the plan have to be tested?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "In practice, yes. Auditors expect evidence that the plan was exercised during the observation window, either through a real incident handled under the plan with a written review, or through a test such as a tabletop exercise, usually once a year. A plan that was approved and never used is the most common incident response gap. Confirm with your auditor which they accept."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What is a tabletop exercise?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "A structured meeting, typically about an hour, in which the people who would respond to an incident walk through a realistic scenario on paper. A facilitator introduces the scenario in stages and the team decides what they would do at each one. No systems are touched. The output is a short record of the scenario, the decisions, the gaps found and the follow-up actions."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What notification window should we commit to?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "The shortest one you can reliably meet, measured from when you confirm an incident affects the customer rather than from the first alert. Enterprise contracts commonly ask for 24 to 72 hours, and some laws are shorter. SOC 2 itself sets no window, but whatever you sign becomes the standard your incident records are measured against."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Do we have to report incidents to customers?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "SOC 2 does not itself require customer notification, but your contracts, data processing agreements and applicable breach notification laws very often do, especially where personal data is involved. Your plan should state who decides whether notification is required and how quickly, and the incident record should show what was decided and when."
+          }
+        }
+      ]
+    }
+  ]
+}
+</script>
+</body>
+</html>

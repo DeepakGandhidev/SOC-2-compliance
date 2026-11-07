@@ -50,6 +50,9 @@ Written for founders preparing for a first audit. Each opens with a direct answe
 - [How to choose a SOC 2 auditor](https://soc-2-compliance.vercel.app/blog/soc-2-choosing-an-auditor): Only a CPA firm can issue the report. How to shortlist, the nine questions to ask, and the answers worth walking away from.
 - [SOC 2 bridge letters, explained](https://soc-2-compliance.vercel.app/blog/soc-2-bridge-letter): Covers the gap between your report period and today. You write it, not your auditor; three months is the normal maximum.
 - [SOC 2 offboarding, and the evidence it has to leave](https://soc-2-compliance.vercel.app/blog/soc-2-offboarding-checklist): What to revoke, the timeframe to commit to, and the dated record an auditor expects per departure.
+- [How to run a SOC 2 risk assessment](https://soc-2-compliance.vercel.app/blog/soc-2-risk-assessment): CC3 asks for a documented, dated exercise, not a risk programme. The one table that satisfies it, three-level scoring, and the fraud risks first drafts miss.
+- [The SOC 2 incident response plan, and testing it](https://soc-2-compliance.vercel.app/blog/soc-2-incident-response-plan): The plan is half the control; auditors expect a real incident or a tabletop in the period. What the plan must contain and the record a one-hour tabletop leaves.
+- [SOC 2 vendor and subprocessor management](https://soc-2-compliance.vercel.app/blog/soc-2-vendor-management): CC9.2 in practice. Which vendors are in scope, why the subprocessor list must match the privacy policy, and what to read in a vendor's SOC 2 report.
 
 ## Product
 

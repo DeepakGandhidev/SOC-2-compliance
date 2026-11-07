@@ -15,18 +15,18 @@ Open Graph and Twitter cards, and exactly one JSON-LD graph with no dangling ref
 | `robots.txt` | Explicitly allows 18 AI crawlers by name — GPTBot, OAI-SearchBot, ClaudeBot, PerplexityBot, Google-Extended, Applebot-Extended and the rest — because a citation in an answer is worth more to an unknown company than a click |
 | `llms.txt` | The emerging convention for telling an LLM what a site is, in the words you want used. States plainly that the product prepares you for SOC 2 and does not certify you, so a model quoting it does not overclaim |
 | Entity graph | `Organization`, `Person`, `WebSite`, `ImageObject`, `WebPage`/`AboutPage`/`ContactPage`/`CollectionPage`, `BreadcrumbList` on every page, linked by `@id` rather than repeated |
-| Rich-result types | `SoftwareApplication` with all three `Offer`s, `FAQPage` (35 questions), `BlogPosting` with word counts and reading time, `HowTo` with five anchored steps, `ItemList` of the 28 evidence items |
+| Rich-result types | `SoftwareApplication` with all three `Offer`s, `FAQPage` (95 questions across the guides), `BlogPosting` with word counts and reading time, `HowTo` with five anchored steps, `ItemList` of the 28 evidence items |
 | `max-snippet:-1` | Lets Google quote a whole answer rather than 160 characters. `max-image-preview:large` for the card |
 | Section anchors + contents | Every `h2`/`h3` in a guide has a stable id, and each `HowTo` step links to the exact section it describes — so an answer engine can cite one section, not a page |
 | `404.html` | A real one, `noindex, follow`, linking everything |
 | `/app` excluded | `noindex, nofollow` on the shell and disallowed in robots.txt — it is a login wall that renders client-side, so a crawler only ever sees an empty page. Re-applied by `build:web` on every rebuild |
 | Cache headers | Immutable for the fingerprinted app bundle, a week for `/assets` |
-| Seven guides at `/blog` | 1,200–1,850 words each, targeting the questions buyers actually search before a first audit |
+| Nineteen guides at `/blog` | 1,200–1,850 words each, targeting the questions buyers actually search before a first audit |
 | Answer-shaped structure | Every guide opens with a **short answer** block that stands alone, so Google's featured snippets and AI answer engines can lift it without the surrounding page |
-| `FAQPage` schema on every guide | 5 questions each, 35 total, phrased as people ask them and answered in full sentences |
+| `FAQPage` schema on every guide | 5 questions each, 95 total, phrased as people ask them and answered in full sentences |
 | `BlogPosting` + `BreadcrumbList` schema | Author, publisher, dates, and the position of each page in the site |
 | Internal linking | Every guide links to two or three others and to `/features`; the homepage, `/features` and `/pricing` link into the guides |
-| `sitemap.xml`, canonicals, Open Graph | All sixteen public URLs, with `lastmod` on the guides |
+| `sitemap.xml`, canonicals, Open Graph | All 28 public URLs, with `lastmod` on the guides |
 | Static HTML, no JS | Sub-second render, which is the one ranking factor this site is genuinely excellent at |
 
 The full page-by-page keyword map is in [KEYWORDS.md](KEYWORDS.md).
@@ -140,12 +140,8 @@ actually asking, and be linkable enough that people cite you.
 
 ## What to write next
 
-Ordered by intent, following the same pattern as the existing guides:
-
-- SOC 2 security questionnaire: how to answer the 40 questions enterprises send
-- Do you need a penetration test for SOC 2?
-- SOC 2 for a company with no dedicated security team
-- What auditors look for in an access review (and how to run your first one)
-- SOC 2 Trust Services Criteria explained in plain English
-- Vanta vs Drata vs doing it yourself — a genuinely fair comparison, which is rare and
-  therefore linkable
+The backlog lives in `scripts/topics.json`, in intent order, and
+`./scripts/next-topic.py` shows what is left. Every topic that used to be listed here
+has been written except the Vanta/Drata comparison, which stays deferred until there is
+organic traffic for it to convert. After the backlog, take topics from Search Console
+impressions rather than from guesswork.
