@@ -19,7 +19,7 @@ HASH="${HASH:0:8}"
 
 if [ "$(uname)" = "Darwin" ]; then SEDI=(sed -i ''); else SEDI=(sed -i); fi
 
-FILES=$(find . -name '*.html' -not -path './.opencode/*' -not -path './app/*' | sort)
+FILES=$(find . -name '*.html' -not -path './.opencode/*' -not -path './.claude/*' -not -path './app/*' | sort)
 N=0
 while IFS= read -r f; do
   before=$(md5 -q "$f" 2>/dev/null || md5sum "$f" | cut -d' ' -f1)
@@ -31,7 +31,7 @@ done <<< "$FILES"
 echo
 echo "stylesheet hash: $HASH"
 echo "updated $N file(s)"
-MISSING=$(grep -rL "style.css?v=${HASH}" --include="*.html" . 2>/dev/null | grep -v "/.opencode/" | grep -v "/app/" || true)
+MISSING=$(grep -rL "style.css?v=${HASH}" --include="*.html" . 2>/dev/null | grep -v "/.opencode/" | grep -v "/.claude/" | grep -v "/app/" || true)
 if [ -n "$MISSING" ]; then
   echo
   echo "note: these HTML files do not reference the stylesheet at all:"

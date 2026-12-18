@@ -1,0 +1,85 @@
+{
+  "slug": "soc-2-what-happens-during-fieldwork",
+  "title": "What Actually Happens During SOC 2 Fieldwork",
+  "h1": "What actually happens during SOC 2 fieldwork",
+  "description": "SOC 2 fieldwork week by week: the request list, walkthroughs, how auditors sample, what slows it down, how exceptions get raised, and when the report arrives.",
+  "section": "Audit",
+  "crumb": "Fieldwork",
+  "cardBlurb": "The request list, the walkthrough call, how sampling actually works, and the handful of habits that decide whether fieldwork takes three weeks or ten.",
+  "readingTime": 8,
+  "shortAnswer": "<p>Fieldwork is the part of a SOC 2 audit where the auditor tests your controls against evidence. It runs in four movements: a <strong>request list</strong> of everything they will need, <strong>walkthroughs</strong> where you show one example of each control working, <strong>sample testing</strong> where they pick items from your full populations (every new hire, every change, every offboarding in the period) and ask for proof on each, and <strong>follow-up</strong> on anything that does not match. For a prepared startup it takes roughly two to five weeks, and the draft report follows a few weeks later. What makes it long is almost never the auditor; it is slow answers and populations nobody can produce.</p>",
+  "sections": [
+    {
+      "h2": "The shape of the engagement",
+      "html": "<p>Fieldwork is not one event. It is a sequence, and knowing the order removes most of the anxiety:</p>\n    <ol>\n      <li><strong>Kickoff.</strong> A call to confirm scope, the systems in it, the Trust Services Criteria you chose, the dates of the observation window, and who on your side answers what. Expect it a week or two before testing starts.</li>\n      <li><strong>The request list.</strong> Often called the PBC list, for &ldquo;provided by client&rdquo;. A spreadsheet of every document, export and screenshot the auditor will need, usually tied to a portal where you upload against each line. For a first Security-only report it commonly runs to a hundred or more lines.</li>\n      <li><strong>Walkthroughs.</strong> Screen-share sessions where the people who run each process show how it works.</li>\n      <li><strong>Testing.</strong> The auditor selects samples and asks for evidence on each one.</li>\n      <li><strong>Follow-up.</strong> Questions on anything unclear, and a decision on anything that failed.</li>\n      <li><strong>Close-out.</strong> You sign a management representation letter, the auditor reviews your system description and assertion, and a draft report goes back and forth until it is issued.</li>\n    </ol>\n    <p>The difference between the two report types matters here. A <a href=\"/blog/soc-2-type-1-vs-type-2\">Type 1</a> tests whether controls are designed and in place on a single date, so it is mostly walkthroughs and one example each. A Type 2 tests whether they <em>operated</em> across the whole observation window, which is where sampling comes in and where most of the effort goes.</p>\n    <p>Some firms split a Type 2 into an <strong>interim</strong> visit partway through the window and a <strong>roll-forward</strong> after it ends. That spreads the work out but does not reduce it.</p>"
+    },
+    {
+      "h2": "How sampling works",
+      "html": "<p>For a Type 2 the auditor does not check every item. They ask for the <strong>population</strong> &mdash; the complete list of every occurrence of a control in the window &mdash; and pick a sample from it.</p>\n    <p>The population is the part founders underestimate. Every new hire, every leaver, every production change, every access request, every quarterly access review: each needs a list that is complete and that came out of a system rather than someone's memory. The auditor will want to know where it came from and may watch you run the query or export it on a screen share, because a sample drawn from an incomplete list proves nothing. Auditors call this information produced by the entity, and they test it.</p>\n    <p>Sample size depends mainly on how often the control runs. The exact numbers come from each firm's methodology, but the ranges commonly used look like this:</p>\n    <div class=\"table-wrap\">\n    <table>\n      <thead><tr><th>How often the control runs</th><th>Typical sample</th></tr></thead>\n      <tbody>\n        <tr><td>Annually</td><td>1</td></tr>\n        <tr><td>Quarterly</td><td>2</td></tr>\n        <tr><td>Monthly</td><td>2&ndash;5</td></tr>\n        <tr><td>Weekly</td><td>5&ndash;15</td></tr>\n        <tr><td>Daily</td><td>20&ndash;40</td></tr>\n        <tr><td>Many times a day, or per event</td><td>25&ndash;60, fewer if the population is small</td></tr>\n      </tbody>\n    </table>\n    </div>\n    <p>Two consequences follow. First, small populations get tested almost in full: if you hired six people in the window, expect the auditor to look at most or all of them. Second, controls that run once a year, like the <a href=\"/blog/soc-2-risk-assessment\">risk assessment</a> or the annual policy review, have a sample of one, so there is nowhere to hide if that one is missing.</p>\n    <p>Automated controls are treated differently. If a setting enforces something &mdash; branch protection that blocks unreviewed merges, a password policy in your identity provider &mdash; the auditor can test the configuration once and confirm it did not change during the window, instead of sampling every event.</p>"
+    },
+    {
+      "h2": "The walkthrough call",
+      "html": "<p>A walkthrough is the auditor asking the person who runs a process to show it working, start to finish, once. &ldquo;Show me how a new engineer gets access to production.&rdquo; &ldquo;Show me the last change that went to production and where it was reviewed.&rdquo;</p>\n    <p>It is a test of design and implementation, not a trap. The auditor is checking that what your policies say matches what people do, and learning your systems well enough to know what to ask for during testing. A good walkthrough shortens everything after it.</p>\n    <p>How to prepare:</p>\n    <ul>\n      <li><strong>Send the person who does the work.</strong> The engineer who approves pull requests explains change management better than a founder reciting the policy.</li>\n      <li><strong>Have a real example open.</strong> A recent ticket, a recent offboarding, a recent access review, already found before the call.</li>\n      <li><strong>Read your own policy first.</strong> If the policy says access reviews are quarterly and signed off by the CTO, the walkthrough should show exactly that. Gaps between the document and reality are where exceptions start.</li>\n      <li><strong>Answer what was asked.</strong> Volunteering an unrelated weakness on the call does not help anyone; fixing it before the next window does.</li>\n    </ul>"
+    },
+    {
+      "h2": "Evidence requests and turnaround",
+      "html": "<p>After walkthroughs, the auditor sends sample selections: &ldquo;for these eight hires, provide the signed acceptable use policy, the background check confirmation and the security training record&rdquo;. Each selection becomes a request with a due date.</p>\n    <p>What good evidence looks like is covered in detail in <a href=\"/blog/soc-2-evidence-checklist\">what evidence a SOC 2 auditor actually asks for</a>, but three rules cover most of it:</p>\n    <ul>\n      <li><strong>Dated and attributable.</strong> A screenshot needs the date, the system and ideally the URL visible. An approval needs to show who approved and when.</li>\n      <li><strong>System-generated where possible.</strong> An export from the ticketing system beats a spreadsheet someone typed.</li>\n      <li><strong>Named the way the request is named.</strong> When the auditor asked for item 4.2 for hire #3, the file should say so. It sounds trivial and saves days.</li>\n    </ul>\n    <p>Most firms expect requests back within two or three business days. Every day you sit on a request is usually a day added to the end of fieldwork, because the auditor moves on to another client and comes back when they can.</p>"
+    },
+    {
+      "h2": "What slows fieldwork down most",
+      "html": "<p>In rough order of how much time they cost:</p>\n    <ol>\n      <li><strong>Populations nobody can produce.</strong> &ldquo;We don't have a list of everyone who left in March&rdquo; stops testing on that control cold. Know before the window ends where every population will come from.</li>\n      <li><strong>One person holding every answer.</strong> If the CTO is the only one who can answer and is also shipping a release, fieldwork waits. Name a single coordinator who chases answers internally and owns the request list.</li>\n      <li><strong>Evidence that has to be recreated.</strong> Reviews that happened but were never recorded, approvals given in a hallway, a training platform that deleted completion records. None of this can be fixed during fieldwork, only before the window.</li>\n      <li><strong>Batches of partial answers.</strong> Uploading half the evidence for a request triggers a follow-up for the other half. One complete answer is faster than three partial ones.</li>\n      <li><strong>Scope surprises.</strong> A system nobody mentioned at kickoff appears in a walkthrough, and now it needs testing too. Settle the <a href=\"/blog/soc-2-readiness-checklist\">scope during readiness</a>, not during the audit.</li>\n    </ol>\n    <p>None of these are about the quality of your security. A well-run twelve-person company can still lose weeks to them.</p>"
+    },
+    {
+      "h2": "How exceptions get raised",
+      "html": "<p>An exception is a sample that did not meet the control as described: an offboarding where access was removed nine days late against a policy that says one day, an access review that was skipped one quarter, a change merged without approval.</p>\n    <p>The auditor will raise it with you before it goes in the report, usually by email or on a call, and ask what happened. Depending on their methodology they may expand the sample to see whether it was isolated, and they will want to know whether anything compensated for it &mdash; for example, the late offboarding involved an account that had been disabled at the identity provider on day one, so no access actually remained.</p>\n    <p>You will be asked for a <strong>management response</strong>: a short statement of what happened, why, and what you changed. That response is printed alongside the exception in the report, and it is what your customers will read. Honest and specific beats defensive.</p>\n    <p>An exception does not mean you failed. A single deviation in a large sample is often reported as an exception while the overall opinion stays unqualified. A qualified opinion is reserved for cases where the auditor concludes a criterion was not met at all. Isolated, explained exceptions are common in first reports, and most buyers' security reviewers know it.</p>"
+    },
+    {
+      "h2": "From end of window to issued report",
+      "html": "<p>For a Type 2, the clock that matters to sales starts when the observation window closes. A typical path for a prepared startup:</p>\n    <div class=\"table-wrap\">\n    <table>\n      <thead><tr><th>Stage</th><th>Typical length</th></tr></thead>\n      <tbody>\n        <tr><td>Window closes to fieldwork start</td><td>0&ndash;2 weeks, if scheduled in advance</td></tr>\n        <tr><td>Fieldwork: walkthroughs, testing, follow-up</td><td>2&ndash;5 weeks</td></tr>\n        <tr><td>Draft report and your review</td><td>1&ndash;3 weeks</td></tr>\n        <tr><td>Final report issued</td><td>About a week after you sign off</td></tr>\n      </tbody>\n    </table>\n    </div>\n    <p>So roughly one to three months from the end of the window to a report in hand, at the shorter end if your evidence is organised and someone answers requests the same day. Book the auditor well before the window ends, because popular firms fill up, and see <a href=\"/blog/soc-2-timeline\">how long SOC 2 takes end to end</a> for the months before fieldwork.</p>\n    <p>During the draft review, read the <strong>system description</strong> carefully. You wrote it, the auditor tested against it, and it is the section prospects read most closely after the opinion. Then plan what you will hand customers between this report and the next one: that is what a <a href=\"/blog/soc-2-bridge-letter\">bridge letter</a> is for.</p>"
+    }
+  ],
+  "faq": [
+    {
+      "q": "How long does SOC 2 fieldwork take?",
+      "a": "For a prepared startup with a Security-only scope, fieldwork usually takes two to five weeks from the first walkthrough to the last closed request. A Type 1 is shorter because it tests a single date. The biggest variable is how quickly you produce complete populations and answer evidence requests, not the auditor's pace."
+    },
+    {
+      "q": "What is a walkthrough in a SOC 2 audit?",
+      "a": "A walkthrough is a session, usually a screen share, where the person who runs a process shows the auditor one real example of it from start to finish, such as onboarding a new engineer or deploying a change. It confirms the control is designed and implemented as your policies describe, and it tells the auditor what evidence to request during testing."
+    },
+    {
+      "q": "How does a SOC 2 auditor sample evidence?",
+      "a": "The auditor asks for the complete population of each control's occurrences during the observation window, checks that the list is complete, and selects a sample from it. Sample size depends on how often the control runs: commonly one for an annual control, two for a quarterly one, and twenty or more for daily or per-event controls. Automated controls can often be tested once through their configuration."
+    },
+    {
+      "q": "What happens if the auditor finds an exception?",
+      "a": "The auditor raises it with you before the report is drafted, may expand the sample to check whether it was isolated, and asks for a management response explaining what happened and what changed. The exception and your response appear in the report. An isolated, explained exception usually does not change the overall opinion; a qualified opinion is for when a criterion was not met."
+    },
+    {
+      "q": "How long after fieldwork do we get the SOC 2 report?",
+      "a": "A draft report typically arrives one to three weeks after fieldwork closes, and the final report about a week after you approve the draft. Counting from the end of a Type 2 observation window, one to three months to an issued report is typical, with the shorter end depending on organised evidence and fast answers."
+    }
+  ],
+  "readNext": [
+    [
+      "/blog/soc-2-evidence-checklist",
+      "What evidence a SOC 2 auditor actually asks for"
+    ],
+    [
+      "/blog/soc-2-choosing-an-auditor",
+      "How to choose a SOC 2 auditor"
+    ],
+    [
+      "/blog/soc-2-type-1-vs-type-2",
+      "SOC 2 Type 1 vs Type 2"
+    ],
+    [
+      "/blog/soc-2-timeline",
+      "How long SOC 2 takes"
+    ],
+    [
+      "/blog/soc-2-bridge-letter",
+      "What a SOC 2 bridge letter is for"
+    ]
+  ]
+}

@@ -34,7 +34,7 @@ cd "$(dirname "$0")/.."
 
 FILES=$(grep -rl "$OLD" \
   --include="*.html" --include="*.txt" --include="*.xml" --include="*.json" --include="*.md" \
-  . 2>/dev/null | grep -v "/.opencode/" | grep -v "/node_modules/" || true)
+  . 2>/dev/null | grep -v "/.opencode/" | grep -v "/.claude/" | grep -v "/node_modules/" || true)
 
 if [ -z "$FILES" ]; then
   echo "Nothing to do — no file references $OLD"
@@ -64,7 +64,7 @@ while IFS= read -r f; do
 done <<< "$FILES"
 
 echo
-LEFT=$(grep -rl "$OLD" --include="*.html" --include="*.txt" --include="*.xml" --include="*.json" --include="*.md" . 2>/dev/null | grep -v "/.opencode/" || true)
+LEFT=$(grep -rl "$OLD" --include="*.html" --include="*.txt" --include="*.xml" --include="*.json" --include="*.md" . 2>/dev/null | grep -v "/.opencode/" | grep -v "/.claude/" || true)
 if [ -n "$LEFT" ]; then
   echo "WARNING — still referencing the old origin:"
   echo "$LEFT"

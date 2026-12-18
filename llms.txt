@@ -53,6 +53,7 @@ Written for founders preparing for a first audit. Each opens with a direct answe
 - [How to run a SOC 2 risk assessment](https://soc-2-compliance.vercel.app/blog/soc-2-risk-assessment): CC3 asks for a documented, dated exercise, not a risk programme. The one table that satisfies it, three-level scoring, and the fraud risks first drafts miss.
 - [The SOC 2 incident response plan, and testing it](https://soc-2-compliance.vercel.app/blog/soc-2-incident-response-plan): The plan is half the control; auditors expect a real incident or a tabletop in the period. What the plan must contain and the record a one-hour tabletop leaves.
 - [SOC 2 vendor and subprocessor management](https://soc-2-compliance.vercel.app/blog/soc-2-vendor-management): CC9.2 in practice. Which vendors are in scope, why the subprocessor list must match the privacy policy, and what to read in a vendor's SOC 2 report.
+- [What actually happens during SOC 2 fieldwork](https://soc-2-compliance.vercel.app/blog/soc-2-what-happens-during-fieldwork): The request list, walkthroughs, how auditors size samples by control frequency, what slows fieldwork down, how exceptions are raised, and one to three months from window close to report.
 
 ## Product
 

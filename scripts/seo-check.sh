@@ -13,7 +13,7 @@ echo "Auditing on-page SEO for $HOST"
 echo
 
 echo "PAGES"
-PAGES=$(find . -name '*.html' -not -path './.opencode/*' -not -path './app/*' -not -name 'google*.html' | sort)
+PAGES=$(find . -name '*.html' -not -path './.opencode/*' -not -path './.claude/*' -not -path './app/*' -not -name 'google*.html' | sort)
 for f in $PAGES; do
   base=$(basename "$f")
   robots=$(grep -o 'name="robots" content="[^"]*"' "$f" | head -1 | sed 's/.*content="//;s/"$//')
@@ -36,6 +36,27 @@ for f in $PAGES; do
 
   if [ -n "$problems" ]; then bad "${f#./}" "$problems"; else note "${f#./}" "ok"; fi
 done
+
+echo
+echo "STRUCTURE"
+# One page chrome per page, no repeated ids, no guide recommending itself.
+# A generator bug once stitched a second footer and read-next list into 13
+# guides; nothing else in this audit would have noticed.
+for f in $PAGES; do
+  case "$(grep -o 'name="robots" content="[^"]*"' "$f" | head -1)" in *noindex*) continue ;; esac
+  problems=""
+  [ "$(grep -c '<footer' "$f")" -ne 1 ] && problems="$problems footers=$(grep -c '<footer' "$f")"
+  [ "$(grep -c '<header' "$f")" -ne 1 ] && problems="$problems headers=$(grep -c '<header' "$f")"
+  dups=$(grep -o ' id="[^"]*"' "$f" | sort | uniq -d | tr -d ' \n')
+  [ -n "$dups" ] && problems="$problems dup-ids:$dups"
+  case "$f" in ./blog/soc-2-*)
+    arts=$(grep -c '</article>' "$f"); [ "$arts" -ne 1 ] && problems="$problems articles=$arts"
+    slug=$(basename "$f" .html)
+    sed -n '/id="read-next"/,/<\/ul>/p' "$f" | grep -q "href=\"/blog/$slug\"" && problems="$problems links-to-itself" ;;
+  esac
+  if [ -n "$problems" ]; then bad "${f#./}" "$problems"; fi
+done
+echo "  checked header/footer/article counts, duplicate ids, self-links"
 
 echo
 echo "SITEMAP"
