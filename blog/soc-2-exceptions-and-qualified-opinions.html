@@ -1,0 +1,431 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#f4f6f9" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0b1018" media="(prefers-color-scheme: dark)">
+<title>SOC 2 Exceptions: What Happens If You Fail</title>
+<meta name="description" content="Can you fail SOC 2? What exceptions and qualified opinions mean, what customers do with them, how to write a management response, and when to restart the window.">
+<link rel="preload" href="/assets/fonts/public-sans.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/newsreader.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/style.css?v=86ea3108">
+<link rel="icon" href="/assets/favicon.png" type="image/png">
+<link rel="apple-touch-icon" href="/assets/favicon.png">
+<link rel="canonical" href="https://soc-2-compliance.vercel.app/blog/soc-2-exceptions-and-qualified-opinions">
+<meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1">
+<link rel="alternate" hreflang="en" href="https://soc-2-compliance.vercel.app/blog/soc-2-exceptions-and-qualified-opinions">
+<link rel="alternate" hreflang="x-default" href="https://soc-2-compliance.vercel.app/blog/soc-2-exceptions-and-qualified-opinions">
+<meta name="author" content="Deepak Gandhi">
+<meta property="og:title" content="SOC 2 Exceptions: What Happens If You Fail">
+<meta property="og:description" content="Can you fail SOC 2? What exceptions and qualified opinions mean, what customers do with them, how to write a management response, and when to restart the window.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://soc-2-compliance.vercel.app/blog/soc-2-exceptions-and-qualified-opinions">
+<meta property="og:site_name" content="SOC2Starter">
+<meta property="article:published_time" content="2026-12-18T00:00:00+00:00">
+<meta property="article:modified_time" content="2026-12-18T00:00:00+00:00">
+<meta property="article:author" content="Deepak Gandhi">
+<meta property="article:section" content="Audit">
+<meta property="article:tag" content="SOC 2">
+<meta property="og:image" content="https://soc-2-compliance.vercel.app/assets/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://soc-2-compliance.vercel.app/assets/og-image.png">
+</head>
+<body>
+<header class="site">
+  <div class="wrap">
+    <a class="brand" href="/"><span class="mark">S2</span> SOC2Starter</a>
+    <nav class="site">
+      <a href="/features">Features</a>
+      <a href="/pricing">Pricing</a>
+      <a href="/blog" aria-current="page">Blog</a>
+      <a href="/about">About</a>
+      <a href="/contact">Contact</a>
+      <a href="/app/auth/login">Sign in</a>
+      <a class="btn btn-primary" href="/app/auth/signup" style="padding:9px 16px">Start free trial</a>
+    </nav>
+  </div>
+</header>
+
+<article class="article">
+  <div class="wrap">
+    <p class="crumbs"><a href="/">Home</a> &rsaquo; <a href="/blog">Guides</a> &rsaquo; Exceptions</p>
+    <h1>SOC 2 exceptions: what happens if you fail</h1>
+    <p class="post-meta">Updated 2026-12-18 &middot; 8 min read &middot; by Deepak Gandhi, who builds
+    <a href="/features">SOC2Starter</a></p>
+
+    <div class="answer">
+      <span class="label">The short answer</span>
+      <p>You cannot fail SOC 2 in the pass-or-fail sense. The auditor issues an <strong>opinion</strong>, and there are four: <strong>unmodified</strong> (clean), <strong>qualified</strong> (clean &ldquo;except for&rdquo; a specific criterion that was not met), <strong>adverse</strong> (problems so widespread the controls did not meet the criteria) and a <strong>disclaimer</strong> (the auditor could not get enough evidence to form a view). Separately, any sample that did not match a control is listed as an <strong>exception</strong>, with your management response beside it. A few explained exceptions under a clean opinion are common in first reports and most buyers accept them. A qualified opinion usually means a harder conversation with customers rather than a lost deal. Adverse opinions and disclaimers are the real failures, and they are rare for a company that did its readiness work.</p>
+    </div>
+
+    <nav class="toc" aria-label="On this page">
+      <p class="toc-title">On this page</p>
+      <ol>
+        <li><a href="#you-cannot-fail-soc-2-exactly">You cannot fail SOC 2, exactly</a></li>
+        <li><a href="#exceptions-versus-a-qualified-opinion">Exceptions versus a qualified opinion</a></li>
+        <li><a href="#what-lands-in-the-report">What lands in the report</a></li>
+        <li><a href="#what-customers-do-when-they-read-one">What customers do when they read one</a></li>
+        <li><a href="#management-responses">Management responses</a></li>
+        <li><a href="#remediating-before-the-next-period">Remediating before the next period</a></li>
+        <li><a href="#when-to-restart-the-window-instead">When to restart the window instead</a></li>
+        <li><a href="#questions-people-ask">Questions people ask</a></li>
+      </ol>
+    </nav>
+
+    <h2 id="you-cannot-fail-soc-2-exactly">You cannot fail SOC 2, exactly</h2>
+    <p>A SOC 2 report is an attestation, not a certificate. An independent CPA firm examines your controls and gives an opinion on whether they were suitably designed &mdash; and, for a <a href="/blog/soc-2-type-1-vs-type-2">Type 2</a>, whether they operated effectively across the observation window &mdash; to meet the Trust Services Criteria you put in scope. There is no score and no pass mark. There is an opinion, and there are four kinds:</p>
+    <div class="table-wrap">
+    <table>
+      <thead><tr><th>Opinion</th><th>What it says</th><th>How readers treat it</th></tr></thead>
+      <tbody>
+        <tr><td>Unmodified</td><td>Controls met the criteria in all material respects. Older reports call it &ldquo;unqualified&rdquo;</td><td>The clean report. Exceptions can still be listed inside it</td></tr>
+        <tr><td>Qualified</td><td>Controls met the criteria <em>except for</em> one or more specific matters, which are material but contained</td><td>Usable, with explanation</td></tr>
+        <tr><td>Adverse</td><td>The problems were material and pervasive: the controls did not meet the criteria</td><td>Treated as a failure by most readers</td></tr>
+        <tr><td>Disclaimer</td><td>The auditor could not obtain enough evidence to form an opinion at all</td><td>Effectively no report</td></tr>
+      </tbody>
+    </table>
+    </div>
+    <p>So when founders ask whether they can fail, the honest answer is: an adverse opinion or a disclaimer is what failing looks like, and both are unusual for a company that did its readiness work first. A disclaimer in particular tends to come from going into an audit unprepared &mdash; records that cannot be produced, populations nobody can export, a scope that turns out not to exist.</p>
+    <p>Nothing in the final report should surprise you. The auditor raises problems during <a href="/blog/soc-2-what-happens-during-fieldwork">fieldwork</a>, discusses them with you, and sends a draft before anything is issued. If an audit is heading somewhere you cannot use, you will know weeks in advance.</p>
+
+    <h2 id="exceptions-versus-a-qualified-opinion">Exceptions versus a qualified opinion</h2>
+    <p>These two get confused constantly, and the difference is the whole story.</p>
+    <p>An <strong>exception</strong> (auditors also say deviation) is a test result. The auditor picked a sample, and one item did not match the control as described: a leaver whose access was removed nine days late against a policy that says one, a pull request merged without a review, a quarter where the access review was skipped.</p>
+    <p>An <strong>opinion</strong> is a conclusion about the criteria. Each criterion is usually covered by several controls, so when a sample fails the auditor works through a sequence before deciding anything:</p>
+    <ol>
+      <li><strong>Why did it happen?</strong> A one-off mistake is evaluated differently from a process that does not exist.</li>
+      <li><strong>Is it isolated?</strong> They may expand the sample to find out.</li>
+      <li><strong>Did something else cover the same risk?</strong> If an automated deprovisioning job removed the leaver's main access on day one and only a minor tool lingered, the criterion may still have been met.</li>
+      <li><strong>Was the criterion met overall?</strong> Only a &ldquo;no&rdquo; here changes the opinion.</li>
+    </ol>
+    <p>The thresholds come from each audit firm's methodology, so treat these as tendencies rather than rules. One late offboarding in a sample of twenty usually stays an exception under a clean opinion. What tends to produce a qualification is a control that did not operate at all for a meaningful part of the window, a pattern of failures in the same control, or an important control with nothing else backing it up: no <a href="/blog/soc-2-access-review">access reviews</a> performed in the whole period, no evidence of security training for anyone, production changes with no review trail.</p>
+
+    <h2 id="what-lands-in-the-report">What lands in the report</h2>
+    <p>A Type 2 report has a predictable structure, and knowing where things go tells you what a reader will see first:</p>
+    <ul>
+      <li><strong>The auditor's report.</strong> The opinion. For a qualified opinion, the wording changes to &ldquo;except for&rdquo; and a separate paragraph names the criterion that was not met and why.</li>
+      <li><strong>Management's assertion.</strong> Your own statement about the system and the controls. It has to be consistent with the opinion, so a qualification means revising it too.</li>
+      <li><strong>The system description.</strong> What you do, what is in scope, and how the controls work. You write it.</li>
+      <li><strong>Controls, tests and results.</strong> The long section. For every control: what it is, how the auditor tested it, and the result &mdash; either &ldquo;no exceptions noted&rdquo; or a description of what was found.</li>
+      <li><strong>Other information.</strong> Many reports end with a section of information from management that the auditor does not opine on. Some firms put management responses here.</li>
+    </ul>
+    <p>A typical exception is written plainly: the test performed, then something like &ldquo;for one of 25 terminated employees sampled, access to the support tool was not removed within the timeframe required by policy.&rdquo; No adjectives, no severity rating. Your management response sits beside it or in the other-information section, depending on the firm.</p>
+    <p>Read the draft line by line before it is final. Factual errors in a description of an exception are worth correcting. The finding itself is not up for negotiation.</p>
+
+    <h2 id="what-customers-do-when-they-read-one">What customers do when they read one</h2>
+    <p>The person reading your report on the customer's side is usually a security reviewer or someone in vendor risk, not the buyer who wants your product. Many go straight to two places: the opinion, and a search for the word &ldquo;exception&rdquo;.</p>
+    <p><strong>A clean opinion with a few exceptions</strong> is normal, especially in a first report. Most reviewers read the exception and the response, perhaps ask one follow-up question, and move on.</p>
+    <p><strong>A qualified opinion</strong> usually turns into a follow-up rather than a rejection. Expect to be asked what was fixed, when, and how they can see it is working: a short remediation summary, evidence that the control has operated since, and the date of your next report. Some buyers in regulated industries, such as financial services and healthcare, have procurement rules that require an unmodified opinion or escalate a qualified one to a risk committee, which adds weeks. Whether that applies is worth asking early rather than discovering at the end.</p>
+    <p>Reviewers weigh relevance more than labels. A qualification on security awareness training reads very differently from one on access to production or change management, because the second touches the customer's data directly.</p>
+    <p><strong>An adverse opinion or a disclaimer</strong> is hard to put in front of a buyer at all. Companies that get one usually fix the problems and go through a new period before circulating anything, and in the meantime answer <a href="/blog/soc-2-security-questionnaire">security questionnaires</a> directly.</p>
+    <p>Whatever you have, tell them before they find it. One paragraph in the email that sends the report &mdash; what the exception was, what you changed, since when &mdash; turns a discovery into a disclosure, and reviewers notice the difference.</p>
+
+    <h2 id="management-responses">Management responses</h2>
+    <p>When the auditor finds an exception, they will ask whether you want to include a management response: your short explanation of what happened and what you did about it. It is optional, but there is almost no reason to leave one out, because without it the reader sees the finding and nothing else.</p>
+    <p>The auditor does not test your response, but they do read it, and they will not let it contradict their findings or claim something they know is untrue. A good one has four parts:</p>
+    <ol>
+      <li><strong>What happened</strong>, in one sentence, without minimising it.</li>
+      <li><strong>Why</strong>: the root cause, not the instance.</li>
+      <li><strong>What changed</strong>, specifically.</li>
+      <li><strong>Since when</strong>, so the reader knows how long the fix has been running.</li>
+    </ol>
+    <p>For example: &ldquo;One former employee retained access to the support tool for nine days after leaving, because that tool was not connected to single sign-on and was missing from the <a href="/blog/soc-2-offboarding-checklist">offboarding checklist</a>. In March we connected it to SSO, so access ends when the identity account is disabled, and added it to the checklist. Every departure since has been removed within one business day.&rdquo;</p>
+    <p>What to avoid: disputing the finding, calling it &ldquo;isolated with no impact&rdquo; without evidence, and promising a fix with no date. Reviewers read hundreds of these and can tell a response written to be understood from one written to be skipped.</p>
+
+    <h2 id="remediating-before-the-next-period">Remediating before the next period</h2>
+    <p>SOC 2 is annual. The next auditor &mdash; often the same firm &mdash; will read last year's exceptions and look at those controls more closely, so the fix has to be real and it has to be visible.</p>
+    <ul>
+      <li><strong>Fix the cause, not the case.</strong> Removing the one leaver's access does nothing. Connecting the tool to SSO, adding it to the checklist and assigning an owner does.</li>
+      <li><strong>Make the fix produce evidence.</strong> A control that runs but leaves no dated trail will fail the same way next year. A ticket, a signed review, a log export: whatever the auditor would sample, start producing it now.</li>
+      <li><strong>Give it time to operate.</strong> A fix made in the last week of the next window gives the auditor almost nothing to sample. The earlier it starts, the cleaner the next report.</li>
+      <li><strong>Keep the remediation record.</strong> Customers who read the exception will ask what changed. A one-page note with dates and links to evidence answers it once instead of in every review.</li>
+    </ul>
+    <p>If you hand customers a <a href="/blog/soc-2-bridge-letter">bridge letter</a> between reports, mention the remediation there too. A bridge letter is where material changes since the report period get disclosed, and a control you rebuilt after an exception is a change worth naming.</p>
+
+    <h2 id="when-to-restart-the-window-instead">When to restart the window instead</h2>
+    <p>The hardest version of this question comes mid-window: you discover that a control has not been operating &mdash; no access review was done in the first month, or one system never had MFA enforced. You have three options.</p>
+    <div class="table-wrap">
+    <table>
+      <thead><tr><th>Option</th><th>When it fits</th><th>What it costs</th></tr></thead>
+      <tbody>
+        <tr><td>Carry on and take the exception</td><td>The gap is narrow, explainable and fixed now; a deal needs the report on schedule</td><td>An exception, possibly a qualification, in a report customers will read for a year</td></tr>
+        <tr><td>Move the window start to after the fix</td><td>You are early in the window, testing has not begun, and the gap would probably qualify a criterion buyers care about</td><td>Calendar time equal to the shift, and usually an amended engagement letter</td></tr>
+        <tr><td>Get a Type 1 now, Type 2 later</td><td>A buyer needs something soon and the control is now fixed</td><td>An extra report fee, and the Type 2 still follows</td></tr>
+      </tbody>
+    </table>
+    </div>
+    <p>Moving the window is less dramatic than it sounds. The observation period is a range of dates agreed in the engagement, commonly three to twelve months, and before testing starts many firms will agree to shift it. After they have tested, it is a much harder conversation. Either way, tell your auditor as soon as you find the gap; they cannot fix it for you, but they can tell you what moving the dates involves.</p>
+    <p>The one option that does not exist is creating the missing evidence after the fact. A backdated access review or a policy &ldquo;approved&rdquo; last week with an old date is not an exception waiting to happen; it is misrepresentation to the auditor, and file metadata and system logs make it easy to spot. An honest exception is survivable. That is not. The <a href="/blog/soc-2-evidence-checklist">evidence checklist</a> shows what needs to exist from the first day of the window so you never face the choice.</p>
+
+<h2 id="questions-people-ask">Questions people ask</h2>
+<h3 id="can-you-fail-a-soc-2-audit">Can you fail a SOC 2 audit?</h3>
+<p>Not in a pass-or-fail sense. The auditor issues one of four opinions: unmodified (clean), qualified, adverse or a disclaimer. An adverse opinion, where controls did not meet the criteria, and a disclaimer, where the auditor could not get enough evidence to form a view, are what failing looks like. Both are uncommon for a company that did readiness work before the audit.</p>
+<h3 id="what-is-a-qualified-soc-2-opinion">What is a qualified SOC 2 opinion?</h3>
+<p>A qualified opinion says your controls met the Trust Services Criteria except for one or more specific matters, usually a criterion that was not met because a control did not operate for part of the period or failed repeatedly. The report names the criterion and the reason. It is a modified report, not a failed one, and many customers accept it with a remediation explanation.</p>
+<h3 id="will-customers-reject-a-soc-2-report-with-exceptions">Will customers reject a SOC 2 report with exceptions?</h3>
+<p>Rarely, if the opinion is clean. A few explained exceptions are common in first reports, and most security reviewers read the finding and the management response, then move on. A qualified opinion usually leads to follow-up questions about remediation rather than rejection, though some buyers in regulated industries require an unmodified opinion or escalate qualified ones for review.</p>
+<h3 id="can-we-add-a-management-response-to-a-soc-2-exception">Can we add a management response to a SOC 2 exception?</h3>
+<p>Yes, and you should. The auditor will ask whether you want to include one. It appears beside the exception or in a section of other information, depending on the firm. The auditor does not test it but will not accept anything that contradicts their findings. State what happened, the root cause, what you changed and since when.</p>
+<h3 id="should-we-restart-the-soc-2-observation-window-after-a-control-failure">Should we restart the SOC 2 observation window after a control failure?</h3>
+<p>Consider it if you are early in the window, testing has not started, and the gap would likely qualify a criterion your buyers care about, such as access or change management. Many firms will agree to move the start date before testing begins. If the gap is narrow, already fixed and a deal is waiting, carrying on and taking the exception is often the better trade.</p>
+
+    <div class="callout">
+      <p><strong>See this against your own company.</strong> SOC2Starter turns 19 questions
+      into a personalised list of what you are missing, drafts the policies, and files the
+      evidence against the requirement it proves. Fourteen days free, no card.</p>
+      <p><a class="btn btn-primary" href="/app/auth/signup">Start free</a>
+      <a href="/features" style="margin-left:12px">See everything it does &rarr;</a></p>
+    </div>
+
+    <div class="next-up">
+      <h2 id="read-next">Read next</h2>
+      <ul>
+      <li><a href="/blog/soc-2-what-happens-during-fieldwork">What actually happens during SOC 2 fieldwork</a></li>
+      <li><a href="/blog/soc-2-type-1-vs-type-2">SOC 2 Type 1 vs Type 2</a></li>
+      <li><a href="/blog/soc-2-bridge-letter">What a SOC 2 bridge letter is for</a></li>
+      <li><a href="/blog/soc-2-access-review">How to run a SOC 2 access review</a></li>
+      <li><a href="/blog/soc-2-offboarding-checklist">The SOC 2 offboarding checklist</a></li>
+      </ul>
+    </div>
+  </div>
+</article>
+
+<footer class="site">
+  <div class="wrap">
+    <div class="cols">
+      <div>
+        <h2 class="foot-h">SOC2Starter</h2>
+        <p style="color:#7C8698;max-width:26ch;margin:0">SOC 2 readiness and evidence management for 5&ndash;50 person startups.</p>
+      </div>
+      <div>
+        <h2 class="foot-h">Product</h2>
+        <ul>
+          <li><a href="/">Overview</a></li>
+          <li><a href="/features">Features</a></li>
+          <li><a href="/pricing">Pricing</a></li>
+          <li><a href="/about">About us</a></li>
+          <li><a href="/contact">Contact us</a></li>
+          <li><a href="/app/auth/login">Sign in</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2 class="foot-h">Learn</h2>
+        <ul>
+          <li><a href="/blog">All guides</a></li>
+          <li><a href="/blog/soc-2-evidence-checklist">Evidence checklist</a></li>
+          <li><a href="/blog/soc-2-cost-for-startups">What SOC 2 costs</a></li>
+          <li><a href="/blog/soc-2-type-1-vs-type-2">Type 1 vs Type 2</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2 class="foot-h">Legal</h2>
+        <ul>
+          <li><a href="/terms">Terms of service</a></li>
+          <li><a href="/privacy">Privacy policy</a></li>
+          <li><a href="/refund">Refund policy</a></li>
+        </ul>
+      </div>
+    </div>
+    <p class="fine">
+      &copy; <span id="yr">2026</span> Deepak Gandhi (trading as SOC2Starter). All rights reserved.
+      SOC2Starter helps you prepare for a SOC 2 examination. It does not perform the
+      examination, does not issue an attestation, and is not a substitute for an auditor &mdash;
+      an independent CPA firm performs the SOC 2 examination.
+    </p>
+  </div>
+  <script>document.getElementById('yr').textContent = new Date().getFullYear();</script>
+</footer>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://soc-2-compliance.vercel.app/#organization",
+      "name": "SOC2Starter",
+      "legalName": "Deepak Gandhi (trading as SOC2Starter)",
+      "url": "https://soc-2-compliance.vercel.app/",
+      "logo": {
+        "@id": "https://soc-2-compliance.vercel.app/#logo"
+      },
+      "image": {
+        "@id": "https://soc-2-compliance.vercel.app/#logo"
+      },
+      "email": "deepakgandhi2007@gmail.com",
+      "description": "SOC 2 readiness and evidence management for 5-50 person B2B SaaS startups.",
+      "founder": {
+        "@id": "https://soc-2-compliance.vercel.app/#deepak"
+      },
+      "knowsAbout": [
+        "SOC 2",
+        "SOC 2 Type 2",
+        "Trust Services Criteria",
+        "Security compliance",
+        "Evidence collection",
+        "Access reviews",
+        "Information security policies"
+      ],
+      "contactPoint": {
+        "@type": "ContactPoint",
+        "email": "deepakgandhi2007@gmail.com",
+        "contactType": "customer support",
+        "availableLanguage": "English",
+        "url": "https://soc-2-compliance.vercel.app/contact"
+      }
+    },
+    {
+      "@type": "ImageObject",
+      "@id": "https://soc-2-compliance.vercel.app/#logo",
+      "url": "https://soc-2-compliance.vercel.app/assets/og-image.png",
+      "contentUrl": "https://soc-2-compliance.vercel.app/assets/og-image.png",
+      "width": 1200,
+      "height": 630,
+      "caption": "SOC2Starter"
+    },
+    {
+      "@type": "Person",
+      "@id": "https://soc-2-compliance.vercel.app/#deepak",
+      "name": "Deepak Gandhi",
+      "url": "https://soc-2-compliance.vercel.app/about",
+      "jobTitle": "Founder",
+      "worksFor": {
+        "@id": "https://soc-2-compliance.vercel.app/#organization"
+      },
+      "knowsAbout": [
+        "SOC 2 readiness",
+        "Security compliance for startups",
+        "Evidence management"
+      ],
+      "description": "Builds SOC2Starter, a SOC 2 readiness and evidence tool for small B2B SaaS teams."
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://soc-2-compliance.vercel.app/#website",
+      "url": "https://soc-2-compliance.vercel.app/",
+      "name": "SOC2Starter",
+      "description": "SOC 2 readiness and evidence management for 5-50 person B2B SaaS startups.",
+      "publisher": {
+        "@id": "https://soc-2-compliance.vercel.app/#organization"
+      },
+      "inLanguage": "en"
+    },
+    {
+      "@type": "WebPage",
+      "@id": "https://soc-2-compliance.vercel.app/blog/soc-2-exceptions-and-qualified-opinions#webpage",
+      "url": "https://soc-2-compliance.vercel.app/blog/soc-2-exceptions-and-qualified-opinions",
+      "name": "SOC 2 Exceptions: What Happens If You Fail",
+      "description": "Can you fail SOC 2? What exceptions and qualified opinions mean, what customers do with them, how to write a management response, and when to restart the window.",
+      "isPartOf": {
+        "@id": "https://soc-2-compliance.vercel.app/#website"
+      },
+      "inLanguage": "en",
+      "datePublished": "2026-12-18",
+      "dateModified": "2026-12-18",
+      "primaryImageOfPage": {
+        "@id": "https://soc-2-compliance.vercel.app/#logo"
+      },
+      "breadcrumb": {
+        "@id": "https://soc-2-compliance.vercel.app/blog/soc-2-exceptions-and-qualified-opinions#breadcrumb"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://soc-2-compliance.vercel.app/blog/soc-2-exceptions-and-qualified-opinions#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://soc-2-compliance.vercel.app/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Guides",
+          "item": "https://soc-2-compliance.vercel.app/blog"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Exceptions",
+          "item": "https://soc-2-compliance.vercel.app/blog/soc-2-exceptions-and-qualified-opinions"
+        }
+      ]
+    },
+    {
+      "@type": "BlogPosting",
+      "@id": "https://soc-2-compliance.vercel.app/blog/soc-2-exceptions-and-qualified-opinions#post",
+      "headline": "SOC 2 Exceptions: What Happens If You Fail",
+      "description": "Can you fail SOC 2? What exceptions and qualified opinions mean, what customers do with them, how to write a management response, and when to restart the window.",
+      "url": "https://soc-2-compliance.vercel.app/blog/soc-2-exceptions-and-qualified-opinions",
+      "datePublished": "2026-12-18",
+      "dateModified": "2026-12-18",
+      "author": {
+        "@id": "https://soc-2-compliance.vercel.app/#deepak"
+      },
+      "publisher": {
+        "@id": "https://soc-2-compliance.vercel.app/#organization"
+      },
+      "mainEntityOfPage": {
+        "@id": "https://soc-2-compliance.vercel.app/blog/soc-2-exceptions-and-qualified-opinions#webpage"
+      },
+      "image": "https://soc-2-compliance.vercel.app/assets/og-image.png",
+      "inLanguage": "en",
+      "articleSection": "Audit",
+      "wordCount": 1775,
+      "timeRequired": "PT8M"
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://soc-2-compliance.vercel.app/blog/soc-2-exceptions-and-qualified-opinions#faq",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Can you fail a SOC 2 audit?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Not in a pass-or-fail sense. The auditor issues one of four opinions: unmodified (clean), qualified, adverse or a disclaimer. An adverse opinion, where controls did not meet the criteria, and a disclaimer, where the auditor could not get enough evidence to form a view, are what failing looks like. Both are uncommon for a company that did readiness work before the audit."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What is a qualified SOC 2 opinion?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "A qualified opinion says your controls met the Trust Services Criteria except for one or more specific matters, usually a criterion that was not met because a control did not operate for part of the period or failed repeatedly. The report names the criterion and the reason. It is a modified report, not a failed one, and many customers accept it with a remediation explanation."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Will customers reject a SOC 2 report with exceptions?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Rarely, if the opinion is clean. A few explained exceptions are common in first reports, and most security reviewers read the finding and the management response, then move on. A qualified opinion usually leads to follow-up questions about remediation rather than rejection, though some buyers in regulated industries require an unmodified opinion or escalate qualified ones for review."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Can we add a management response to a SOC 2 exception?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes, and you should. The auditor will ask whether you want to include one. It appears beside the exception or in a section of other information, depending on the firm. The auditor does not test it but will not accept anything that contradicts their findings. State what happened, the root cause, what you changed and since when."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Should we restart the SOC 2 observation window after a control failure?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Consider it if you are early in the window, testing has not started, and the gap would likely qualify a criterion your buyers care about, such as access or change management. Many firms will agree to move the start date before testing begins. If the gap is narrow, already fixed and a deal is waiting, carrying on and taking the exception is often the better trade."
+          }
+        }
+      ]
+    }
+  ]
+}
+</script>
+</body>
+</html>
