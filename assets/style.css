@@ -260,9 +260,12 @@ section.alt { background: var(--surface); border-block: 1px solid var(--line); }
 
 /* The one orchestrated moment on the site: the hero settles into place on
    load. Everything else only moves in response to something a person did. */
+/* Motion only, never opacity: the hero holds the h1 and the main call to
+   action, so it must be readable in the first frame — for LCP, for crawlers
+   that snapshot early, and for background tabs that throttle animations. */
 @keyframes rise {
-  from { opacity: 0; transform: translateY(14px); }
-  to   { opacity: 1; transform: none; }
+  from { transform: translateY(14px); }
+  to   { transform: none; }
 }
 .hero > .wrap > *,
 .hero .wrap > * {

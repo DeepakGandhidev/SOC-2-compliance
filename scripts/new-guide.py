@@ -101,7 +101,11 @@ def chrome(ref_html):
 
     return {
         "header": between('<header class="site">', "</header>"),
-        "callout": between('<div class="callout">', "</div>\n    </div>").rsplit("</div>", 1)[0] + "</div>",
+        # The callout holds only <p> elements, so its first </div> is its own.
+        # (The old end marker matched a </div> pair inside the footer, which
+        # pulled the reference's read-next list, a closing </article> and half
+        # a footer into every generated guide.)
+        "callout": between('<div class="callout">', "</div>"),
         "footer": between('<footer class="site">', "</footer>"),
     }
 
