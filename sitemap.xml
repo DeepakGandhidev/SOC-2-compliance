@@ -42,7 +42,7 @@
   </url>
   <url>
     <loc>https://soc-2-compliance.vercel.app/blog/soc-2-trust-services-criteria</loc>
-    <lastmod>2026-09-19</lastmod>
+    <lastmod>2026-12-19</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
@@ -97,6 +97,12 @@
   <url>
     <loc>https://soc-2-compliance.vercel.app/blog/soc-2-exceptions-and-qualified-opinions</loc>
     <lastmod>2026-12-18</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://soc-2-compliance.vercel.app/blog/soc-2-year-two</loc>
+    <lastmod>2026-12-19</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>

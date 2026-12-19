@@ -1,0 +1,432 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#f4f6f9" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0b1018" media="(prefers-color-scheme: dark)">
+<title>SOC 2 Year Two: Renewal Without the Panic</title>
+<meta name="description" content="What changes in your second SOC 2 audit: continuous coverage, choosing the next window, what costs more, keeping recurring controls alive, and switching auditors.">
+<link rel="preload" href="/assets/fonts/public-sans.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/newsreader.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/style.css?v=86ea3108">
+<link rel="icon" href="/assets/favicon.png" type="image/png">
+<link rel="apple-touch-icon" href="/assets/favicon.png">
+<link rel="canonical" href="https://soc-2-compliance.vercel.app/blog/soc-2-year-two">
+<meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1">
+<link rel="alternate" hreflang="en" href="https://soc-2-compliance.vercel.app/blog/soc-2-year-two">
+<link rel="alternate" hreflang="x-default" href="https://soc-2-compliance.vercel.app/blog/soc-2-year-two">
+<meta name="author" content="Deepak Gandhi">
+<meta property="og:title" content="SOC 2 Year Two: Renewal Without the Panic">
+<meta property="og:description" content="What changes in your second SOC 2 audit: continuous coverage, choosing the next window, what costs more, keeping recurring controls alive, and switching auditors.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://soc-2-compliance.vercel.app/blog/soc-2-year-two">
+<meta property="og:site_name" content="SOC2Starter">
+<meta property="article:published_time" content="2026-12-19T00:00:00+00:00">
+<meta property="article:modified_time" content="2026-12-19T00:00:00+00:00">
+<meta property="article:author" content="Deepak Gandhi">
+<meta property="article:section" content="Audit">
+<meta property="article:tag" content="SOC 2">
+<meta property="og:image" content="https://soc-2-compliance.vercel.app/assets/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://soc-2-compliance.vercel.app/assets/og-image.png">
+</head>
+<body>
+<header class="site">
+  <div class="wrap">
+    <a class="brand" href="/"><span class="mark">S2</span> SOC2Starter</a>
+    <nav class="site">
+      <a href="/features">Features</a>
+      <a href="/pricing">Pricing</a>
+      <a href="/blog" aria-current="page">Blog</a>
+      <a href="/about">About</a>
+      <a href="/contact">Contact</a>
+      <a href="/app/auth/login">Sign in</a>
+      <a class="btn btn-primary" href="/app/auth/signup" style="padding:9px 16px">Start free trial</a>
+    </nav>
+  </div>
+</header>
+
+<article class="article">
+  <div class="wrap">
+    <p class="crumbs"><a href="/">Home</a> &rsaquo; <a href="/blog">Guides</a> &rsaquo; Year two</p>
+    <h1>SOC 2 year two: renewing without the panic</h1>
+    <p class="post-meta">Updated 2026-12-19 &middot; 8 min read &middot; by Deepak Gandhi, who builds
+    <a href="/features">SOC2Starter</a></p>
+
+    <div class="answer">
+      <span class="label">The short answer</span>
+      <p>A SOC 2 report has no formal expiry, but buyers generally stop accepting one whose period ended more than about twelve months ago, so in practice you repeat the examination every year. Year two is not a re-certification: it is a new Type 2 examination over a new period, and the thing that matters most is starting that period <strong>the day after the last one ended</strong>, so no month goes unexamined. Most companies move from a three-month first window to a six- or twelve-month second one, then to back-to-back twelve-month periods. Year two is usually cheaper in effort, because the policies, tooling and system description already exist, but the audit fee recurs and a longer window means more samples. It is only easier if the recurring controls &mdash; access reviews, offboarding, change review, the annual risk assessment &mdash; kept running after the first report arrived.</p>
+    </div>
+
+    <nav class="toc" aria-label="On this page">
+      <p class="toc-title">On this page</p>
+      <ol>
+        <li><a href="#why-reports-go-stale">Why reports go stale</a></li>
+        <li><a href="#continuous-coverage-and-why-reviewers-check-the-dates">Continuous coverage, and why reviewers check the dates</a></li>
+        <li><a href="#choosing-the-second-window">Choosing the second window</a></li>
+        <li><a href="#what-changes-in-year-two">What changes in year two</a></li>
+        <li><a href="#what-gets-more-expensive-not-less">What gets more expensive, not less</a></li>
+        <li><a href="#keeping-the-recurring-controls-alive">Keeping the recurring controls alive</a></li>
+        <li><a href="#widening-scope-deliberately">Widening scope deliberately</a></li>
+        <li><a href="#changing-auditors">Changing auditors</a></li>
+        <li><a href="#questions-people-ask">Questions people ask</a></li>
+      </ol>
+    </nav>
+
+    <h2 id="why-reports-go-stale">Why reports go stale</h2>
+    <p>A Type 2 report describes the past. Its opinion covers a fixed range of dates &mdash; the observation period &mdash; and says nothing about what happened afterwards. A customer reading it in November may be reading about January to March, and their real question is whether you are still doing any of it.</p>
+    <p>There is no expiry date printed on the report, and the AICPA sets no renewal schedule. The convention comes from buyers: most security reviewers treat a report as current for about twelve months after its period ends, and accept a <a href="/blog/soc-2-bridge-letter">bridge letter</a> from you for the few months between a period ending and the next report arriving. Past that, the conversation turns into &ldquo;when is the new one coming?&rdquo;, and a deal waits on the answer.</p>
+    <p>So SOC 2 is annual in practice, and the first report is the start of a cycle rather than the end of a project. The companies that find year two painful are almost always the ones that treated the first report as a finish line.</p>
+
+    <h2 id="continuous-coverage-and-why-reviewers-check-the-dates">Continuous coverage, and why reviewers check the dates</h2>
+    <p>Continuous coverage means each observation period starts the day after the previous one ended. Report one covers 1 January to 31 March; report two starts on 1 April. Laid end to end, your reports then account for every day since the first window opened.</p>
+    <p>Reviewers notice when they do not. If the second period starts in September because nobody booked the auditor until the summer, April to August is a stretch that no auditor examined and no later report will ever cover. A bridge letter cannot honestly fill it either: a bridge is a short statement about the time since your latest period ended, not a substitute for months that were never tested. A gap is not fatal, but every careful reviewer will ask about it, and the honest answer &mdash; &ldquo;we let it lapse&rdquo; &mdash; is the one you least want to give.</p>
+    <p>The practical consequence is about records, not paperwork. The engagement letter for year two can be signed later, but the controls have to keep operating, and leaving evidence, from the first day of the new period. That day usually falls in the same week fieldwork on the first report begins, which is exactly when most teams take their foot off the pedal.</p>
+
+    <h2 id="choosing-the-second-window">Choosing the second window</h2>
+    <p>The first Type 2 window is often three months, because a short window gets a report into a buyer's hands sooner (the <a href="/blog/soc-2-timeline">timeline guide</a> walks through why). The second window is a choice, and the arithmetic is worth doing before you agree it with your auditor.</p>
+    <p>Work backwards from staleness. A report usually arrives one to three months after its period ends. Buyers treat a report as current for about twelve months after that end date, and a bridge letter stretches it by a few months at most. The next report has to land inside that reach.</p>
+    <div class="table-wrap">
+    <table>
+      <thead><tr><th>Second window</th><th>Example dates, first window ended 31 March</th><th>Report likely issued</th><th>Age of the first report's period by then</th></tr></thead>
+      <tbody>
+        <tr><td>Six months</td><td>1 April &ndash; 30 September</td><td>November to December</td><td>Seven to nine months: comfortable</td></tr>
+        <tr><td>Twelve months</td><td>1 April &ndash; 31 March the next year</td><td>May to June the next year</td><td>Thirteen to fifteen months: workable only with a bridge letter and quick fieldwork</td></tr>
+      </tbody>
+    </table>
+    </div>
+    <p>Both are common. Six months gives slack and lets you move your annual date somewhere useful &mdash; the end of your financial year, or ahead of the quarter when your largest renewals land &mdash; before settling into back-to-back twelve-month periods. Going straight to twelve months saves an audit cycle but leaves little room if fieldwork slips. Either way, the period after that is normally twelve months, which is what many enterprise reviewers expect from a company past its first report.</p>
+
+    <h2 id="what-changes-in-year-two">What changes in year two</h2>
+    <p>The auditor is examining a new period, not re-reading the old report, and a few things are different from the first time:</p>
+    <ul>
+      <li><strong>Annual controls have to happen a second time.</strong> The risk assessment, policy review, security training, vendor review and incident response exercise all ran once before the first report. In year two the auditor checks they ran again, inside the new period. Each usually has a sample of one, so a missed one is an exception with nothing to dilute it.</li>
+      <li><strong>Quarterly controls get more samples.</strong> A three-month window holds one quarterly <a href="/blog/soc-2-access-review">access review</a>; a twelve-month window holds four, and the auditor will test some or all of them. This is usually where a lapse shows first.</li>
+      <li><strong>Last year's exceptions get followed up.</strong> If the first report carried an exception with a management response promising a fix, expect the auditor to check whether the fix happened. The <a href="/blog/soc-2-exceptions-and-qualified-opinions">exceptions guide</a> covers how those responses are read.</li>
+      <li><strong>The system description has to be true again.</strong> New infrastructure, a new product, new subprocessors, a larger team: the description of your system is yours to update, and the auditor compares it with reality. <a href="/blog/soc-2-vendor-management">New vendors</a> are the item most often missing.</li>
+      <li><strong>Walkthroughs are quicker.</strong> If you keep the same firm, they already understand your environment, so the opening meetings shrink and requests arrive faster.</li>
+    </ul>
+    <p>One more thing to watch if your next period starts in 2028 or later. In October 2026 the AICPA published an exposure draft of revised <a href="/blog/soc-2-trust-services-criteria">Trust Services Criteria</a> that, as proposed, would take effect from 31 December 2027, with early adoption allowed. It is still a proposal and may change, so plan against the current criteria and ask your auditor at planning which version they intend to use.</p>
+
+    <h2 id="what-gets-more-expensive-not-less">What gets more expensive, not less</h2>
+    <p>Year two is usually cheaper in total than year one, as the <a href="/blog/soc-2-cost-for-startups">cost guide</a> says: policies are written, tooling is in place, the system description exists and nobody is learning what a population sample is. Some lines go up, though, and they are worth budgeting for honestly.</p>
+    <ul>
+      <li><strong>The audit fee recurs.</strong> Expect it in roughly the same range as year one. Some firms price partly by window length, so moving from three months to twelve can raise it. Ask for year two to be quoted when you sign year one.</li>
+      <li><strong>Populations grow.</strong> A longer window and a growing team mean more joiners, more leavers and more changes merged. Each is a population the auditor samples from, and every sample is evidence somebody has to produce.</li>
+      <li><strong>Recurring third-party costs come back.</strong> A <a href="/blog/soc-2-penetration-test">penetration test</a>, if you rely on one, is normally annual. So are the tool subscriptions you added for the first audit.</li>
+      <li><strong>Scope tends to creep.</strong> A new product line or an added criterion widens what gets tested. That can be the right call, but it is a cost, not a free extra.</li>
+    </ul>
+    <p>The real swing factor is not on any invoice. If the recurring controls kept running, year two is mostly a matter of handing over evidence that already exists. If they stopped, you are reconstructing records, explaining exceptions or restarting the window, and that can cost more than year one did.</p>
+
+    <h2 id="keeping-the-recurring-controls-alive">Keeping the recurring controls alive</h2>
+    <p>The most common year-two problem is not a hard control. It is the slump after the first report lands: the person who drove the audit goes back to their real job, the quarterly review slips a month, and nobody notices until the auditor asks for it. Recurring evidence cannot be created after the fact, so a missed quarter becomes either an exception or a gap.</p>
+    <p>What prevents the slump is boring, and it works: every recurring control on a shared calendar, each with one named owner, and the evidence filed on the day the control runs rather than gathered at audit time.</p>
+    <div class="table-wrap">
+    <table>
+      <thead><tr><th>Control</th><th>Typical cadence</th><th>What the auditor will want to see</th></tr></thead>
+      <tbody>
+        <tr><td>Access review</td><td>Quarterly</td><td>The accounts reviewed, the reviewer, the date and what was removed</td></tr>
+        <tr><td>Offboarding</td><td>Every leaver</td><td>The termination date against the date access was revoked</td></tr>
+        <tr><td>Change review</td><td>Every production change</td><td>Approval before merge, by someone other than the author</td></tr>
+        <tr><td>Vulnerability scanning</td><td>Monthly or quarterly</td><td>Scan results, and evidence the findings were fixed</td></tr>
+        <tr><td>Risk assessment</td><td>Annually</td><td>An updated register with a review date inside the period</td></tr>
+        <tr><td>Policy review</td><td>Annually</td><td>Approval dates and staff acknowledgements</td></tr>
+        <tr><td>Security training</td><td>Annually, and at onboarding</td><td>Completion records for everyone in scope</td></tr>
+        <tr><td>Vendor review</td><td>Annually for critical vendors</td><td>Review notes and the vendors' current reports</td></tr>
+        <tr><td>Incident response exercise</td><td>Annually</td><td>The tabletop record and its follow-up actions</td></tr>
+      </tbody>
+    </table>
+    </div>
+    <p>The cadence that counts is whatever your own policies say; these are common commitments, not requirements. If a policy promises more than you will sustain, year two is the time to change the policy rather than keep missing it, and to do it at the start of a period with the auditor told, not quietly halfway through.</p>
+
+    <h2 id="widening-scope-deliberately">Widening scope deliberately</h2>
+    <p>The anniversary is the natural point to change what the report covers, because scope is set per period. The usual changes:</p>
+    <ul>
+      <li><strong>Adding a criterion.</strong> Customers sometimes ask for Availability or Confidentiality after reading a Security-only report. Whatever you add has to operate across the whole new period, so decide before it starts, not after.</li>
+      <li><strong>Adding a product or system.</strong> If a new product handles customer data, buyers will ask whether it is in scope. Leaving it out is allowed, but the system description must say what is covered, and a reviewer will read that boundary carefully.</li>
+      <li><strong>Changing a key provider.</strong> Moving cloud or identity provider mid-period is possible, but the description has to cover both, and the migration itself becomes something the auditor looks at. Doing it near a period boundary keeps that simpler.</li>
+    </ul>
+    <p>The rule that keeps this affordable: add scope because a customer asked for it, not because it looks thorough. Every addition is more testing, every year.</p>
+
+    <h2 id="changing-auditors">Changing auditors</h2>
+    <p>You can change audit firm between periods. Nothing in SOC 2 requires you to stay with the same firm, and nothing requires you to rotate either. Companies switch for price, for responsiveness, or because enterprise buyers want a name they recognise. The <a href="/blog/soc-2-choosing-an-auditor">auditor guide</a> covers what to ask a new firm.</p>
+    <p>What switching costs you:</p>
+    <ul>
+      <li><strong>A second learning curve.</strong> The new firm starts from walkthroughs again, and may test differently or want evidence in a different form.</li>
+      <li><strong>Different judgment.</strong> Something the previous firm accepted may not satisfy the new one. Ask early how they approach the areas your last report tested most.</li>
+      <li><strong>Continuity is still yours to keep.</strong> The new firm's period should start the day after the old one ended, and your bridge letters stay your own statements whichever firm you use.</li>
+    </ul>
+    <p>Expect the new firm to ask for your previous report; it is the fastest way for them to understand your environment. Switch at a period boundary, agree the new period's dates before the old one's fieldwork wraps up, and never let a change of firm become the reason for a gap.</p>
+
+<h2 id="questions-people-ask">Questions people ask</h2>
+<h3 id="how-often-do-you-need-a-soc-2-report">How often do you need a SOC 2 report?</h3>
+<p>In practice, every year. The AICPA sets no renewal schedule, but buyers generally treat a report as current for about twelve months after its observation period ends, so companies repeat the Type 2 examination annually, with each period starting the day after the last one ended. A bridge letter covers the short stretch between a period ending and the next report being issued.</p>
+<h3 id="does-a-soc-2-report-expire">Does a SOC 2 report expire?</h3>
+<p>No. There is no expiry date on a SOC 2 report. What matters to a reader is when its observation period ended: most security reviewers stop accepting a report whose period ended more than about twelve months ago, and a bridge letter extends that by a few months at most. That is why SOC 2 behaves like an annual commitment rather than a one-off.</p>
+<h3 id="is-the-second-soc-2-audit-cheaper-than-the-first">Is the second SOC 2 audit cheaper than the first?</h3>
+<p>Usually, in total. Policies, tooling and the system description already exist, so the effort drops. The audit fee recurs, though, and can rise if the window grows from three months to twelve, because more samples are tested. Year two is only cheaper if the recurring controls kept running; a lapsed control means exceptions or a restarted window.</p>
+<h3 id="can-we-change-soc-2-auditors-after-the-first-year">Can we change SOC 2 auditors after the first year?</h3>
+<p>Yes. Nothing in SOC 2 requires you to keep the same firm or to rotate. Switch at a period boundary, start the new firm's period the day after the old one ended so coverage stays continuous, and expect the new firm to repeat walkthroughs and possibly test differently. Sharing your previous report with them shortens their learning curve.</p>
+<h3 id="should-our-second-soc-2-observation-window-be-six-or-twelve-months">Should our second SOC 2 observation window be six or twelve months?</h3>
+<p>Either is common. Work backwards from staleness: a report usually arrives one to three months after its period ends, and buyers treat it as current for about twelve months after that. After a three-month first window, a six-month second window leaves comfortable slack; going straight to twelve months saves a cycle but relies on a bridge letter and quick fieldwork. After that, back-to-back twelve-month periods are the norm.</p>
+
+    <div class="callout">
+      <p><strong>See this against your own company.</strong> SOC2Starter turns 19 questions
+      into a personalised list of what you are missing, drafts the policies, and files the
+      evidence against the requirement it proves. Fourteen days free, no card.</p>
+      <p><a class="btn btn-primary" href="/app/auth/signup">Start free</a>
+      <a href="/features" style="margin-left:12px">See everything it does &rarr;</a></p>
+    </div>
+
+    <div class="next-up">
+      <h2 id="read-next">Read next</h2>
+      <ul>
+      <li><a href="/blog/soc-2-bridge-letter">What a SOC 2 bridge letter is for</a></li>
+      <li><a href="/blog/soc-2-timeline">How long SOC 2 takes</a></li>
+      <li><a href="/blog/soc-2-cost-for-startups">What SOC 2 costs a startup</a></li>
+      <li><a href="/blog/soc-2-choosing-an-auditor">How to choose a SOC 2 auditor</a></li>
+      <li><a href="/blog/soc-2-exceptions-and-qualified-opinions">SOC 2 exceptions and qualified opinions</a></li>
+      </ul>
+    </div>
+  </div>
+</article>
+
+<footer class="site">
+  <div class="wrap">
+    <div class="cols">
+      <div>
+        <h2 class="foot-h">SOC2Starter</h2>
+        <p style="color:#7C8698;max-width:26ch;margin:0">SOC 2 readiness and evidence management for 5&ndash;50 person startups.</p>
+      </div>
+      <div>
+        <h2 class="foot-h">Product</h2>
+        <ul>
+          <li><a href="/">Overview</a></li>
+          <li><a href="/features">Features</a></li>
+          <li><a href="/pricing">Pricing</a></li>
+          <li><a href="/about">About us</a></li>
+          <li><a href="/contact">Contact us</a></li>
+          <li><a href="/app/auth/login">Sign in</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2 class="foot-h">Learn</h2>
+        <ul>
+          <li><a href="/blog">All guides</a></li>
+          <li><a href="/blog/soc-2-evidence-checklist">Evidence checklist</a></li>
+          <li><a href="/blog/soc-2-cost-for-startups">What SOC 2 costs</a></li>
+          <li><a href="/blog/soc-2-type-1-vs-type-2">Type 1 vs Type 2</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2 class="foot-h">Legal</h2>
+        <ul>
+          <li><a href="/terms">Terms of service</a></li>
+          <li><a href="/privacy">Privacy policy</a></li>
+          <li><a href="/refund">Refund policy</a></li>
+        </ul>
+      </div>
+    </div>
+    <p class="fine">
+      &copy; <span id="yr">2026</span> Deepak Gandhi (trading as SOC2Starter). All rights reserved.
+      SOC2Starter helps you prepare for a SOC 2 examination. It does not perform the
+      examination, does not issue an attestation, and is not a substitute for an auditor &mdash;
+      an independent CPA firm performs the SOC 2 examination.
+    </p>
+  </div>
+  <script>document.getElementById('yr').textContent = new Date().getFullYear();</script>
+</footer>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://soc-2-compliance.vercel.app/#organization",
+      "name": "SOC2Starter",
+      "legalName": "Deepak Gandhi (trading as SOC2Starter)",
+      "url": "https://soc-2-compliance.vercel.app/",
+      "logo": {
+        "@id": "https://soc-2-compliance.vercel.app/#logo"
+      },
+      "image": {
+        "@id": "https://soc-2-compliance.vercel.app/#logo"
+      },
+      "email": "deepakgandhi2007@gmail.com",
+      "description": "SOC 2 readiness and evidence management for 5-50 person B2B SaaS startups.",
+      "founder": {
+        "@id": "https://soc-2-compliance.vercel.app/#deepak"
+      },
+      "knowsAbout": [
+        "SOC 2",
+        "SOC 2 Type 2",
+        "Trust Services Criteria",
+        "Security compliance",
+        "Evidence collection",
+        "Access reviews",
+        "Information security policies"
+      ],
+      "contactPoint": {
+        "@type": "ContactPoint",
+        "email": "deepakgandhi2007@gmail.com",
+        "contactType": "customer support",
+        "availableLanguage": "English",
+        "url": "https://soc-2-compliance.vercel.app/contact"
+      }
+    },
+    {
+      "@type": "ImageObject",
+      "@id": "https://soc-2-compliance.vercel.app/#logo",
+      "url": "https://soc-2-compliance.vercel.app/assets/og-image.png",
+      "contentUrl": "https://soc-2-compliance.vercel.app/assets/og-image.png",
+      "width": 1200,
+      "height": 630,
+      "caption": "SOC2Starter"
+    },
+    {
+      "@type": "Person",
+      "@id": "https://soc-2-compliance.vercel.app/#deepak",
+      "name": "Deepak Gandhi",
+      "url": "https://soc-2-compliance.vercel.app/about",
+      "jobTitle": "Founder",
+      "worksFor": {
+        "@id": "https://soc-2-compliance.vercel.app/#organization"
+      },
+      "knowsAbout": [
+        "SOC 2 readiness",
+        "Security compliance for startups",
+        "Evidence management"
+      ],
+      "description": "Builds SOC2Starter, a SOC 2 readiness and evidence tool for small B2B SaaS teams."
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://soc-2-compliance.vercel.app/#website",
+      "url": "https://soc-2-compliance.vercel.app/",
+      "name": "SOC2Starter",
+      "description": "SOC 2 readiness and evidence management for 5-50 person B2B SaaS startups.",
+      "publisher": {
+        "@id": "https://soc-2-compliance.vercel.app/#organization"
+      },
+      "inLanguage": "en"
+    },
+    {
+      "@type": "WebPage",
+      "@id": "https://soc-2-compliance.vercel.app/blog/soc-2-year-two#webpage",
+      "url": "https://soc-2-compliance.vercel.app/blog/soc-2-year-two",
+      "name": "SOC 2 Year Two: Renewal Without the Panic",
+      "description": "What changes in your second SOC 2 audit: continuous coverage, choosing the next window, what costs more, keeping recurring controls alive, and switching auditors.",
+      "isPartOf": {
+        "@id": "https://soc-2-compliance.vercel.app/#website"
+      },
+      "inLanguage": "en",
+      "datePublished": "2026-12-19",
+      "dateModified": "2026-12-19",
+      "primaryImageOfPage": {
+        "@id": "https://soc-2-compliance.vercel.app/#logo"
+      },
+      "breadcrumb": {
+        "@id": "https://soc-2-compliance.vercel.app/blog/soc-2-year-two#breadcrumb"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://soc-2-compliance.vercel.app/blog/soc-2-year-two#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://soc-2-compliance.vercel.app/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Guides",
+          "item": "https://soc-2-compliance.vercel.app/blog"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Year two",
+          "item": "https://soc-2-compliance.vercel.app/blog/soc-2-year-two"
+        }
+      ]
+    },
+    {
+      "@type": "BlogPosting",
+      "@id": "https://soc-2-compliance.vercel.app/blog/soc-2-year-two#post",
+      "headline": "SOC 2 Year Two: Renewal Without the Panic",
+      "description": "What changes in your second SOC 2 audit: continuous coverage, choosing the next window, what costs more, keeping recurring controls alive, and switching auditors.",
+      "url": "https://soc-2-compliance.vercel.app/blog/soc-2-year-two",
+      "datePublished": "2026-12-19",
+      "dateModified": "2026-12-19",
+      "author": {
+        "@id": "https://soc-2-compliance.vercel.app/#deepak"
+      },
+      "publisher": {
+        "@id": "https://soc-2-compliance.vercel.app/#organization"
+      },
+      "mainEntityOfPage": {
+        "@id": "https://soc-2-compliance.vercel.app/blog/soc-2-year-two#webpage"
+      },
+      "image": "https://soc-2-compliance.vercel.app/assets/og-image.png",
+      "inLanguage": "en",
+      "articleSection": "Audit",
+      "wordCount": 1768,
+      "timeRequired": "PT8M"
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://soc-2-compliance.vercel.app/blog/soc-2-year-two#faq",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "How often do you need a SOC 2 report?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "In practice, every year. The AICPA sets no renewal schedule, but buyers generally treat a report as current for about twelve months after its observation period ends, so companies repeat the Type 2 examination annually, with each period starting the day after the last one ended. A bridge letter covers the short stretch between a period ending and the next report being issued."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Does a SOC 2 report expire?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. There is no expiry date on a SOC 2 report. What matters to a reader is when its observation period ended: most security reviewers stop accepting a report whose period ended more than about twelve months ago, and a bridge letter extends that by a few months at most. That is why SOC 2 behaves like an annual commitment rather than a one-off."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Is the second SOC 2 audit cheaper than the first?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Usually, in total. Policies, tooling and the system description already exist, so the effort drops. The audit fee recurs, though, and can rise if the window grows from three months to twelve, because more samples are tested. Year two is only cheaper if the recurring controls kept running; a lapsed control means exceptions or a restarted window."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Can we change SOC 2 auditors after the first year?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. Nothing in SOC 2 requires you to keep the same firm or to rotate. Switch at a period boundary, start the new firm's period the day after the old one ended so coverage stays continuous, and expect the new firm to repeat walkthroughs and possibly test differently. Sharing your previous report with them shortens their learning curve."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Should our second SOC 2 observation window be six or twelve months?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Either is common. Work backwards from staleness: a report usually arrives one to three months after its period ends, and buyers treat it as current for about twelve months after that. After a three-month first window, a six-month second window leaves comfortable slack; going straight to twelve months saves a cycle but relies on a bridge letter and quick fieldwork. After that, back-to-back twelve-month periods are the norm."
+          }
+        }
+      ]
+    }
+  ]
+}
+</script>
+</body>
+</html>

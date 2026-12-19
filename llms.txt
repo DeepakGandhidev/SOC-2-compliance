@@ -55,6 +55,7 @@ Written for founders preparing for a first audit. Each opens with a direct answe
 - [SOC 2 vendor and subprocessor management](https://soc-2-compliance.vercel.app/blog/soc-2-vendor-management): CC9.2 in practice. Which vendors are in scope, why the subprocessor list must match the privacy policy, and what to read in a vendor's SOC 2 report.
 - [What actually happens during SOC 2 fieldwork](https://soc-2-compliance.vercel.app/blog/soc-2-what-happens-during-fieldwork): The request list, walkthroughs, how auditors size samples by control frequency, what slows fieldwork down, how exceptions are raised, and one to three months from window close to report.
 - [SOC 2 exceptions: what happens if you fail](https://soc-2-compliance.vercel.app/blog/soc-2-exceptions-and-qualified-opinions): There is no pass mark. The four opinions (unmodified, qualified, adverse, disclaimer), how an exception differs from a qualified opinion, how to write a management response, and when to move the observation window instead.
+- [SOC 2 year two: renewing without the panic](https://soc-2-compliance.vercel.app/blog/soc-2-year-two): A report has no expiry but goes stale about twelve months after its period ends. Continuous coverage, choosing a six- or twelve-month second window, what costs more in year two, the recurring controls that lapse, and changing auditors.
 
 ## Product
 
