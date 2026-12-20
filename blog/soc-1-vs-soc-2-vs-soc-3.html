@@ -1,0 +1,413 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#f4f6f9" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0b1018" media="(prefers-color-scheme: dark)">
+<title>SOC 1 vs SOC 2 vs SOC 3: Which Report Do You Need?</title>
+<meta name="description" content="SOC 1 covers controls over customers' financial reporting, SOC 2 covers security, SOC 3 is the public summary. Which one a startup needs, and what to do if asked.">
+<link rel="preload" href="/assets/fonts/public-sans.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/newsreader.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/style.css?v=86ea3108">
+<link rel="icon" href="/assets/favicon.png" type="image/png">
+<link rel="apple-touch-icon" href="/assets/favicon.png">
+<link rel="canonical" href="https://soc-2-compliance.vercel.app/blog/soc-1-vs-soc-2-vs-soc-3">
+<meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1">
+<link rel="alternate" hreflang="en" href="https://soc-2-compliance.vercel.app/blog/soc-1-vs-soc-2-vs-soc-3">
+<link rel="alternate" hreflang="x-default" href="https://soc-2-compliance.vercel.app/blog/soc-1-vs-soc-2-vs-soc-3">
+<meta name="author" content="Deepak Gandhi">
+<meta property="og:title" content="SOC 1 vs SOC 2 vs SOC 3: Which Report Do You Need?">
+<meta property="og:description" content="SOC 1 covers controls over customers' financial reporting, SOC 2 covers security, SOC 3 is the public summary. Which one a startup needs, and what to do if asked.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://soc-2-compliance.vercel.app/blog/soc-1-vs-soc-2-vs-soc-3">
+<meta property="og:site_name" content="SOC2Starter">
+<meta property="article:published_time" content="2026-12-20T00:00:00+00:00">
+<meta property="article:modified_time" content="2026-12-20T00:00:00+00:00">
+<meta property="article:author" content="Deepak Gandhi">
+<meta property="article:section" content="Basics">
+<meta property="article:tag" content="SOC 2">
+<meta property="og:image" content="https://soc-2-compliance.vercel.app/assets/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://soc-2-compliance.vercel.app/assets/og-image.png">
+</head>
+<body>
+<header class="site">
+  <div class="wrap">
+    <a class="brand" href="/"><span class="mark">S2</span> SOC2Starter</a>
+    <nav class="site">
+      <a href="/features">Features</a>
+      <a href="/pricing">Pricing</a>
+      <a href="/blog" aria-current="page">Blog</a>
+      <a href="/about">About</a>
+      <a href="/contact">Contact</a>
+      <a href="/app/auth/login">Sign in</a>
+      <a class="btn btn-primary" href="/app/auth/signup" style="padding:9px 16px">Start free trial</a>
+    </nav>
+  </div>
+</header>
+
+<article class="article">
+  <div class="wrap">
+    <p class="crumbs"><a href="/">Home</a> &rsaquo; <a href="/blog">Guides</a> &rsaquo; SOC 1 vs SOC 2 vs SOC 3</p>
+    <h1>SOC 1 vs SOC 2 vs SOC 3: which report do you need?</h1>
+    <p class="post-meta">Updated 2026-12-20 &middot; 7 min read &middot; by Deepak Gandhi, who builds
+    <a href="/features">SOC2Starter</a></p>
+
+    <div class="answer">
+      <span class="label">The short answer</span>
+      <p>The three SOC reports answer different questions for different readers. A <strong>SOC 1</strong> report covers your controls that matter to your customers' <em>financial reporting</em>, and its readers are your customers and their financial-statement auditors. A <strong>SOC 2</strong> report covers your controls over <em>security</em> (plus, optionally, availability, confidentiality, processing integrity and privacy), and its readers are your customers' security and procurement teams. A <strong>SOC 3</strong> is a short, general-use version of a SOC 2: the auditor's opinion and a brief system description, without the detailed tests, so you can publish it. Most SaaS startups need a SOC 2 Type 2. You need a SOC 1 only if what you do feeds directly into your customers' financial statements &mdash; payroll, billing, payments, accounting &mdash; and a SOC 3 is an optional extra for your website, not a substitute.</p>
+    </div>
+
+    <nav class="toc" aria-label="On this page">
+      <p class="toc-title">On this page</p>
+      <ol>
+        <li><a href="#three-different-reports-three-audiences">Three different reports, three audiences</a></li>
+        <li><a href="#soc-1-and-when-it-applies">SOC 1 and when it applies</a></li>
+        <li><a href="#soc-2-and-its-two-types">SOC 2 and its two types</a></li>
+        <li><a href="#soc-3-as-the-public-summary">SOC 3 as the public summary</a></li>
+        <li><a href="#when-a-customer-asks-for-the-wrong-one">When a customer asks for the wrong one</a></li>
+        <li><a href="#can-you-have-more-than-one">Can you have more than one?</a></li>
+        <li><a href="#which-one-a-startup-should-get">Which one a startup should get</a></li>
+        <li><a href="#questions-people-ask">Questions people ask</a></li>
+      </ol>
+    </nav>
+
+    <h2 id="three-different-reports-three-audiences">Three different reports, three audiences</h2>
+    <p>All three are examinations performed by an independent CPA firm under the AICPA's attestation standards, and all three describe a service organisation &mdash; you &mdash; for the benefit of the people who rely on it. The difference is the question each one answers, and so who reads it.</p>
+    <div class="table-wrap">
+    <table>
+      <thead><tr><th></th><th>SOC 1</th><th>SOC 2</th><th>SOC 3</th></tr></thead>
+      <tbody>
+        <tr><td>The question</td><td>Can your customers' auditors rely on your controls when auditing their financial statements?</td><td>Are your controls over the security of the system suitably designed and, for Type 2, operating?</td><td>The same as SOC 2, as a short summary</td></tr>
+        <tr><td>Measured against</td><td>Control objectives you define, relevant to financial reporting</td><td>The AICPA Trust Services Criteria</td><td>The Trust Services Criteria</td></tr>
+        <tr><td>Attestation standard</td><td>AT-C 320</td><td>AT-C 205</td><td>AT-C 205</td></tr>
+        <tr><td>Who reads it</td><td>Your customers' finance teams and their external auditors</td><td>Your customers' security, procurement and risk teams</td><td>Anyone</td></tr>
+        <tr><td>Type 1 and Type 2</td><td>Both exist</td><td>Both exist</td><td>No split; normally issued with a Type 2</td></tr>
+        <tr><td>Detailed tests and results</td><td>Included in a Type 2</td><td>Included in a Type 2</td><td>Not included</td></tr>
+        <tr><td>Distribution</td><td>Restricted to you, your customers and their auditors</td><td>Restricted, usually shared under NDA</td><td>General use: publish it</td></tr>
+      </tbody>
+    </table>
+    </div>
+    <p>The numbers are not a ladder. SOC 3 is not a higher grade than SOC 2, and SOC 1 is not a beginner's version. They are three products aimed at three readers, and asking which is &ldquo;best&rdquo; is like asking whether a tax return is better than a fire inspection.</p>
+
+    <h2 id="soc-1-and-when-it-applies">SOC 1 and when it applies</h2>
+    <p>A SOC 1 report exists because of your customers' auditors, not their security team. When a company's financial statements depend on a service it has outsourced &mdash; payroll processing, payment handling, revenue billing, claims administration, fund accounting &mdash; the auditor of those statements needs some assurance that the outsourced part is controlled. Rather than every customer's auditor visiting you, one SOC 1 report answers them all.</p>
+    <p>Its scope is set by you, as <em>control objectives</em>: statements such as &ldquo;transactions are recorded completely and accurately&rdquo; or &ldquo;changes to the calculation logic are authorised and tested&rdquo;. The auditor then tests the controls that achieve each objective. A SOC 1 normally includes the IT general controls that support those objectives &mdash; access, change management, operations &mdash; but only to the extent they affect the financial data. It says little about whether customer data is safe from a breach.</p>
+    <p>The practical test is simple: <strong>would a mistake in your system change a number in your customer's accounts?</strong> If you calculate their payroll, move their money or produce their invoices, the answer is yes, and a SOC 1 may be expected, particularly by customers that are public companies or preparing for an IPO. If you host their project plans, their CRM or their internal chat, the answer is no, and a SOC 1 would describe controls nobody needs assurance about.</p>
+
+    <h2 id="soc-2-and-its-two-types">SOC 2 and its two types</h2>
+    <p>A SOC 2 is the report most SaaS buyers mean when they ask for &ldquo;your SOC report&rdquo;. It examines your controls against the <a href="/blog/soc-2-trust-services-criteria">Trust Services Criteria</a>. Security, the common criteria, is always in scope; Availability, Confidentiality, Processing Integrity and Privacy are added only if you choose them. Unlike a SOC 1, you do not write the objectives: the criteria are the AICPA's, and you describe the controls you use to meet them.</p>
+    <p>A SOC 2 comes in two types, and the difference matters more to a buyer than any choice between SOC numbers:</p>
+    <ul>
+      <li><strong>Type 1</strong> reports on whether your controls were suitably designed and in place on one date.</li>
+      <li><strong>Type 2</strong> also reports on whether they operated effectively across an observation period, typically three to twelve months, with the auditor's tests and their results included.</li>
+    </ul>
+    <p>Most enterprise security reviewers want a Type 2, though a Type 1 is a common first step while the observation window runs. The <a href="/blog/soc-2-type-1-vs-type-2">Type 1 vs Type 2 guide</a> covers which to start with, and the <a href="/blog/soc-2-timeline">timeline guide</a> covers how long each takes.</p>
+    <p>A SOC 2 is a restricted-use report: it is written for readers who understand the system and how SOC 2 works, so it is normally shared under an NDA, often through a trust centre, rather than posted publicly. It contains your full system description and, in a Type 2, every exception the auditor found.</p>
+
+    <h2 id="soc-3-as-the-public-summary">SOC 3 as the public summary</h2>
+    <p>A SOC 3 is what you can show to people who have not signed anything. It covers the same Trust Services Criteria as a SOC 2 and is normally produced from the same examination, so it adds little work once the SOC 2 testing is done. What it leaves out is the detail: there is an abbreviated system description, management's assertion and the auditor's opinion, but no list of controls, no tests and no results.</p>
+    <p>That makes it useful for exactly one thing: telling the public, in an auditor's words, that a SOC 2-style examination happened and what it concluded. It goes on a security page, into a sales deck or onto a marketplace listing. Large cloud providers publish theirs for this reason.</p>
+    <p>It is not a replacement for a SOC 2, for two reasons:</p>
+    <ul>
+      <li><strong>A security reviewer cannot do their job with it.</strong> They need to see which controls you have, how they were tested and whether anything failed, so a SOC 3 alone usually produces a follow-up request for the SOC 2.</li>
+      <li><strong>It is not normally available on its own.</strong> In practice an auditor issues a SOC 3 alongside a SOC 2, from the same testing, rather than as a cheaper standalone engagement.</li>
+    </ul>
+    <p>Whether a SOC 3 is worth adding is a marketing decision more than a compliance one. Ask your auditor what it adds to the fee when you scope the SOC 2; it is usually far less than the examination itself, but firms price it differently. For an early-stage company, a trust page that offers the SOC 2 under NDA often does the same job.</p>
+
+    <h2 id="when-a-customer-asks-for-the-wrong-one">When a customer asks for the wrong one</h2>
+    <p>Procurement questionnaires are templates, and a template written for a finance team's vendors often asks for &ldquo;SOC 1 or SOC 2&rdquo; or simply &ldquo;SOC 1 Type 2&rdquo;. Sometimes the requester knows exactly what they need. Often they do not, and the cheapest fix is a short reply rather than a second audit.</p>
+    <ol>
+      <li><strong>Ask what the report is for.</strong> &ldquo;Is this for your financial-statement auditors, or for your security review?&rdquo; If it is for security, a SOC 2 answers it, and most reviewers accept it once they understand what you do.</li>
+      <li><strong>Explain why a SOC 1 does not fit.</strong> One sentence is usually enough: your service does not process their financial transactions, so there are no financial-reporting control objectives for an auditor to test.</li>
+      <li><strong>Offer what you have.</strong> Your SOC 2 under NDA, a <a href="/blog/soc-2-bridge-letter">bridge letter</a> if the period ended a while ago, and a completed <a href="/blog/soc-2-security-questionnaire">security questionnaire</a>. If you are still preparing, say so plainly with the dates you expect.</li>
+      <li><strong>Take it seriously if they insist.</strong> If a customer's auditor genuinely relies on your system for their financial statements, that is a real requirement, and it may mean you are, or are becoming, a financial-reporting service. That is worth knowing before it is worth arguing.</li>
+    </ol>
+    <p>The reverse happens too: a customer asks for a SOC 3 when what their reviewer actually needs is the SOC 2. If you have both, send the SOC 2 under NDA and save a round trip.</p>
+
+    <h2 id="can-you-have-more-than-one">Can you have more than one?</h2>
+    <p>Yes, and some companies do. A payroll or payments platform may carry a SOC 1 for its customers' auditors and a SOC 2 for their security teams, often examined by the same firm over the same period so the evidence overlaps. The IT general controls &mdash; access reviews, change management, offboarding &mdash; are tested in both, so the second report costs less than the first, but it is still a second report with its own scope, testing and fee.</p>
+    <p>Combinations to know about:</p>
+    <ul>
+      <li><strong>SOC 2 with a SOC 3.</strong> The most common pairing, since the SOC 3 comes from the same examination.</li>
+      <li><strong>SOC 1 and SOC 2.</strong> Only when you genuinely have both kinds of customer need. A SaaS company with no role in its customers' financial reporting should not commission a SOC 1 to look thorough.</li>
+      <li><strong>SOC 2 with additional criteria.</strong> Some firms offer a SOC 2 that also reports against another framework, such as HIPAA requirements, in the same report. Useful if customers demand it; otherwise extra scope tested every year.</li>
+    </ul>
+    <p>The AICPA also has SOC for Cybersecurity and SOC for Supply Chain reports. Startups are rarely asked for either, and a SaaS buyer who says &ldquo;SOC&rdquo; almost always means SOC 2.</p>
+
+    <h2 id="which-one-a-startup-should-get">Which one a startup should get</h2>
+    <p>For a SaaS company of five to fifty people selling to other businesses, the answer is nearly always the same: a <strong>SOC 2 covering Security</strong>, starting with a Type 1 or a short Type 2 and moving to annual twelve-month Type 2 periods, as the <a href="/blog/soc-2-year-two">year-two guide</a> describes. Add other criteria only when customers ask for them. Add a SOC 3 if you want something public for your website. Consider a SOC 1 only if your product moves, calculates or records your customers' financial data.</p>
+    <p>One honest note on where SOC2Starter fits. The product prepares a company for a SOC 2 Security examination: the requirements, policies, evidence and tasks the auditor will ask about. It does not prepare SOC 1 control objectives, it does not issue any report, and it does not certify anything &mdash; only a licensed CPA firm can perform a SOC examination. If your situation genuinely calls for a SOC 1, an auditor is the right first conversation.</p>
+
+<h2 id="questions-people-ask">Questions people ask</h2>
+<h3 id="what-is-the-difference-between-soc-1-and-soc-2">What is the difference between SOC 1 and SOC 2?</h3>
+<p>A SOC 1 report covers a service organisation's controls that are relevant to its customers' financial reporting, and it is read by those customers and their financial-statement auditors. A SOC 2 report covers controls over security, and optionally availability, confidentiality, processing integrity and privacy, measured against the AICPA Trust Services Criteria, and it is read by customers' security and procurement teams. Most SaaS companies need a SOC 2, not a SOC 1.</p>
+<h3 id="what-is-a-soc-3-report">What is a SOC 3 report?</h3>
+<p>A SOC 3 is a general-use summary of a SOC 2 examination. It contains the auditor's opinion, management's assertion and a brief description of the system, but not the detailed controls, tests or results. Because it leaves those out, it can be shared with anyone and posted publicly. It is normally issued alongside a SOC 2 from the same testing, rather than on its own.</p>
+<h3 id="which-soc-report-do-saas-companies-need">Which SOC report do SaaS companies need?</h3>
+<p>Almost always a SOC 2, usually Type 2, covering at least the Security criteria. That is what enterprise security reviewers ask for. A SaaS company needs a SOC 1 only if its product processes, calculates or records its customers' financial transactions, such as payroll, billing or payments. A SOC 3 is an optional public summary on top of a SOC 2.</p>
+<h3 id="can-we-share-a-soc-3-report-publicly">Can we share a SOC 3 report publicly?</h3>
+<p>Yes. A SOC 3 is a general-use report, so you can post it on your website, include it in sales material or send it to anyone. A SOC 2, by contrast, is a restricted-use report that is usually shared under an NDA, because it contains your full system description, every control tested and any exceptions the auditor found.</p>
+<h3 id="a-customer-asked-for-a-soc-1-report-what-should-we-do">A customer asked for a SOC 1 report. What should we do?</h3>
+<p>First ask what the report is for. If it is for their security review, explain that your service does not affect their financial reporting, so a SOC 1 has nothing to test, and offer your SOC 2 under NDA instead; most reviewers accept that. If their financial-statement auditor genuinely relies on your system, for example because you process their payroll or payments, the request is real and worth discussing with an audit firm.</p>
+
+    <div class="callout">
+      <p><strong>See this against your own company.</strong> SOC2Starter turns 19 questions
+      into a personalised list of what you are missing, drafts the policies, and files the
+      evidence against the requirement it proves. Fourteen days free, no card.</p>
+      <p><a class="btn btn-primary" href="/app/auth/signup">Start free</a>
+      <a href="/features" style="margin-left:12px">See everything it does &rarr;</a></p>
+    </div>
+
+    <div class="next-up">
+      <h2 id="read-next">Read next</h2>
+      <ul>
+      <li><a href="/blog/soc-2-type-1-vs-type-2">SOC 2 Type 1 vs Type 2</a></li>
+      <li><a href="/blog/soc-2-trust-services-criteria">The Trust Services Criteria in plain English</a></li>
+      <li><a href="/blog/soc-2-security-questionnaire">How to answer a security questionnaire</a></li>
+      <li><a href="/blog/soc-2-bridge-letter">What a SOC 2 bridge letter is for</a></li>
+      <li><a href="/blog/soc-2-vs-iso-27001">SOC 2 vs ISO 27001</a></li>
+      </ul>
+    </div>
+  </div>
+</article>
+
+<footer class="site">
+  <div class="wrap">
+    <div class="cols">
+      <div>
+        <h2 class="foot-h">SOC2Starter</h2>
+        <p style="color:#7C8698;max-width:26ch;margin:0">SOC 2 readiness and evidence management for 5&ndash;50 person startups.</p>
+      </div>
+      <div>
+        <h2 class="foot-h">Product</h2>
+        <ul>
+          <li><a href="/">Overview</a></li>
+          <li><a href="/features">Features</a></li>
+          <li><a href="/pricing">Pricing</a></li>
+          <li><a href="/about">About us</a></li>
+          <li><a href="/contact">Contact us</a></li>
+          <li><a href="/app/auth/login">Sign in</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2 class="foot-h">Learn</h2>
+        <ul>
+          <li><a href="/blog">All guides</a></li>
+          <li><a href="/blog/soc-2-evidence-checklist">Evidence checklist</a></li>
+          <li><a href="/blog/soc-2-cost-for-startups">What SOC 2 costs</a></li>
+          <li><a href="/blog/soc-2-type-1-vs-type-2">Type 1 vs Type 2</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2 class="foot-h">Legal</h2>
+        <ul>
+          <li><a href="/terms">Terms of service</a></li>
+          <li><a href="/privacy">Privacy policy</a></li>
+          <li><a href="/refund">Refund policy</a></li>
+        </ul>
+      </div>
+    </div>
+    <p class="fine">
+      &copy; <span id="yr">2026</span> Deepak Gandhi (trading as SOC2Starter). All rights reserved.
+      SOC2Starter helps you prepare for a SOC 2 examination. It does not perform the
+      examination, does not issue an attestation, and is not a substitute for an auditor &mdash;
+      an independent CPA firm performs the SOC 2 examination.
+    </p>
+  </div>
+  <script>document.getElementById('yr').textContent = new Date().getFullYear();</script>
+</footer>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://soc-2-compliance.vercel.app/#organization",
+      "name": "SOC2Starter",
+      "legalName": "Deepak Gandhi (trading as SOC2Starter)",
+      "url": "https://soc-2-compliance.vercel.app/",
+      "logo": {
+        "@id": "https://soc-2-compliance.vercel.app/#logo"
+      },
+      "image": {
+        "@id": "https://soc-2-compliance.vercel.app/#logo"
+      },
+      "email": "deepakgandhi2007@gmail.com",
+      "description": "SOC 2 readiness and evidence management for 5-50 person B2B SaaS startups.",
+      "founder": {
+        "@id": "https://soc-2-compliance.vercel.app/#deepak"
+      },
+      "knowsAbout": [
+        "SOC 2",
+        "SOC 2 Type 2",
+        "Trust Services Criteria",
+        "Security compliance",
+        "Evidence collection",
+        "Access reviews",
+        "Information security policies"
+      ],
+      "contactPoint": {
+        "@type": "ContactPoint",
+        "email": "deepakgandhi2007@gmail.com",
+        "contactType": "customer support",
+        "availableLanguage": "English",
+        "url": "https://soc-2-compliance.vercel.app/contact"
+      }
+    },
+    {
+      "@type": "ImageObject",
+      "@id": "https://soc-2-compliance.vercel.app/#logo",
+      "url": "https://soc-2-compliance.vercel.app/assets/og-image.png",
+      "contentUrl": "https://soc-2-compliance.vercel.app/assets/og-image.png",
+      "width": 1200,
+      "height": 630,
+      "caption": "SOC2Starter"
+    },
+    {
+      "@type": "Person",
+      "@id": "https://soc-2-compliance.vercel.app/#deepak",
+      "name": "Deepak Gandhi",
+      "url": "https://soc-2-compliance.vercel.app/about",
+      "jobTitle": "Founder",
+      "worksFor": {
+        "@id": "https://soc-2-compliance.vercel.app/#organization"
+      },
+      "knowsAbout": [
+        "SOC 2 readiness",
+        "Security compliance for startups",
+        "Evidence management"
+      ],
+      "description": "Builds SOC2Starter, a SOC 2 readiness and evidence tool for small B2B SaaS teams."
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://soc-2-compliance.vercel.app/#website",
+      "url": "https://soc-2-compliance.vercel.app/",
+      "name": "SOC2Starter",
+      "description": "SOC 2 readiness and evidence management for 5-50 person B2B SaaS startups.",
+      "publisher": {
+        "@id": "https://soc-2-compliance.vercel.app/#organization"
+      },
+      "inLanguage": "en"
+    },
+    {
+      "@type": "WebPage",
+      "@id": "https://soc-2-compliance.vercel.app/blog/soc-1-vs-soc-2-vs-soc-3#webpage",
+      "url": "https://soc-2-compliance.vercel.app/blog/soc-1-vs-soc-2-vs-soc-3",
+      "name": "SOC 1 vs SOC 2 vs SOC 3: Which Report Do You Need?",
+      "description": "SOC 1 covers controls over customers' financial reporting, SOC 2 covers security, SOC 3 is the public summary. Which one a startup needs, and what to do if asked.",
+      "isPartOf": {
+        "@id": "https://soc-2-compliance.vercel.app/#website"
+      },
+      "inLanguage": "en",
+      "datePublished": "2026-12-20",
+      "dateModified": "2026-12-20",
+      "primaryImageOfPage": {
+        "@id": "https://soc-2-compliance.vercel.app/#logo"
+      },
+      "breadcrumb": {
+        "@id": "https://soc-2-compliance.vercel.app/blog/soc-1-vs-soc-2-vs-soc-3#breadcrumb"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://soc-2-compliance.vercel.app/blog/soc-1-vs-soc-2-vs-soc-3#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://soc-2-compliance.vercel.app/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Guides",
+          "item": "https://soc-2-compliance.vercel.app/blog"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "SOC 1 vs SOC 2 vs SOC 3",
+          "item": "https://soc-2-compliance.vercel.app/blog/soc-1-vs-soc-2-vs-soc-3"
+        }
+      ]
+    },
+    {
+      "@type": "BlogPosting",
+      "@id": "https://soc-2-compliance.vercel.app/blog/soc-1-vs-soc-2-vs-soc-3#post",
+      "headline": "SOC 1 vs SOC 2 vs SOC 3: Which Report Do You Need?",
+      "description": "SOC 1 covers controls over customers' financial reporting, SOC 2 covers security, SOC 3 is the public summary. Which one a startup needs, and what to do if asked.",
+      "url": "https://soc-2-compliance.vercel.app/blog/soc-1-vs-soc-2-vs-soc-3",
+      "datePublished": "2026-12-20",
+      "dateModified": "2026-12-20",
+      "author": {
+        "@id": "https://soc-2-compliance.vercel.app/#deepak"
+      },
+      "publisher": {
+        "@id": "https://soc-2-compliance.vercel.app/#organization"
+      },
+      "mainEntityOfPage": {
+        "@id": "https://soc-2-compliance.vercel.app/blog/soc-1-vs-soc-2-vs-soc-3#webpage"
+      },
+      "image": "https://soc-2-compliance.vercel.app/assets/og-image.png",
+      "inLanguage": "en",
+      "articleSection": "Basics",
+      "wordCount": 1577,
+      "timeRequired": "PT7M"
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://soc-2-compliance.vercel.app/blog/soc-1-vs-soc-2-vs-soc-3#faq",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "What is the difference between SOC 1 and SOC 2?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "A SOC 1 report covers a service organisation's controls that are relevant to its customers' financial reporting, and it is read by those customers and their financial-statement auditors. A SOC 2 report covers controls over security, and optionally availability, confidentiality, processing integrity and privacy, measured against the AICPA Trust Services Criteria, and it is read by customers' security and procurement teams. Most SaaS companies need a SOC 2, not a SOC 1."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What is a SOC 3 report?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "A SOC 3 is a general-use summary of a SOC 2 examination. It contains the auditor's opinion, management's assertion and a brief description of the system, but not the detailed controls, tests or results. Because it leaves those out, it can be shared with anyone and posted publicly. It is normally issued alongside a SOC 2 from the same testing, rather than on its own."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Which SOC report do SaaS companies need?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Almost always a SOC 2, usually Type 2, covering at least the Security criteria. That is what enterprise security reviewers ask for. A SaaS company needs a SOC 1 only if its product processes, calculates or records its customers' financial transactions, such as payroll, billing or payments. A SOC 3 is an optional public summary on top of a SOC 2."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Can we share a SOC 3 report publicly?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. A SOC 3 is a general-use report, so you can post it on your website, include it in sales material or send it to anyone. A SOC 2, by contrast, is a restricted-use report that is usually shared under an NDA, because it contains your full system description, every control tested and any exceptions the auditor found."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "A customer asked for a SOC 1 report. What should we do?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "First ask what the report is for. If it is for their security review, explain that your service does not affect their financial reporting, so a SOC 1 has nothing to test, and offer your SOC 2 under NDA instead; most reviewers accept that. If their financial-statement auditor genuinely relies on your system, for example because you process their payroll or payments, the request is real and worth discussing with an audit firm."
+          }
+        }
+      ]
+    }
+  ]
+}
+</script>
+</body>
+</html>
