@@ -393,6 +393,9 @@ footer.site .fine {
 }
 
 @media (max-width: 640px) {
+  /* The nav wraps to three rows here (~157px). Kept sticky, it permanently hid a
+     fifth of a phone screen and covered every heading a contents link jumped to. */
+  header.site { position: static; }
   nav.site { gap: 14px; width: 100%; margin-left: 0; padding-bottom: 12px; }
   section { padding: 50px 0; }
   .hero { padding: 58px 0 46px; }

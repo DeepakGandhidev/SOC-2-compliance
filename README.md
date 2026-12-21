@@ -119,7 +119,7 @@ Paddle's API directly, can do that — so landing on it without paying grants no
 
 ## The guides at `/blog`
 
-Twenty-three guides targeting what founders search before a first audit. Each one is plain
+Twenty-four guides targeting what founders search before a first audit. Each one is plain
 HTML like the rest of the site; to add another, copy an existing file and keep four
 things intact, because they are what the page is actually for:
 

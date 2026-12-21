@@ -1,0 +1,421 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#f4f6f9" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0b1018" media="(prefers-color-scheme: dark)">
+<title>SOC 2 Logging and Monitoring Requirements, Without a SIEM</title>
+<meta name="description" content="SOC 2 does not require a SIEM or 24/7 monitoring. What CC7 asks you to log, how long to keep it, alerts someone reads, and the evidence an auditor samples.">
+<link rel="preload" href="/assets/fonts/public-sans.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/newsreader.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/style.css?v=32d04c53">
+<link rel="icon" href="/assets/favicon.png" type="image/png">
+<link rel="apple-touch-icon" href="/assets/favicon.png">
+<link rel="canonical" href="https://soc-2-compliance.vercel.app/blog/soc-2-logging-and-monitoring">
+<meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1">
+<link rel="alternate" hreflang="en" href="https://soc-2-compliance.vercel.app/blog/soc-2-logging-and-monitoring">
+<link rel="alternate" hreflang="x-default" href="https://soc-2-compliance.vercel.app/blog/soc-2-logging-and-monitoring">
+<meta name="author" content="Deepak Gandhi">
+<meta property="og:title" content="SOC 2 Logging and Monitoring Requirements, Without a SIEM">
+<meta property="og:description" content="SOC 2 does not require a SIEM or 24/7 monitoring. What CC7 asks you to log, how long to keep it, alerts someone reads, and the evidence an auditor samples.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://soc-2-compliance.vercel.app/blog/soc-2-logging-and-monitoring">
+<meta property="og:site_name" content="SOC2Starter">
+<meta property="article:published_time" content="2026-12-21T00:00:00+00:00">
+<meta property="article:modified_time" content="2026-12-21T00:00:00+00:00">
+<meta property="article:author" content="Deepak Gandhi">
+<meta property="article:section" content="Readiness">
+<meta property="article:tag" content="SOC 2">
+<meta property="og:image" content="https://soc-2-compliance.vercel.app/assets/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://soc-2-compliance.vercel.app/assets/og-image.png">
+</head>
+<body>
+<header class="site">
+  <div class="wrap">
+    <a class="brand" href="/"><span class="mark">S2</span> SOC2Starter</a>
+    <nav class="site">
+      <a href="/features">Features</a>
+      <a href="/pricing">Pricing</a>
+      <a href="/blog" aria-current="page">Blog</a>
+      <a href="/about">About</a>
+      <a href="/contact">Contact</a>
+      <a href="/app/auth/login">Sign in</a>
+      <a class="btn btn-primary" href="/app/auth/signup" style="padding:9px 16px">Start free trial</a>
+    </nav>
+  </div>
+</header>
+
+<article class="article">
+  <div class="wrap">
+    <p class="crumbs"><a href="/">Home</a> &rsaquo; <a href="/blog">Guides</a> &rsaquo; Logging and monitoring</p>
+    <h1>SOC 2 logging and monitoring requirements, without a SIEM</h1>
+    <p class="post-meta">Updated 2026-12-21 &middot; 8 min read &middot; by Deepak Gandhi, who builds
+    <a href="/features">SOC2Starter</a></p>
+
+    <div class="answer">
+      <span class="label">The short answer</span>
+      <p>SOC 2 does not require a SIEM, a security operations centre or round-the-clock monitoring. CC7.2 asks that you <strong>monitor your systems for anomalies</strong> and <strong>look at what you find</strong>, and the criteria set no log retention period. In practice that means turning on the audit logs your cloud provider, identity provider and source control already produce, keeping them for at least <strong>twelve months</strong> &mdash; long enough to cover the whole observation window and fieldwork &mdash; writing that period into a policy, and routing a handful of high-signal alerts to a channel a named person reads. The evidence is the alert configuration, the retention setting, and a dated record that alerts were looked at.</p>
+    </div>
+
+    <nav class="toc" aria-label="On this page">
+      <p class="toc-title">On this page</p>
+      <ol>
+        <li><a href="#what-cc7-actually-asks-for">What CC7 actually asks for</a></li>
+        <li><a href="#you-do-not-need-a-siem">You do not need a SIEM</a></li>
+        <li><a href="#what-to-log-and-where-it-already-lives">What to log, and where it already lives</a></li>
+        <li><a href="#how-long-to-keep-logs-and-where-to-say-so">How long to keep logs, and where to say so</a></li>
+        <li><a href="#alerting-that-somebody-actually-reads">Alerting that somebody actually reads</a></li>
+        <li><a href="#evidence-the-control-operated">Evidence the control operated</a></li>
+        <li><a href="#common-findings">Common findings</a></li>
+        <li><a href="#questions-people-ask">Questions people ask</a></li>
+      </ol>
+    </nav>
+
+    <h2 id="what-cc7-actually-asks-for">What CC7 actually asks for</h2>
+    <p>Logging and monitoring live mostly in CC7, the system operations criteria, which cover the path from noticing something to dealing with it:</p>
+    <ul>
+      <li><strong>CC7.1</strong> &mdash; detecting configuration changes that introduce weaknesses, and newly discovered vulnerabilities in what you run.</li>
+      <li><strong>CC7.2</strong> &mdash; monitoring system components for anomalies that could indicate malicious acts, errors or failures, and analysing those anomalies to decide whether they are security events.</li>
+      <li><strong>CC7.3 to CC7.5</strong> &mdash; deciding whether an event is an incident, and responding and recovering. That is the <a href="/blog/soc-2-incident-response-plan">incident response plan</a>.</li>
+    </ul>
+    <p>The points of focus under CC7.2 talk about detection policies and tools, filtering anomalies so the important ones stand out, and checking that the detection tools themselves keep working. None of them name a product, a log format, a review frequency or a retention period. Those are yours to choose and write down, and the auditor then tests whether you did what you wrote.</p>
+    <p>Do not confuse this with CC4, which is also called monitoring. CC4 is about checking that your <em>controls</em> work &mdash; reviewing whether the access review happened, for instance. CC7.2 is about watching your <em>systems</em>. Both need evidence, but they are different evidence.</p>
+
+    <h2 id="you-do-not-need-a-siem">You do not need a SIEM</h2>
+    <p>A security information and event management tool collects logs from everything, correlates them and raises alerts. It is useful at scale, and it is the thing vendors most often imply SOC 2 requires. It does not. A 15-person company with a SIEM nobody tunes has a more expensive version of the same gap: alerts that fire and are not read.</p>
+    <p>What an auditor wants to see is that the important events are recorded, kept, and looked at by somebody. At startup size the platforms you already use do most of that:</p>
+    <ul>
+      <li>Your <strong>cloud provider</strong> records who changed what in the infrastructure, and can alert on specific events.</li>
+      <li>Your <strong>identity provider</strong> records sign-ins, MFA changes and admin actions, and usually flags suspicious sign-ins on its own.</li>
+      <li>Your <strong>source control</strong> records changes to repository settings, branch protection and membership.</li>
+      <li>Your <strong>application</strong> already sends errors and uptime checks somewhere a person sees them.</li>
+    </ul>
+    <p>Buy a SIEM when the volume genuinely outgrows a person reading alerts, or when a customer contract requires one. Not because a readiness checklist implied it.</p>
+
+    <h2 id="what-to-log-and-where-it-already-lives">What to log, and where it already lives</h2>
+    <p>Start with the systems that hold customer data or can change production, then make sure each one is actually recording and that the record will outlive the observation window. The default retention on several common platforms is shorter than a twelve-month window, which is the trap.</p>
+    <div class="table-wrap">
+    <table>
+      <thead><tr><th>Source</th><th>What it records</th><th>Default retention to check</th></tr></thead>
+      <tbody>
+        <tr><td>AWS CloudTrail</td><td>API calls and console actions: who changed IAM, security groups, storage settings</td><td>Event history shows only 90 days. A trail delivered to S3 keeps logs until a lifecycle rule removes them</td></tr>
+        <tr><td>Google Workspace</td><td>Admin console changes, sign-ins, 2-Step Verification changes</td><td>Admin log events are kept for 6 months in the admin console</td></tr>
+        <tr><td>Okta</td><td>Sign-ins, MFA events, admin and policy changes</td><td>The System Log keeps 90 days; longer needs export or log streaming</td></tr>
+        <tr><td>GitHub</td><td>Membership, permission and branch protection changes; Git events such as pushes and clones</td><td>Git events are kept for only seven days unless the audit log is streamed elsewhere</td></tr>
+        <tr><td>Database and application</td><td>Admin access to production data, authentication failures, permission changes in your own product</td><td>Whatever you configure &mdash; often nothing until someone decides</td></tr>
+      </tbody>
+    </table>
+    </div>
+    <p>Figures are platform defaults as of December 2026 and differ by plan; check the current documentation for the tier you pay for. The fix is usually cheap: export or stream the short-lived logs to a storage bucket you control, with access restricted and deletion blocked for ordinary users, so that the person whose actions are being logged cannot quietly remove the record.</p>
+    <p>What not to log matters too. Keep passwords, tokens, full card numbers and unnecessary personal data out of application logs. A log full of secrets turns your monitoring control into a confidentiality problem, and auditors and questionnaires both ask about it.</p>
+
+    <h2 id="how-long-to-keep-logs-and-where-to-say-so">How long to keep logs, and where to say so</h2>
+    <p>The Trust Services Criteria do not set a retention period. What sets it in practice is sampling: in a Type 2 the auditor may pick any date in the observation window and ask to see the log entries, the alert, and evidence somebody looked at it. If the logs from that date have already expired, the sample comes back empty and the control fails, however well it actually ran.</p>
+    <p>So the minimum is the length of your observation window plus the months until fieldwork ends. With windows of three to twelve months, <strong>twelve months</strong> is the usual answer, and it is what most auditors and customer questionnaires expect to read. Some teams borrow PCI DSS's rule &mdash; a year of history, the latest three months immediately searchable &mdash; which is a reasonable shape even outside card payments. If a contract or regulation demands longer, the longest commitment wins.</p>
+    <p>Write the period down in two places: the logging and monitoring section of your information security policy, and your data retention policy, which should list logs as a data type with their own period. Then make the systems match the words. An auditor who reads &ldquo;logs are retained for one year&rdquo; will look at the bucket&rsquo;s lifecycle rule, and a 90-day default that nobody changed is an exception you wrote yourself.</p>
+
+    <h2 id="alerting-that-somebody-actually-reads">Alerting that somebody actually reads</h2>
+    <p>The control fails less often because logs are missing than because alerts go somewhere nobody looks. A channel with three hundred notifications a day is not monitoring. Pick a small set of high-signal alerts, send them to one place, and name the person who reads it:</p>
+    <ul>
+      <li>Root or owner account sign-in on the cloud provider.</li>
+      <li>MFA disabled, or a new administrator added, in the identity provider.</li>
+      <li>Changes to IAM policies, security groups or public access settings on storage.</li>
+      <li>Branch protection removed or bypassed on a production repository.</li>
+      <li>Audit logging itself turned off &mdash; the alert that protects all the others.</li>
+      <li>Uptime and error-rate alerts for the product, which double as Availability evidence if that criterion is in scope.</li>
+    </ul>
+    <p>Decide what &ldquo;reviewed&rdquo; means and write it into the policy at a frequency you will really keep: a reaction to every alert in that channel, and a short weekly look at sign-in and admin activity, is plenty for most small teams. Do not copy a template that promises daily log review or 24/7 monitoring unless you staff it. The auditor will sample against whatever the policy says.</p>
+
+    <h2 id="evidence-the-control-operated">Evidence the control operated</h2>
+    <p>Monitoring is a control the auditor tests in two halves: that it was designed, and that it ran during the window. Keep:</p>
+    <ul>
+      <li><strong>The configuration</strong>: screenshots or exports of the alert rules, where they are sent, and the logging settings for each source, dated.</li>
+      <li><strong>The retention setting</strong>: the lifecycle rule or retention configuration that matches the period in your policy.</li>
+      <li><strong>One alert that actually fired</strong>, and what happened next. Every <a href="/blog/soc-2-evidence-checklist">evidence list</a> includes this, because configuration alone proves nothing ran.</li>
+      <li><strong>A record of review</strong>: the weekly check as a dated ticket or a line in a log, with who did it and anything followed up.</li>
+      <li><strong>The link to incident response</strong>: when an alert turned out to matter, the ticket that shows it was escalated under the plan.</li>
+    </ul>
+    <p>Expect the auditor to choose dates and ask for the matching entries, as described in <a href="/blog/soc-2-what-happens-during-fieldwork">what happens during fieldwork</a>. The cheapest preparation is to pull one random week yourself before the window opens and see whether you can produce everything for it.</p>
+
+    <h2 id="common-findings">Common findings</h2>
+    <ul>
+      <li><strong>Logs expired before fieldwork.</strong> The platform default was 90 days or six months and the window was twelve. This cannot be fixed afterwards, which is why it is worth checking first.</li>
+      <li><strong>The policy promised more than the team did.</strong> &ldquo;Logs are reviewed daily&rdquo; with no record of any review is an exception; &ldquo;alerts are reviewed as they arrive and activity weekly&rdquo;, with records, is not.</li>
+      <li><strong>Alerts went to a person who left.</strong> Check the destination of every alert as part of <a href="/blog/soc-2-offboarding-checklist">offboarding</a>.</li>
+      <li><strong>Logging could be turned off silently.</strong> Administrators can disable the audit trail with no alert, so the record of their own actions is optional.</li>
+      <li><strong>No evidence anything ever fired.</strong> A test alert, triggered on purpose and written up, is better than a window with nothing to show.</li>
+    </ul>
+
+<h2 id="questions-people-ask">Questions people ask</h2>
+<h3 id="does-soc-2-require-a-siem">Does SOC 2 require a SIEM?</h3>
+<p>No. The criteria require that you monitor your systems for anomalies and analyse what you find; they do not name a tool. Most small companies meet CC7.2 with the audit logs and alerting built into their cloud provider, identity provider and source control, provided the important alerts reach a named person and there is a record that they were reviewed.</p>
+<h3 id="how-long-must-logs-be-retained-for-soc-2">How long must logs be retained for SOC 2?</h3>
+<p>SOC 2 sets no retention period. In practice, keep logs at least as long as your observation window plus the time until fieldwork ends, because the auditor may sample any date in the window. Twelve months is the usual answer and what most auditors and questionnaires expect. Write the period into your policies and make the system settings match.</p>
+<h3 id="what-events-need-to-be-logged-for-soc-2">What events need to be logged for SOC 2?</h3>
+<p>At minimum: sign-ins and MFA changes in your identity provider, administrative and configuration changes in your cloud infrastructure, permission and branch protection changes in source control, and administrative access to production data. Changes to the logging itself should be logged and alerted on. Keep secrets and unnecessary personal data out of the logs.</p>
+<h3 id="do-we-need-24-7-monitoring-for-soc-2">Do we need 24/7 monitoring for SOC 2?</h3>
+<p>No. Nothing in the criteria requires round-the-clock monitoring or a security operations centre. You need monitoring that runs at the frequency your policy states and evidence that it did. Promising 24/7 coverage you do not staff creates a control the auditor will test and you will fail, so describe what you actually do.</p>
+<h3 id="what-evidence-proves-monitoring-happened-during-the-audit-period">What evidence proves monitoring happened during the audit period?</h3>
+<p>The alert rules and where they are sent, the log retention settings, at least one alert that fired and what was done about it, and dated records of the regular reviews your policy describes. Auditors often pick dates in the window and ask for the matching log entries, so the logs from those dates must still exist.</p>
+
+    <div class="callout">
+      <p><strong>See this against your own company.</strong> SOC2Starter turns 19 questions
+      into a personalised list of what you are missing, drafts the policies, and files the
+      evidence against the requirement it proves. Fourteen days free, no card.</p>
+      <p><a class="btn btn-primary" href="/app/auth/signup">Start free</a>
+      <a href="/features" style="margin-left:12px">See everything it does &rarr;</a></p>
+    </div>
+
+    <div class="next-up">
+      <h2 id="read-next">Read next</h2>
+      <ul>
+      <li><a href="/blog/soc-2-incident-response-plan">The SOC 2 incident response plan, and testing it</a></li>
+      <li><a href="/blog/soc-2-evidence-checklist">What evidence a SOC 2 auditor actually asks for</a></li>
+      <li><a href="/blog/soc-2-policies-you-need">The 10 policies SOC 2 requires, and what each one has to say</a></li>
+      <li><a href="/blog/soc-2-trust-services-criteria">The Trust Services Criteria in plain English</a></li>
+      <li><a href="/blog/soc-2-what-happens-during-fieldwork">What actually happens during SOC 2 fieldwork</a></li>
+      </ul>
+    </div>
+  </div>
+</article>
+
+<footer class="site">
+  <div class="wrap">
+    <div class="cols">
+      <div>
+        <h2 class="foot-h">SOC2Starter</h2>
+        <p style="color:#7C8698;max-width:26ch;margin:0">SOC 2 readiness and evidence management for 5&ndash;50 person startups.</p>
+      </div>
+      <div>
+        <h2 class="foot-h">Product</h2>
+        <ul>
+          <li><a href="/">Overview</a></li>
+          <li><a href="/features">Features</a></li>
+          <li><a href="/pricing">Pricing</a></li>
+          <li><a href="/about">About us</a></li>
+          <li><a href="/contact">Contact us</a></li>
+          <li><a href="/app/auth/login">Sign in</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2 class="foot-h">Learn</h2>
+        <ul>
+          <li><a href="/blog">All guides</a></li>
+          <li><a href="/blog/soc-2-evidence-checklist">Evidence checklist</a></li>
+          <li><a href="/blog/soc-2-cost-for-startups">What SOC 2 costs</a></li>
+          <li><a href="/blog/soc-2-type-1-vs-type-2">Type 1 vs Type 2</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2 class="foot-h">Legal</h2>
+        <ul>
+          <li><a href="/terms">Terms of service</a></li>
+          <li><a href="/privacy">Privacy policy</a></li>
+          <li><a href="/refund">Refund policy</a></li>
+        </ul>
+      </div>
+    </div>
+    <p class="fine">
+      &copy; <span id="yr">2026</span> Deepak Gandhi (trading as SOC2Starter). All rights reserved.
+      SOC2Starter helps you prepare for a SOC 2 examination. It does not perform the
+      examination, does not issue an attestation, and is not a substitute for an auditor &mdash;
+      an independent CPA firm performs the SOC 2 examination.
+    </p>
+  </div>
+  <script>document.getElementById('yr').textContent = new Date().getFullYear();</script>
+</footer>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://soc-2-compliance.vercel.app/#organization",
+      "name": "SOC2Starter",
+      "legalName": "Deepak Gandhi (trading as SOC2Starter)",
+      "url": "https://soc-2-compliance.vercel.app/",
+      "logo": {
+        "@id": "https://soc-2-compliance.vercel.app/#logo"
+      },
+      "image": {
+        "@id": "https://soc-2-compliance.vercel.app/#logo"
+      },
+      "email": "deepakgandhi2007@gmail.com",
+      "description": "SOC 2 readiness and evidence management for 5-50 person B2B SaaS startups.",
+      "founder": {
+        "@id": "https://soc-2-compliance.vercel.app/#deepak"
+      },
+      "knowsAbout": [
+        "SOC 2",
+        "SOC 2 Type 2",
+        "Trust Services Criteria",
+        "Security compliance",
+        "Evidence collection",
+        "Access reviews",
+        "Information security policies"
+      ],
+      "contactPoint": {
+        "@type": "ContactPoint",
+        "email": "deepakgandhi2007@gmail.com",
+        "contactType": "customer support",
+        "availableLanguage": "English",
+        "url": "https://soc-2-compliance.vercel.app/contact"
+      }
+    },
+    {
+      "@type": "ImageObject",
+      "@id": "https://soc-2-compliance.vercel.app/#logo",
+      "url": "https://soc-2-compliance.vercel.app/assets/og-image.png",
+      "contentUrl": "https://soc-2-compliance.vercel.app/assets/og-image.png",
+      "width": 1200,
+      "height": 630,
+      "caption": "SOC2Starter"
+    },
+    {
+      "@type": "Person",
+      "@id": "https://soc-2-compliance.vercel.app/#deepak",
+      "name": "Deepak Gandhi",
+      "url": "https://soc-2-compliance.vercel.app/about",
+      "jobTitle": "Founder",
+      "worksFor": {
+        "@id": "https://soc-2-compliance.vercel.app/#organization"
+      },
+      "knowsAbout": [
+        "SOC 2 readiness",
+        "Security compliance for startups",
+        "Evidence management"
+      ],
+      "description": "Builds SOC2Starter, a SOC 2 readiness and evidence tool for small B2B SaaS teams."
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://soc-2-compliance.vercel.app/#website",
+      "url": "https://soc-2-compliance.vercel.app/",
+      "name": "SOC2Starter",
+      "description": "SOC 2 readiness and evidence management for 5-50 person B2B SaaS startups.",
+      "publisher": {
+        "@id": "https://soc-2-compliance.vercel.app/#organization"
+      },
+      "inLanguage": "en"
+    },
+    {
+      "@type": "WebPage",
+      "@id": "https://soc-2-compliance.vercel.app/blog/soc-2-logging-and-monitoring#webpage",
+      "url": "https://soc-2-compliance.vercel.app/blog/soc-2-logging-and-monitoring",
+      "name": "SOC 2 Logging and Monitoring Requirements, Without a SIEM",
+      "description": "SOC 2 does not require a SIEM or 24/7 monitoring. What CC7 asks you to log, how long to keep it, alerts someone reads, and the evidence an auditor samples.",
+      "isPartOf": {
+        "@id": "https://soc-2-compliance.vercel.app/#website"
+      },
+      "inLanguage": "en",
+      "datePublished": "2026-12-21",
+      "dateModified": "2026-12-21",
+      "primaryImageOfPage": {
+        "@id": "https://soc-2-compliance.vercel.app/#logo"
+      },
+      "breadcrumb": {
+        "@id": "https://soc-2-compliance.vercel.app/blog/soc-2-logging-and-monitoring#breadcrumb"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://soc-2-compliance.vercel.app/blog/soc-2-logging-and-monitoring#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://soc-2-compliance.vercel.app/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Guides",
+          "item": "https://soc-2-compliance.vercel.app/blog"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Logging and monitoring",
+          "item": "https://soc-2-compliance.vercel.app/blog/soc-2-logging-and-monitoring"
+        }
+      ]
+    },
+    {
+      "@type": "BlogPosting",
+      "@id": "https://soc-2-compliance.vercel.app/blog/soc-2-logging-and-monitoring#post",
+      "headline": "SOC 2 Logging and Monitoring Requirements, Without a SIEM",
+      "description": "SOC 2 does not require a SIEM or 24/7 monitoring. What CC7 asks you to log, how long to keep it, alerts someone reads, and the evidence an auditor samples.",
+      "url": "https://soc-2-compliance.vercel.app/blog/soc-2-logging-and-monitoring",
+      "datePublished": "2026-12-21",
+      "dateModified": "2026-12-21",
+      "author": {
+        "@id": "https://soc-2-compliance.vercel.app/#deepak"
+      },
+      "publisher": {
+        "@id": "https://soc-2-compliance.vercel.app/#organization"
+      },
+      "mainEntityOfPage": {
+        "@id": "https://soc-2-compliance.vercel.app/blog/soc-2-logging-and-monitoring#webpage"
+      },
+      "image": "https://soc-2-compliance.vercel.app/assets/og-image.png",
+      "inLanguage": "en",
+      "articleSection": "Readiness",
+      "wordCount": 1362,
+      "timeRequired": "PT8M"
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://soc-2-compliance.vercel.app/blog/soc-2-logging-and-monitoring#faq",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Does SOC 2 require a SIEM?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. The criteria require that you monitor your systems for anomalies and analyse what you find; they do not name a tool. Most small companies meet CC7.2 with the audit logs and alerting built into their cloud provider, identity provider and source control, provided the important alerts reach a named person and there is a record that they were reviewed."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How long must logs be retained for SOC 2?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "SOC 2 sets no retention period. In practice, keep logs at least as long as your observation window plus the time until fieldwork ends, because the auditor may sample any date in the window. Twelve months is the usual answer and what most auditors and questionnaires expect. Write the period into your policies and make the system settings match."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What events need to be logged for SOC 2?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "At minimum: sign-ins and MFA changes in your identity provider, administrative and configuration changes in your cloud infrastructure, permission and branch protection changes in source control, and administrative access to production data. Changes to the logging itself should be logged and alerted on. Keep secrets and unnecessary personal data out of the logs."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Do we need 24/7 monitoring for SOC 2?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. Nothing in the criteria requires round-the-clock monitoring or a security operations centre. You need monitoring that runs at the frequency your policy states and evidence that it did. Promising 24/7 coverage you do not staff creates a control the auditor will test and you will fail, so describe what you actually do."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What evidence proves monitoring happened during the audit period?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "The alert rules and where they are sent, the log retention settings, at least one alert that fired and what was done about it, and dated records of the regular reviews your policy describes. Auditors often pick dates in the window and ask for the matching log entries, so the logs from those dates must still exist."
+          }
+        }
+      ]
+    }
+  ]
+}
+</script>
+</body>
+</html>

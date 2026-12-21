@@ -9,7 +9,7 @@
 <meta name="description" content="SOC 2 needs an incident response plan and evidence it was exercised. What the plan must contain, how to run an hour-long tabletop, and the record to keep.">
 <link rel="preload" href="/assets/fonts/public-sans.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/assets/fonts/newsreader.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/assets/style.css?v=86ea3108">
+<link rel="stylesheet" href="/assets/style.css?v=32d04c53">
 <link rel="icon" href="/assets/favicon.png" type="image/png">
 <link rel="apple-touch-icon" href="/assets/favicon.png">
 <link rel="canonical" href="https://soc-2-compliance.vercel.app/blog/soc-2-incident-response-plan">
@@ -138,7 +138,7 @@
     <h2 id="what-counts-as-an-incident">What counts as an incident</h2>
     <p>Not every alert is an incident, and a plan that treats every phishing email as one will be ignored within a month. Draw the line in the plan itself:</p>
     <ul>
-      <li>An <strong>event</strong> is anything observable: a failed login, a blocked download, a reported phishing email. Most go no further.</li>
+      <li>An <strong>event</strong> is anything observable: a failed login, a blocked download, a reported phishing email. Most go no further. Where events come from, and which ones deserve an alert, is covered in <a href="/blog/soc-2-logging-and-monitoring">SOC 2 logging and monitoring</a>.</li>
       <li>An <strong>incident</strong> is an event that actually or potentially compromises the confidentiality, integrity or availability of the system or its data: a credential used by somebody else, data sent to the wrong customer, a long outage, a lost device that turns out not to be encrypted.</li>
     </ul>
     <p>Keep an incident log regardless &mdash; one row per incident with the date, severity, a summary, the lead and a link to the review. If the period had none, that is normal for a small company: keep the empty log and a signed statement that there were no incidents. As the <a href="/blog/soc-2-evidence-checklist">evidence checklist</a> puts it, an empty log is fine and a missing one is not.</p>
