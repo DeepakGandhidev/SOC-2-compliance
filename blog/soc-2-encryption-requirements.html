@@ -1,0 +1,423 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#f4f6f9" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0b1018" media="(prefers-color-scheme: dark)">
+<title>SOC 2 Encryption Requirements in Practice</title>
+<meta name="description" content="SOC 2 mandates no encryption algorithm. What auditors expect in transit and at rest, what your cloud already does by default, and where small teams fall short.">
+<link rel="preload" href="/assets/fonts/public-sans.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/newsreader.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/style.css?v=32d04c53">
+<link rel="icon" href="/assets/favicon.png" type="image/png">
+<link rel="apple-touch-icon" href="/assets/favicon.png">
+<link rel="canonical" href="https://soc-2-compliance.vercel.app/blog/soc-2-encryption-requirements">
+<meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1">
+<link rel="alternate" hreflang="en" href="https://soc-2-compliance.vercel.app/blog/soc-2-encryption-requirements">
+<link rel="alternate" hreflang="x-default" href="https://soc-2-compliance.vercel.app/blog/soc-2-encryption-requirements">
+<meta name="author" content="Deepak Gandhi">
+<meta property="og:title" content="SOC 2 Encryption Requirements in Practice">
+<meta property="og:description" content="SOC 2 mandates no encryption algorithm. What auditors expect in transit and at rest, what your cloud already does by default, and where small teams fall short.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://soc-2-compliance.vercel.app/blog/soc-2-encryption-requirements">
+<meta property="og:site_name" content="SOC2Starter">
+<meta property="article:published_time" content="2026-12-22T00:00:00+00:00">
+<meta property="article:modified_time" content="2026-12-22T00:00:00+00:00">
+<meta property="article:author" content="Deepak Gandhi">
+<meta property="article:section" content="Readiness">
+<meta property="article:tag" content="SOC 2">
+<meta property="og:image" content="https://soc-2-compliance.vercel.app/assets/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://soc-2-compliance.vercel.app/assets/og-image.png">
+</head>
+<body>
+<header class="site">
+  <div class="wrap">
+    <a class="brand" href="/"><span class="mark">S2</span> SOC2Starter</a>
+    <nav class="site">
+      <a href="/features">Features</a>
+      <a href="/pricing">Pricing</a>
+      <a href="/blog" aria-current="page">Blog</a>
+      <a href="/about">About</a>
+      <a href="/contact">Contact</a>
+      <a href="/app/auth/login">Sign in</a>
+      <a class="btn btn-primary" href="/app/auth/signup" style="padding:9px 16px">Start free trial</a>
+    </nav>
+  </div>
+</header>
+
+<article class="article">
+  <div class="wrap">
+    <p class="crumbs"><a href="/">Home</a> &rsaquo; <a href="/blog">Guides</a> &rsaquo; Encryption</p>
+    <h1>SOC 2 encryption requirements in practice</h1>
+    <p class="post-meta">Updated 2026-12-22 &middot; 8 min read &middot; by Deepak Gandhi, who builds
+    <a href="/features">SOC2Starter</a></p>
+
+    <div class="answer">
+      <span class="label">The short answer</span>
+      <p>SOC 2 does not name an encryption algorithm, key length or protocol version. The criteria ask you to <strong>protect data from unauthorised access</strong>, including while it moves, and you choose how and write it down. In practice auditors and customers expect <strong>TLS 1.2 or higher</strong> for data in transit and <strong>AES-256</strong> (or an equivalent current standard) for databases, file storage, backups and laptops. Managed cloud services give you much of the at-rest part, but not all of it, and not always by default. The evidence is the setting itself: a dated screenshot or export for each data store, your TLS configuration, device encryption status, and a short policy saying who can use the keys.</p>
+    </div>
+
+    <nav class="toc" aria-label="On this page">
+      <p class="toc-title">On this page</p>
+      <ol>
+        <li><a href="#what-the-criteria-say-about-encryption">What the criteria say about encryption</a></li>
+        <li><a href="#in-transit-what-you-probably-already-have">In transit: what you probably already have</a></li>
+        <li><a href="#at-rest-what-your-cloud-does-by-default">At rest: what your cloud does by default</a></li>
+        <li><a href="#key-management-who-can-use-the-keys">Key management: who can use the keys</a></li>
+        <li><a href="#what-to-write-on-a-security-questionnaire">What to write on a security questionnaire</a></li>
+        <li><a href="#where-teams-genuinely-fall-short">Where teams genuinely fall short</a></li>
+        <li><a href="#evidence-to-collect">Evidence to collect</a></li>
+        <li><a href="#questions-people-ask">Questions people ask</a></li>
+      </ol>
+    </nav>
+
+    <h2 id="what-the-criteria-say-about-encryption">What the criteria say about encryption</h2>
+    <p>Encryption sits inside CC6, the logical and physical access criteria. Two places matter most:</p>
+    <ul>
+      <li><strong>CC6.1</strong> covers logical access security over your information assets. Its points of focus mention encryption as a way to protect data at rest and the protection of encryption keys.</li>
+      <li><strong>CC6.7</strong> covers restricting and protecting information when it is transmitted, moved or removed. This is where encryption in transit, and encryption of laptops and removable media, is usually tested.</li>
+    </ul>
+    <p>Points of focus are guidance to help apply a criterion, not a checklist of mandatory settings. Nothing in the <a href="/blog/soc-2-trust-services-criteria">Trust Services Criteria</a> says &ldquo;use AES-256&rdquo;. What the auditor tests is whether the protection you describe is reasonable for the data you hold, and whether it was actually in place during the period under review.</p>
+    <p>That cuts both ways. There is no exam answer to memorise, but once your policy says that all production data is encrypted at rest, one unencrypted database is an exception against your own words.</p>
+
+    <h2 id="in-transit-what-you-probably-already-have">In transit: what you probably already have</h2>
+    <p>If your product is served over HTTPS by a managed platform or load balancer, the front door is largely done. What still needs checking:</p>
+    <ul>
+      <li><strong>Protocol versions.</strong> TLS 1.0 and 1.1 were formally deprecated by the IETF in 2021 (RFC 8996). Require TLS 1.2 as the minimum and allow TLS 1.3. NIST&rsquo;s guidance for US federal systems sets the same floor, and it is a sensible one to borrow.</li>
+      <li><strong>Plain HTTP.</strong> Redirect it to HTTPS and send an HSTS header so browsers stop trying it.</li>
+      <li><strong>Database connections.</strong> A database can accept encrypted connections without requiring them. Supabase, for example, allows Postgres connections without SSL unless you turn on SSL enforcement. Check whatever you use for the equivalent switch.</li>
+      <li><strong>Internal services.</strong> Traffic between your application, queues, caches and workers. Decide what must be encrypted inside your private network and write the decision down.</li>
+      <li><strong>Outbound integrations.</strong> Webhooks, file transfers and API calls to vendors, including any old SFTP or email-based export.</li>
+    </ul>
+    <p>A public TLS scanner such as SSL Labs gives you a dated report for your domains in a few minutes. It says nothing about the database or internal connections, so capture those settings separately.</p>
+
+    <h2 id="at-rest-what-your-cloud-does-by-default">At rest: what your cloud does by default</h2>
+    <p>This is where teams assume the most. &ldquo;We are on AWS, so it is encrypted&rdquo; is true for some services and not others:</p>
+    <div class="table-wrap">
+    <table>
+      <thead><tr><th>Service</th><th>At rest</th><th>What to check</th></tr></thead>
+      <tbody>
+        <tr><td>Amazon S3</td><td>New objects are encrypted automatically since 5 January 2023</td><td>Objects uploaded earlier were not re-encrypted by that change</td></tr>
+        <tr><td>Amazon EBS</td><td>Encryption by default is a setting you enable in each Region</td><td>Turning it on does not change existing volumes</td></tr>
+        <tr><td>Amazon RDS</td><td>Encryption is chosen when the instance is created</td><td>An unencrypted instance cannot simply be switched over; it has to be replaced by an encrypted copy</td></tr>
+        <tr><td>Google Cloud</td><td>Customer content is encrypted at rest without any action from you</td><td>Data you copy out to other tools or machines</td></tr>
+      </tbody>
+    </table>
+    </div>
+    <p>Defaults change, and some database engines differ from the general RDS rule, so look at each resource in your account rather than relying on a table, including this one. Include the places people forget: snapshots, backups, read replicas, log buckets, analytics copies, the staging database that was seeded from production, and exports sitting in a shared drive.</p>
+    <p>For an existing RDS instance, plan the migration early. It involves a snapshot copy, a replica or a blue/green switch, and you do not want to discover it in the week the observation window opens.</p>
+    <p>Laptops count too. Enforce full-disk encryption (FileVault on macOS, BitLocker on Windows) through device management, so you can show the status of every machine instead of asking people.</p>
+
+    <h2 id="key-management-who-can-use-the-keys">Key management: who can use the keys</h2>
+    <p>Encryption only protects against people who cannot use the key. For most small companies the right answer is to let the cloud provider&rsquo;s key management service hold keys and to control who can use them. There are three common levels:</p>
+    <ul>
+      <li><strong>Provider-managed keys.</strong> The provider creates, stores and rotates them. Nothing to operate, and acceptable for many startups.</li>
+      <li><strong>Customer-managed keys in the provider&rsquo;s KMS.</strong> You control the key policy, rotation and deletion, and see usage in audit logs. Worth it when a contract asks for it or you want separation between administering data and decrypting it.</li>
+      <li><strong>Keys you hold outside the provider.</strong> More control and much more to get wrong. A lost key means lost data.</li>
+    </ul>
+    <p>Whichever you choose, write down who can administer keys, how rotation happens, and what happens when someone with access leaves. Key permissions belong in your <a href="/blog/soc-2-access-review">access review</a>.</p>
+    <p>Application secrets are a related problem. API tokens and database passwords belong in a secrets manager or your platform&rsquo;s encrypted environment settings, not in source control. Rotate them when a person with access leaves, as part of <a href="/blog/soc-2-offboarding-checklist">offboarding</a>.</p>
+
+    <h2 id="what-to-write-on-a-security-questionnaire">What to write on a security questionnaire</h2>
+    <p>Questionnaires ask about encryption early, and vague answers invite follow-ups. State the fact, the scope and who holds the keys. For example, edited to match what you have actually configured:</p>
+    <blockquote>
+      <p>Customer data is encrypted in transit using TLS 1.2 or higher. Production databases, object storage and backups are encrypted at rest using AES-256, with keys managed by our cloud provider&rsquo;s key management service. Company laptops have full-disk encryption enforced through device management.</p>
+    </blockquote>
+    <p>Avoid &ldquo;bank-grade&rdquo; and &ldquo;end-to-end&rdquo;. End-to-end encryption has a specific meaning &mdash; your own servers cannot read the content &mdash; and encryption at rest is not that. More on answering these in the <a href="/blog/soc-2-security-questionnaire">security questionnaire guide</a>.</p>
+
+    <h2 id="where-teams-genuinely-fall-short">Where teams genuinely fall short</h2>
+    <ul>
+      <li><strong>One old unencrypted database or volume</strong>, created before anyone decided on a standard.</li>
+      <li><strong>Encrypted production, unencrypted copies.</strong> A data export on a laptop or a test system loaded with real customer records.</li>
+      <li><strong>SSL available but not enforced</strong> on database connections.</li>
+      <li><strong>Secrets in the repository</strong>, including in history after the file was deleted. Rotate the secret; deleting the line is not enough.</li>
+      <li><strong>No device proof.</strong> Everyone says their disk is encrypted and nothing shows it.</li>
+      <li><strong>A policy that overstates.</strong> &ldquo;All data is encrypted with customer-managed keys&rdquo; copied from a template, when it is neither.</li>
+    </ul>
+    <h3 id="field-level-encryption">Do you also need field-level encryption?</h3>
+    <p>Disk and storage encryption protects against lost hardware and stolen media. It does nothing against someone who logs in with valid access, because the database decrypts for them. For unusually sensitive fields, such as stored third-party credentials or government identifiers, encrypting the value in the application limits who can read it. SOC 2 does not require it across the board; your <a href="/blog/soc-2-risk-assessment">risk assessment</a> is where you decide and record why.</p>
+    <p>If you are starting from nothing, work in this order: list every place customer data is stored or copied, check the encryption setting on each, enforce TLS on anything that accepts a connection, turn on account-level defaults so new resources start encrypted, then write the policy to match what you now have. Writing the policy last keeps it from promising something the systems do not do.</p>
+
+    <h2 id="evidence-to-collect">Evidence to collect</h2>
+    <ul>
+      <li>A dated screenshot or export of the encryption setting for every production database, bucket, volume and backup.</li>
+      <li>Your TLS configuration or a scanner report, and the database SSL enforcement setting.</li>
+      <li>A device management report showing disk encryption status per laptop.</li>
+      <li>Key or secrets manager permissions, showing who has access.</li>
+      <li>The policy section that states the standard, approved and dated.</li>
+    </ul>
+    <p>In a Type 2 the auditor may ask for a system that existed at some point in the window, so also keep whatever shows new resources are created encrypted: an account-level default, an infrastructure-as-code setting or a configuration rule. The wider list is in the <a href="/blog/soc-2-evidence-checklist">evidence checklist</a>.</p>
+
+<h2 id="questions-people-ask">Questions people ask</h2>
+<h3 id="does-soc-2-require-encryption">Does SOC 2 require encryption?</h3>
+<p>The criteria require you to protect data from unauthorised access, including in transit, and their points of focus mention encryption. In practice a SaaS company that does not encrypt customer data in transit and at rest will struggle to show the control is adequate, and customers will ask about it regardless of the audit.</p>
+<h3 id="what-encryption-standard-does-soc-2-require">What encryption standard does SOC 2 require?</h3>
+<p>None by name. SOC 2 does not mandate an algorithm, key length or TLS version. The common expectation is TLS 1.2 or higher in transit and AES-256 or an equivalent current standard at rest. State your standard in a policy and configure your systems to match it.</p>
+<h3 id="is-cloud-provider-default-encryption-enough">Is cloud provider default encryption enough?</h3>
+<p>Often it is enough for at-rest encryption where it is actually on. Defaults differ between services: S3 encrypts new objects automatically, while EBS default encryption is a per-Region setting and RDS encryption is chosen at creation. Check each resource, and remember that default encryption does not restrict people who already have access.</p>
+<h3 id="who-should-hold-the-encryption-keys">Who should hold the encryption keys?</h3>
+<p>For most startups, the cloud provider's key management service, either with provider-managed keys or customer-managed keys where a contract or your risk assessment calls for them. Record who can administer and use the keys, and include that access in your periodic reviews.</p>
+<h3 id="do-we-need-field-level-encryption-for-soc-2">Do we need field-level encryption for SOC 2?</h3>
+<p>Not as a general requirement. Consider it for especially sensitive values, such as stored credentials or government identifiers, where you want to limit who can read them even with database access. Decide it in your risk assessment and keep the reasoning.</p>
+
+    <div class="callout">
+      <p><strong>See this against your own company.</strong> SOC2Starter turns 19 questions
+      into a personalised list of what you are missing, drafts the policies, and files the
+      evidence against the requirement it proves. Fourteen days free, no card.</p>
+      <p><a class="btn btn-primary" href="/app/auth/signup">Start free</a>
+      <a href="/features" style="margin-left:12px">See everything it does &rarr;</a></p>
+    </div>
+
+    <div class="next-up">
+      <h2 id="read-next">Read next</h2>
+      <ul>
+      <li><a href="/blog/soc-2-logging-and-monitoring">SOC 2 logging and monitoring requirements, without a SIEM</a></li>
+      <li><a href="/blog/soc-2-security-questionnaire">How to answer an enterprise security questionnaire</a></li>
+      <li><a href="/blog/soc-2-evidence-checklist">What evidence a SOC 2 auditor actually asks for</a></li>
+      <li><a href="/blog/soc-2-access-review">How to run your first SOC 2 access review</a></li>
+      <li><a href="/blog/soc-2-trust-services-criteria">The Trust Services Criteria in plain English</a></li>
+      </ul>
+    </div>
+  </div>
+</article>
+
+<footer class="site">
+  <div class="wrap">
+    <div class="cols">
+      <div>
+        <h2 class="foot-h">SOC2Starter</h2>
+        <p style="color:#7C8698;max-width:26ch;margin:0">SOC 2 readiness and evidence management for 5&ndash;50 person startups.</p>
+      </div>
+      <div>
+        <h2 class="foot-h">Product</h2>
+        <ul>
+          <li><a href="/">Overview</a></li>
+          <li><a href="/features">Features</a></li>
+          <li><a href="/pricing">Pricing</a></li>
+          <li><a href="/about">About us</a></li>
+          <li><a href="/contact">Contact us</a></li>
+          <li><a href="/app/auth/login">Sign in</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2 class="foot-h">Learn</h2>
+        <ul>
+          <li><a href="/blog">All guides</a></li>
+          <li><a href="/blog/soc-2-evidence-checklist">Evidence checklist</a></li>
+          <li><a href="/blog/soc-2-cost-for-startups">What SOC 2 costs</a></li>
+          <li><a href="/blog/soc-2-type-1-vs-type-2">Type 1 vs Type 2</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2 class="foot-h">Legal</h2>
+        <ul>
+          <li><a href="/terms">Terms of service</a></li>
+          <li><a href="/privacy">Privacy policy</a></li>
+          <li><a href="/refund">Refund policy</a></li>
+        </ul>
+      </div>
+    </div>
+    <p class="fine">
+      &copy; <span id="yr">2026</span> Deepak Gandhi (trading as SOC2Starter). All rights reserved.
+      SOC2Starter helps you prepare for a SOC 2 examination. It does not perform the
+      examination, does not issue an attestation, and is not a substitute for an auditor &mdash;
+      an independent CPA firm performs the SOC 2 examination.
+    </p>
+  </div>
+  <script>document.getElementById('yr').textContent = new Date().getFullYear();</script>
+</footer>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://soc-2-compliance.vercel.app/#organization",
+      "name": "SOC2Starter",
+      "legalName": "Deepak Gandhi (trading as SOC2Starter)",
+      "url": "https://soc-2-compliance.vercel.app/",
+      "logo": {
+        "@id": "https://soc-2-compliance.vercel.app/#logo"
+      },
+      "image": {
+        "@id": "https://soc-2-compliance.vercel.app/#logo"
+      },
+      "email": "deepakgandhi2007@gmail.com",
+      "description": "SOC 2 readiness and evidence management for 5-50 person B2B SaaS startups.",
+      "founder": {
+        "@id": "https://soc-2-compliance.vercel.app/#deepak"
+      },
+      "knowsAbout": [
+        "SOC 2",
+        "SOC 2 Type 2",
+        "Trust Services Criteria",
+        "Security compliance",
+        "Evidence collection",
+        "Access reviews",
+        "Information security policies"
+      ],
+      "contactPoint": {
+        "@type": "ContactPoint",
+        "email": "deepakgandhi2007@gmail.com",
+        "contactType": "customer support",
+        "availableLanguage": "English",
+        "url": "https://soc-2-compliance.vercel.app/contact"
+      }
+    },
+    {
+      "@type": "ImageObject",
+      "@id": "https://soc-2-compliance.vercel.app/#logo",
+      "url": "https://soc-2-compliance.vercel.app/assets/og-image.png",
+      "contentUrl": "https://soc-2-compliance.vercel.app/assets/og-image.png",
+      "width": 1200,
+      "height": 630,
+      "caption": "SOC2Starter"
+    },
+    {
+      "@type": "Person",
+      "@id": "https://soc-2-compliance.vercel.app/#deepak",
+      "name": "Deepak Gandhi",
+      "url": "https://soc-2-compliance.vercel.app/about",
+      "jobTitle": "Founder",
+      "worksFor": {
+        "@id": "https://soc-2-compliance.vercel.app/#organization"
+      },
+      "knowsAbout": [
+        "SOC 2 readiness",
+        "Security compliance for startups",
+        "Evidence management"
+      ],
+      "description": "Builds SOC2Starter, a SOC 2 readiness and evidence tool for small B2B SaaS teams."
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://soc-2-compliance.vercel.app/#website",
+      "url": "https://soc-2-compliance.vercel.app/",
+      "name": "SOC2Starter",
+      "description": "SOC 2 readiness and evidence management for 5-50 person B2B SaaS startups.",
+      "publisher": {
+        "@id": "https://soc-2-compliance.vercel.app/#organization"
+      },
+      "inLanguage": "en"
+    },
+    {
+      "@type": "WebPage",
+      "@id": "https://soc-2-compliance.vercel.app/blog/soc-2-encryption-requirements#webpage",
+      "url": "https://soc-2-compliance.vercel.app/blog/soc-2-encryption-requirements",
+      "name": "SOC 2 Encryption Requirements in Practice",
+      "description": "SOC 2 mandates no encryption algorithm. What auditors expect in transit and at rest, what your cloud already does by default, and where small teams fall short.",
+      "isPartOf": {
+        "@id": "https://soc-2-compliance.vercel.app/#website"
+      },
+      "inLanguage": "en",
+      "datePublished": "2026-12-22",
+      "dateModified": "2026-12-22",
+      "primaryImageOfPage": {
+        "@id": "https://soc-2-compliance.vercel.app/#logo"
+      },
+      "breadcrumb": {
+        "@id": "https://soc-2-compliance.vercel.app/blog/soc-2-encryption-requirements#breadcrumb"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://soc-2-compliance.vercel.app/blog/soc-2-encryption-requirements#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://soc-2-compliance.vercel.app/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Guides",
+          "item": "https://soc-2-compliance.vercel.app/blog"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Encryption",
+          "item": "https://soc-2-compliance.vercel.app/blog/soc-2-encryption-requirements"
+        }
+      ]
+    },
+    {
+      "@type": "BlogPosting",
+      "@id": "https://soc-2-compliance.vercel.app/blog/soc-2-encryption-requirements#post",
+      "headline": "SOC 2 Encryption Requirements in Practice",
+      "description": "SOC 2 mandates no encryption algorithm. What auditors expect in transit and at rest, what your cloud already does by default, and where small teams fall short.",
+      "url": "https://soc-2-compliance.vercel.app/blog/soc-2-encryption-requirements",
+      "datePublished": "2026-12-22",
+      "dateModified": "2026-12-22",
+      "author": {
+        "@id": "https://soc-2-compliance.vercel.app/#deepak"
+      },
+      "publisher": {
+        "@id": "https://soc-2-compliance.vercel.app/#organization"
+      },
+      "mainEntityOfPage": {
+        "@id": "https://soc-2-compliance.vercel.app/blog/soc-2-encryption-requirements#webpage"
+      },
+      "image": "https://soc-2-compliance.vercel.app/assets/og-image.png",
+      "inLanguage": "en",
+      "articleSection": "Readiness",
+      "wordCount": 1225,
+      "timeRequired": "PT8M"
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://soc-2-compliance.vercel.app/blog/soc-2-encryption-requirements#faq",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Does SOC 2 require encryption?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "The criteria require you to protect data from unauthorised access, including in transit, and their points of focus mention encryption. In practice a SaaS company that does not encrypt customer data in transit and at rest will struggle to show the control is adequate, and customers will ask about it regardless of the audit."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What encryption standard does SOC 2 require?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "None by name. SOC 2 does not mandate an algorithm, key length or TLS version. The common expectation is TLS 1.2 or higher in transit and AES-256 or an equivalent current standard at rest. State your standard in a policy and configure your systems to match it."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Is cloud provider default encryption enough?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Often it is enough for at-rest encryption where it is actually on. Defaults differ between services: S3 encrypts new objects automatically, while EBS default encryption is a per-Region setting and RDS encryption is chosen at creation. Check each resource, and remember that default encryption does not restrict people who already have access."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Who should hold the encryption keys?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "For most startups, the cloud provider's key management service, either with provider-managed keys or customer-managed keys where a contract or your risk assessment calls for them. Record who can administer and use the keys, and include that access in your periodic reviews."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Do we need field-level encryption for SOC 2?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Not as a general requirement. Consider it for especially sensitive values, such as stored credentials or government identifiers, where you want to limit who can read them even with database access. Decide it in your risk assessment and keep the reasoning."
+          }
+        }
+      ]
+    }
+  ]
+}
+</script>
+</body>
+</html>
