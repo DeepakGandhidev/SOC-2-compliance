@@ -1,0 +1,85 @@
+{
+  "slug": "soc-2-encryption-requirements",
+  "title": "SOC 2 Encryption Requirements in Practice",
+  "h1": "SOC 2 encryption requirements in practice",
+  "description": "SOC 2 mandates no encryption algorithm. What auditors expect in transit and at rest, what your cloud already does by default, and where small teams fall short.",
+  "section": "Readiness",
+  "crumb": "Encryption",
+  "cardBlurb": "No algorithm is mandated. What your cloud provider already encrypts, what you still have to switch on, who holds the keys, and what to write on a security questionnaire.",
+  "readingTime": 8,
+  "shortAnswer": "<p>SOC 2 does not name an encryption algorithm, key length or protocol version. The criteria ask you to <strong>protect data from unauthorised access</strong>, including while it moves, and you choose how and write it down. In practice auditors and customers expect <strong>TLS 1.2 or higher</strong> for data in transit and <strong>AES-256</strong> (or an equivalent current standard) for databases, file storage, backups and laptops. Managed cloud services give you much of the at-rest part, but not all of it, and not always by default. The evidence is the setting itself: a dated screenshot or export for each data store, your TLS configuration, device encryption status, and a short policy saying who can use the keys.</p>",
+  "sections": [
+    {
+      "h2": "What the criteria say about encryption",
+      "html": "<p>Encryption sits inside CC6, the logical and physical access criteria. Two places matter most:</p>\n    <ul>\n      <li><strong>CC6.1</strong> covers logical access security over your information assets. Its points of focus mention encryption as a way to protect data at rest and the protection of encryption keys.</li>\n      <li><strong>CC6.7</strong> covers restricting and protecting information when it is transmitted, moved or removed. This is where encryption in transit, and encryption of laptops and removable media, is usually tested.</li>\n    </ul>\n    <p>Points of focus are guidance to help apply a criterion, not a checklist of mandatory settings. Nothing in the <a href=\"/blog/soc-2-trust-services-criteria\">Trust Services Criteria</a> says &ldquo;use AES-256&rdquo;. What the auditor tests is whether the protection you describe is reasonable for the data you hold, and whether it was actually in place during the period under review.</p>\n    <p>That cuts both ways. There is no exam answer to memorise, but once your policy says that all production data is encrypted at rest, one unencrypted database is an exception against your own words.</p>"
+    },
+    {
+      "h2": "In transit: what you probably already have",
+      "html": "<p>If your product is served over HTTPS by a managed platform or load balancer, the front door is largely done. What still needs checking:</p>\n    <ul>\n      <li><strong>Protocol versions.</strong> TLS 1.0 and 1.1 were formally deprecated by the IETF in 2021 (RFC 8996). Require TLS 1.2 as the minimum and allow TLS 1.3. NIST&rsquo;s guidance for US federal systems sets the same floor, and it is a sensible one to borrow.</li>\n      <li><strong>Plain HTTP.</strong> Redirect it to HTTPS and send an HSTS header so browsers stop trying it.</li>\n      <li><strong>Database connections.</strong> A database can accept encrypted connections without requiring them. Supabase, for example, allows Postgres connections without SSL unless you turn on SSL enforcement. Check whatever you use for the equivalent switch.</li>\n      <li><strong>Internal services.</strong> Traffic between your application, queues, caches and workers. Decide what must be encrypted inside your private network and write the decision down.</li>\n      <li><strong>Outbound integrations.</strong> Webhooks, file transfers and API calls to vendors, including any old SFTP or email-based export.</li>\n    </ul>\n    <p>A public TLS scanner such as SSL Labs gives you a dated report for your domains in a few minutes. It says nothing about the database or internal connections, so capture those settings separately.</p>"
+    },
+    {
+      "h2": "At rest: what your cloud does by default",
+      "html": "<p>This is where teams assume the most. &ldquo;We are on AWS, so it is encrypted&rdquo; is true for some services and not others:</p>\n    <div class=\"table-wrap\">\n    <table>\n      <thead><tr><th>Service</th><th>At rest</th><th>What to check</th></tr></thead>\n      <tbody>\n        <tr><td>Amazon S3</td><td>New objects are encrypted automatically since 5 January 2023</td><td>Objects uploaded earlier were not re-encrypted by that change</td></tr>\n        <tr><td>Amazon EBS</td><td>Encryption by default is a setting you enable in each Region</td><td>Turning it on does not change existing volumes</td></tr>\n        <tr><td>Amazon RDS</td><td>Encryption is chosen when the instance is created</td><td>An unencrypted instance cannot simply be switched over; it has to be replaced by an encrypted copy</td></tr>\n        <tr><td>Google Cloud</td><td>Customer content is encrypted at rest without any action from you</td><td>Data you copy out to other tools or machines</td></tr>\n      </tbody>\n    </table>\n    </div>\n    <p>Defaults change, and some database engines differ from the general RDS rule, so look at each resource in your account rather than relying on a table, including this one. Include the places people forget: snapshots, backups, read replicas, log buckets, analytics copies, the staging database that was seeded from production, and exports sitting in a shared drive.</p>\n    <p>For an existing RDS instance, plan the migration early. It involves a snapshot copy, a replica or a blue/green switch, and you do not want to discover it in the week the observation window opens.</p>\n    <p>Laptops count too. Enforce full-disk encryption (FileVault on macOS, BitLocker on Windows) through device management, so you can show the status of every machine instead of asking people.</p>"
+    },
+    {
+      "h2": "Key management: who can use the keys",
+      "html": "<p>Encryption only protects against people who cannot use the key. For most small companies the right answer is to let the cloud provider&rsquo;s key management service hold keys and to control who can use them. There are three common levels:</p>\n    <ul>\n      <li><strong>Provider-managed keys.</strong> The provider creates, stores and rotates them. Nothing to operate, and acceptable for many startups.</li>\n      <li><strong>Customer-managed keys in the provider&rsquo;s KMS.</strong> You control the key policy, rotation and deletion, and see usage in audit logs. Worth it when a contract asks for it or you want separation between administering data and decrypting it.</li>\n      <li><strong>Keys you hold outside the provider.</strong> More control and much more to get wrong. A lost key means lost data.</li>\n    </ul>\n    <p>Whichever you choose, write down who can administer keys, how rotation happens, and what happens when someone with access leaves. Key permissions belong in your <a href=\"/blog/soc-2-access-review\">access review</a>.</p>\n    <p>Application secrets are a related problem. API tokens and database passwords belong in a secrets manager or your platform&rsquo;s encrypted environment settings, not in source control. Rotate them when a person with access leaves, as part of <a href=\"/blog/soc-2-offboarding-checklist\">offboarding</a>.</p>"
+    },
+    {
+      "h2": "What to write on a security questionnaire",
+      "html": "<p>Questionnaires ask about encryption early, and vague answers invite follow-ups. State the fact, the scope and who holds the keys. For example, edited to match what you have actually configured:</p>\n    <blockquote>\n      <p>Customer data is encrypted in transit using TLS 1.2 or higher. Production databases, object storage and backups are encrypted at rest using AES-256, with keys managed by our cloud provider&rsquo;s key management service. Company laptops have full-disk encryption enforced through device management.</p>\n    </blockquote>\n    <p>Avoid &ldquo;bank-grade&rdquo; and &ldquo;end-to-end&rdquo;. End-to-end encryption has a specific meaning &mdash; your own servers cannot read the content &mdash; and encryption at rest is not that. More on answering these in the <a href=\"/blog/soc-2-security-questionnaire\">security questionnaire guide</a>.</p>"
+    },
+    {
+      "h2": "Where teams genuinely fall short",
+      "html": "<ul>\n      <li><strong>One old unencrypted database or volume</strong>, created before anyone decided on a standard.</li>\n      <li><strong>Encrypted production, unencrypted copies.</strong> A data export on a laptop or a test system loaded with real customer records.</li>\n      <li><strong>SSL available but not enforced</strong> on database connections.</li>\n      <li><strong>Secrets in the repository</strong>, including in history after the file was deleted. Rotate the secret; deleting the line is not enough.</li>\n      <li><strong>No device proof.</strong> Everyone says their disk is encrypted and nothing shows it.</li>\n      <li><strong>A policy that overstates.</strong> &ldquo;All data is encrypted with customer-managed keys&rdquo; copied from a template, when it is neither.</li>\n    </ul>\n    <h3 id=\"field-level-encryption\">Do you also need field-level encryption?</h3>\n    <p>Disk and storage encryption protects against lost hardware and stolen media. It does nothing against someone who logs in with valid access, because the database decrypts for them. For unusually sensitive fields, such as stored third-party credentials or government identifiers, encrypting the value in the application limits who can read it. SOC 2 does not require it across the board; your <a href=\"/blog/soc-2-risk-assessment\">risk assessment</a> is where you decide and record why.</p>\n    <p>If you are starting from nothing, work in this order: list every place customer data is stored or copied, check the encryption setting on each, enforce TLS on anything that accepts a connection, turn on account-level defaults so new resources start encrypted, then write the policy to match what you now have. Writing the policy last keeps it from promising something the systems do not do.</p>"
+    },
+    {
+      "h2": "Evidence to collect",
+      "html": "<ul>\n      <li>A dated screenshot or export of the encryption setting for every production database, bucket, volume and backup.</li>\n      <li>Your TLS configuration or a scanner report, and the database SSL enforcement setting.</li>\n      <li>A device management report showing disk encryption status per laptop.</li>\n      <li>Key or secrets manager permissions, showing who has access.</li>\n      <li>The policy section that states the standard, approved and dated.</li>\n    </ul>\n    <p>In a Type 2 the auditor may ask for a system that existed at some point in the window, so also keep whatever shows new resources are created encrypted: an account-level default, an infrastructure-as-code setting or a configuration rule. The wider list is in the <a href=\"/blog/soc-2-evidence-checklist\">evidence checklist</a>.</p>"
+    }
+  ],
+  "faq": [
+    {
+      "q": "Does SOC 2 require encryption?",
+      "a": "The criteria require you to protect data from unauthorised access, including in transit, and their points of focus mention encryption. In practice a SaaS company that does not encrypt customer data in transit and at rest will struggle to show the control is adequate, and customers will ask about it regardless of the audit."
+    },
+    {
+      "q": "What encryption standard does SOC 2 require?",
+      "a": "None by name. SOC 2 does not mandate an algorithm, key length or TLS version. The common expectation is TLS 1.2 or higher in transit and AES-256 or an equivalent current standard at rest. State your standard in a policy and configure your systems to match it."
+    },
+    {
+      "q": "Is cloud provider default encryption enough?",
+      "a": "Often it is enough for at-rest encryption where it is actually on. Defaults differ between services: S3 encrypts new objects automatically, while EBS default encryption is a per-Region setting and RDS encryption is chosen at creation. Check each resource, and remember that default encryption does not restrict people who already have access."
+    },
+    {
+      "q": "Who should hold the encryption keys?",
+      "a": "For most startups, the cloud provider's key management service, either with provider-managed keys or customer-managed keys where a contract or your risk assessment calls for them. Record who can administer and use the keys, and include that access in your periodic reviews."
+    },
+    {
+      "q": "Do we need field-level encryption for SOC 2?",
+      "a": "Not as a general requirement. Consider it for especially sensitive values, such as stored credentials or government identifiers, where you want to limit who can read them even with database access. Decide it in your risk assessment and keep the reasoning."
+    }
+  ],
+  "readNext": [
+    [
+      "/blog/soc-2-logging-and-monitoring",
+      "SOC 2 logging and monitoring requirements, without a SIEM"
+    ],
+    [
+      "/blog/soc-2-security-questionnaire",
+      "How to answer an enterprise security questionnaire"
+    ],
+    [
+      "/blog/soc-2-evidence-checklist",
+      "What evidence a SOC 2 auditor actually asks for"
+    ],
+    [
+      "/blog/soc-2-access-review",
+      "How to run your first SOC 2 access review"
+    ],
+    [
+      "/blog/soc-2-trust-services-criteria",
+      "The Trust Services Criteria in plain English"
+    ]
+  ]
+}
