@@ -1,0 +1,446 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#f4f6f9" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0b1018" media="(prefers-color-scheme: dark)">
+<title>SOC 2 Scope: How to Define Your System Boundary</title>
+<meta name="description" content="What goes inside your SOC 2 system boundary, what you can leave out, how carve-outs work for AWS and other providers, and how to write a scope statement.">
+<link rel="preload" href="/assets/fonts/public-sans.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/newsreader.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/style.css?v=32d04c53">
+<link rel="icon" href="/assets/favicon.png" type="image/png">
+<link rel="apple-touch-icon" href="/assets/favicon.png">
+<link rel="canonical" href="https://soc-2-compliance.vercel.app/blog/soc-2-scope-boundary">
+<meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1">
+<link rel="alternate" hreflang="en" href="https://soc-2-compliance.vercel.app/blog/soc-2-scope-boundary">
+<link rel="alternate" hreflang="x-default" href="https://soc-2-compliance.vercel.app/blog/soc-2-scope-boundary">
+<meta name="author" content="Deepak Gandhi">
+<meta property="og:title" content="SOC 2 Scope: How to Define Your System Boundary">
+<meta property="og:description" content="What goes inside your SOC 2 system boundary, what you can leave out, how carve-outs work for AWS and other providers, and how to write a scope statement.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://soc-2-compliance.vercel.app/blog/soc-2-scope-boundary">
+<meta property="og:site_name" content="SOC2Starter">
+<meta property="article:published_time" content="2026-12-23T00:00:00+00:00">
+<meta property="article:modified_time" content="2026-12-23T00:00:00+00:00">
+<meta property="article:author" content="Deepak Gandhi">
+<meta property="article:section" content="Readiness">
+<meta property="article:tag" content="SOC 2">
+<meta property="og:image" content="https://soc-2-compliance.vercel.app/assets/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://soc-2-compliance.vercel.app/assets/og-image.png">
+</head>
+<body>
+<header class="site">
+  <div class="wrap">
+    <a class="brand" href="/"><span class="mark">S2</span> SOC2Starter</a>
+    <nav class="site">
+      <a href="/features">Features</a>
+      <a href="/pricing">Pricing</a>
+      <a href="/blog" aria-current="page">Blog</a>
+      <a href="/about">About</a>
+      <a href="/contact">Contact</a>
+      <a href="/app/auth/login">Sign in</a>
+      <a class="btn btn-primary" href="/app/auth/signup" style="padding:9px 16px">Start free trial</a>
+    </nav>
+  </div>
+</header>
+
+<article class="article">
+  <div class="wrap">
+    <p class="crumbs"><a href="/">Home</a> &rsaquo; <a href="/blog">Guides</a> &rsaquo; Scope and boundary</p>
+    <h1>Defining the system boundary for SOC 2</h1>
+    <p class="post-meta">Updated 2026-12-23 &middot; 7 min read &middot; by Deepak Gandhi, who builds
+    <a href="/features">SOC2Starter</a></p>
+
+    <div class="answer">
+      <span class="label">The short answer</span>
+      <p>The <strong>system boundary</strong> is the line around what your SOC 2 report covers: the service you name, plus the <strong>infrastructure, software, people, procedures and data</strong> used to deliver it. Start from the product customers pay for and follow their data. Whatever stores, processes or can change that data, or protects the systems that do, belongs inside. Things with no path to it, such as a static marketing site or an isolated prototype, can usually stay out. Your cloud provider is normally <strong>carved out</strong>: the report names it and says what you rely on it for, but does not test its controls. Agree the boundary with your auditor before you collect evidence.</p>
+    </div>
+
+    <nav class="toc" aria-label="On this page">
+      <p class="toc-title">On this page</p>
+      <ol>
+        <li><a href="#what-a-system-boundary-is">What a system boundary is</a></li>
+        <li><a href="#what-belongs-inside-it">What belongs inside it</a></li>
+        <li><a href="#excluding-things-legitimately">Excluding things legitimately</a></li>
+        <li><a href="#carve-outs-and-inclusive-method-for-subservice-organisations">Carve-outs and inclusive method for subservice organisations</a></li>
+        <li><a href="#how-the-boundary-shows-up-in-the-report">How the boundary shows up in the report</a></li>
+        <li><a href="#getting-the-boundary-wrong-in-both-directions">Getting the boundary wrong in both directions</a></li>
+        <li><a href="#a-scope-checklist-before-you-collect-evidence">A scope checklist before you collect evidence</a></li>
+        <li><a href="#questions-people-ask">Questions people ask</a></li>
+      </ol>
+    </nav>
+
+    <h2 id="what-a-system-boundary-is">What a system boundary is</h2>
+    <p>A SOC 2 report is not a statement about your whole company. It is about one <strong>system</strong>: the service you provide and what it takes to provide it. Management writes a description of that system, the report includes it, and the auditor gives an opinion on the description and the controls within it.</p>
+    <p>The AICPA&rsquo;s description criteria (DC section 200) ask for the types of services, the commitments you make to customers and the components of the system, in five groups:</p>
+    <div class="table-wrap">
+    <table>
+      <thead><tr><th>Component</th><th>At a small SaaS company this is usually</th></tr></thead>
+      <tbody>
+        <tr><td>Infrastructure</td><td>Cloud accounts, networks, hosting, databases, storage, laptops with production access</td></tr>
+        <tr><td>Software</td><td>Your application, its repositories, CI/CD, identity provider, logging and monitoring tools</td></tr>
+        <tr><td>People</td><td>Everyone who builds, runs, supports or administers the service, including contractors</td></tr>
+        <tr><td>Procedures</td><td>Onboarding, offboarding, change management, incident response, backups, reviews</td></tr>
+        <tr><td>Data</td><td>Customer data and where it goes: inputs, processing, outputs, exports and backups</td></tr>
+      </tbody>
+    </table>
+    </div>
+    <p>Scope also includes which of the <a href="/blog/soc-2-trust-services-criteria">Trust Services Criteria</a> you report on. That is a separate choice from the boundary: the criteria decide what you are tested against, the boundary decides where.</p>
+
+    <h2 id="what-belongs-inside-it">What belongs inside it</h2>
+    <p>The quickest way to find the boundary is to draw one data flow. Take a customer record and follow it from the moment it arrives until it is deleted. Every place it rests or passes through is a candidate, and so is every way a person or pipeline can reach those places.</p>
+    <ul>
+      <li><strong>Production and what feeds it.</strong> The running application, databases, queues and storage, plus the repository and pipeline that can change them.</li>
+      <li><strong>Copies.</strong> Backups, analytics warehouses, log stores and any staging environment loaded with real data.</li>
+      <li><strong>Access paths.</strong> The identity provider, admin consoles, support tools and the laptops used to reach production.</li>
+      <li><strong>Supporting functions.</strong> Hiring, onboarding, training, vendor review and risk assessment. They store no customer data, but the security controls depend on them.</li>
+    </ul>
+    <p>Then ask one question of anything you are unsure about: <strong>if it were compromised, could that affect customer data or the service you promised?</strong> If yes, it is inside, or you need a control at the point where it connects.</p>
+    <p>Write the result down as a short list and a diagram. You will reuse both in your <a href="/blog/soc-2-risk-assessment">risk assessment</a> and in the system description.</p>
+
+    <h2 id="excluding-things-legitimately">Excluding things legitimately</h2>
+    <p>You can leave things out. The test is whether the exclusion is true, not whether it is convenient.</p>
+    <div class="table-wrap">
+    <table>
+      <thead><tr><th>Candidate for exclusion</th><th>Usually defensible when</th><th>Not defensible when</th></tr></thead>
+      <tbody>
+        <tr><td>Marketing website</td><td>Hosted separately and holds no customer data</td><td>It shares the production account, login or database</td></tr>
+        <tr><td>A second product</td><td>Separate infrastructure and data, and not what customers are asking about</td><td>It shares the database, deploy pipeline or administrators with no separation</td></tr>
+        <tr><td>Development and test</td><td>Synthetic data and no route into production</td><td>Real customer data is copied in, or its credentials work in production</td></tr>
+        <tr><td>Internal business tools</td><td>No customer data and no control relies on them</td><td>Support exports or customer files end up in them</td></tr>
+      </tbody>
+    </table>
+    </div>
+    <p>Excluding part of the <em>same</em> product is harder. A feature that shares the application and database with everything else is not really separate, and a report that omits the module a customer actually uses will be read as not covering their purchase.</p>
+    <p>Whatever you exclude, make the report&rsquo;s name for the service match. If the description says &ldquo;the Acme platform&rdquo; and part of the platform is out, say so plainly rather than hoping nobody notices.</p>
+
+    <h2 id="carve-outs-and-inclusive-method-for-subservice-organisations">Carve-outs and inclusive method for subservice organisations</h2>
+    <p>You rely on other companies whose controls sit inside your service. Where their controls are necessary for you to meet your own commitments, the report treats them as <strong>subservice organisations</strong>. A cloud host is the usual example. Ordinary vendors you can oversee with your own controls are handled through <a href="/blog/soc-2-vendor-management">vendor management</a> instead. There are two ways to present a subservice organisation:</p>
+    <div class="table-wrap">
+    <table>
+      <thead><tr><th></th><th>Carve-out method</th><th>Inclusive method</th></tr></thead>
+      <tbody>
+        <tr><td>Their controls</td><td>Excluded; the report lists the types of control you assume they operate</td><td>Described in your report, identified separately</td></tr>
+        <tr><td>Auditor testing</td><td>Your side only, including how you monitor them</td><td>Their controls are tested too</td></tr>
+        <tr><td>Their involvement</td><td>None needed</td><td>They have to take part and give their own written assertion</td></tr>
+        <tr><td>Typical use</td><td>Cloud and most established providers</td><td>Uncommon; a closely integrated partner with no report of its own</td></tr>
+      </tbody>
+    </table>
+    </div>
+    <p>What carve-out costs you is coverage. A customer reading your report learns nothing about the provider&rsquo;s controls from your auditor and may ask for the provider&rsquo;s own report. You also have work to do: list what you assume the provider does (the <strong>complementary subservice organisation controls</strong>, such as physical security of data centres), and show you checked, normally by reviewing its SOC 2 report each year and following up exceptions.</p>
+    <p>Carve-out never removes your half. If the cloud provider offers encryption, access control and logging, configuring them is still your control.</p>
+
+    <h2 id="how-the-boundary-shows-up-in-the-report">How the boundary shows up in the report</h2>
+    <p>Customers meet your boundary in the <strong>system description</strong>. Expect these points to appear, and check each before it is issued:</p>
+    <ul>
+      <li><strong>The service and its components</strong>, in the five groups above.</li>
+      <li><strong>Subservice organisations</strong>, and whether each is carved out or included.</li>
+      <li><strong>Complementary user entity controls</strong>: what you assume your customers do, such as removing their own leavers&rsquo; accounts. List real assumptions, not a way to hand your work to them.</li>
+      <li><strong>Criteria that do not apply</strong>, with the reason.</li>
+      <li><strong>Significant changes during the period</strong> in a Type 2, such as moving to a different hosting provider.</li>
+    </ul>
+    <p>A one-paragraph scope statement, written early, becomes the seed for all of it. For example, edited to match your facts:</p>
+    <blockquote>
+      <p>The system is the Acme web application and API, including the production environment in our cloud account, its databases and backups, the source repository and deployment pipeline, the identity provider, and the employees and contractors who operate them. The cloud hosting provider is a subservice organisation presented using the carve-out method. The marketing website is excluded; it is hosted separately and holds no customer data.</p>
+    </blockquote>
+    <p>Send the same statement to every firm when you <a href="/blog/soc-2-choosing-an-auditor">shortlist auditors</a>, so their quotes price the same thing.</p>
+
+    <h2 id="getting-the-boundary-wrong-in-both-directions">Getting the boundary wrong in both directions</h2>
+    <p>Both mistakes are expensive, in different ways.</p>
+    <ul>
+      <li><strong>Too wide.</strong> Every system inside the line needs access reviews, change records and monitoring evidence for the whole observation window. Pulling in every internal tool adds work that no customer asked for and can add to the <a href="/blog/soc-2-cost-for-startups">audit fee</a>.</li>
+      <li><strong>Too narrow.</strong> The report does not cover what the customer buys, and their reviewer sends a questionnaire anyway, or asks you to redo it.</li>
+      <li><strong>On paper only.</strong> The description excludes staging, but staging holds last month&rsquo;s production data. That tends to surface during <a href="/blog/soc-2-what-happens-during-fieldwork">fieldwork</a>, when it is most awkward to fix.</li>
+      <li><strong>Forgotten people.</strong> A contractor with production access who is in no list and has no offboarding record.</li>
+    </ul>
+    <h3 id="changing-scope-later">Changing scope later</h3>
+    <p>You can add systems or products. Put them in the next period where you can, because a control added halfway through a window has only half a window of evidence. Tell your auditor about a significant change as soon as you know it is coming, including one you did not plan, such as a migration.</p>
+    <p>Before you start collecting evidence, send the auditor your scope statement and data flow and ask what they would challenge. It costs an email now, compared with rebuilding evidence later.</p>
+
+    <h2 id="a-scope-checklist-before-you-collect-evidence">A scope checklist before you collect evidence</h2>
+    <p>Work through these with whoever knows the infrastructure best, then have management approve the answers.</p>
+    <ol>
+      <li><strong>Name the service</strong> the way a customer would, and confirm it matches what your contracts sell.</li>
+      <li><strong>List every data store</strong> holding customer data, including backups, exports and log buckets.</li>
+      <li><strong>List every route into production</strong>: people, pipelines, support tools and integrations.</li>
+      <li><strong>Name the people</strong> with any of that access, contractors included.</li>
+      <li><strong>Sort providers</strong> into subservice organisations and ordinary vendors, and record why.</li>
+      <li><strong>Write each exclusion with its reason</strong> and the thing that makes it true, such as a separate account or synthetic data.</li>
+      <li><strong>Date it, and revisit it</strong> when you launch a product, change hosting or start handling a new kind of data.</li>
+    </ol>
+    <p>The exclusion reasons are worth keeping. When an auditor or customer asks why something is outside the line, you answer from a dated record instead of from memory, and the same list tells you what to check first when your architecture changes. It also feeds the <a href="/blog/soc-2-readiness-checklist">readiness checklist</a>: evidence collection only makes sense once you know which systems it has to cover.</p>
+
+<h2 id="questions-people-ask">Questions people ask</h2>
+<h3 id="what-is-the-system-boundary-in-soc-2">What is the system boundary in SOC 2?</h3>
+<p>It is the line around the service your report covers and the infrastructure, software, people, procedures and data used to deliver it. What is inside is described and tested; what is outside is not covered, and customers should not assume otherwise.</p>
+<h3 id="can-we-exclude-part-of-our-product">Can we exclude part of our product?</h3>
+<p>Yes, if it is genuinely separate: its own infrastructure and data, or controls that stop it affecting what is in scope. A module that shares the same application, database and administrators is hard to exclude credibly, and the description should say clearly what is left out.</p>
+<h3 id="what-is-a-carve-out">What is a carve-out?</h3>
+<p>It is a way of presenting a provider you rely on, such as a cloud host, without including its controls in your audit. Your report names the provider and the types of control you assume it operates, and your auditor tests your side, including how you monitor it.</p>
+<h3 id="does-our-marketing-site-need-to-be-in-scope">Does our marketing site need to be in scope?</h3>
+<p>Usually not, if it is hosted separately, holds no customer data and gives no route into production. It comes into scope if it shares accounts, credentials or databases with the product, or collects data your service depends on.</p>
+<h3 id="can-we-add-systems-later">Can we add systems later?</h3>
+<p>Yes. You can widen scope in a later period. Plan additions around the start of an observation window so the new system has evidence for the full period, and tell your auditor early about significant changes during a window.</p>
+
+    <div class="callout">
+      <p><strong>See this against your own company.</strong> SOC2Starter turns 19 questions
+      into a personalised list of what you are missing, drafts the policies, and files the
+      evidence against the requirement it proves. Fourteen days free, no card.</p>
+      <p><a class="btn btn-primary" href="/app/auth/signup">Start free</a>
+      <a href="/features" style="margin-left:12px">See everything it does &rarr;</a></p>
+    </div>
+
+    <div class="next-up">
+      <h2 id="read-next">Read next</h2>
+      <ul>
+      <li><a href="/blog/soc-2-vendor-management">SOC 2 vendor and subprocessor management</a></li>
+      <li><a href="/blog/soc-2-trust-services-criteria">The Trust Services Criteria in plain English</a></li>
+      <li><a href="/blog/soc-2-risk-assessment">How to run a SOC 2 risk assessment</a></li>
+      <li><a href="/blog/soc-2-choosing-an-auditor">How to choose a SOC 2 auditor</a></li>
+      <li><a href="/blog/soc-2-readiness-checklist">A SOC 2 readiness checklist for a 10-person startup</a></li>
+      </ul>
+    </div>
+  </div>
+</article>
+
+<footer class="site">
+  <div class="wrap">
+    <div class="cols">
+      <div>
+        <h2 class="foot-h">SOC2Starter</h2>
+        <p style="color:#7C8698;max-width:26ch;margin:0">SOC 2 readiness and evidence management for 5&ndash;50 person startups.</p>
+      </div>
+      <div>
+        <h2 class="foot-h">Product</h2>
+        <ul>
+          <li><a href="/">Overview</a></li>
+          <li><a href="/features">Features</a></li>
+          <li><a href="/pricing">Pricing</a></li>
+          <li><a href="/about">About us</a></li>
+          <li><a href="/contact">Contact us</a></li>
+          <li><a href="/app/auth/login">Sign in</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2 class="foot-h">Learn</h2>
+        <ul>
+          <li><a href="/blog">All guides</a></li>
+          <li><a href="/blog/soc-2-evidence-checklist">Evidence checklist</a></li>
+          <li><a href="/blog/soc-2-cost-for-startups">What SOC 2 costs</a></li>
+          <li><a href="/blog/soc-2-type-1-vs-type-2">Type 1 vs Type 2</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2 class="foot-h">Legal</h2>
+        <ul>
+          <li><a href="/terms">Terms of service</a></li>
+          <li><a href="/privacy">Privacy policy</a></li>
+          <li><a href="/refund">Refund policy</a></li>
+        </ul>
+      </div>
+    </div>
+    <p class="fine">
+      &copy; <span id="yr">2026</span> Deepak Gandhi (trading as SOC2Starter). All rights reserved.
+      SOC2Starter helps you prepare for a SOC 2 examination. It does not perform the
+      examination, does not issue an attestation, and is not a substitute for an auditor &mdash;
+      an independent CPA firm performs the SOC 2 examination.
+    </p>
+  </div>
+  <script>document.getElementById('yr').textContent = new Date().getFullYear();</script>
+</footer>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://soc-2-compliance.vercel.app/#organization",
+      "name": "SOC2Starter",
+      "legalName": "Deepak Gandhi (trading as SOC2Starter)",
+      "url": "https://soc-2-compliance.vercel.app/",
+      "logo": {
+        "@id": "https://soc-2-compliance.vercel.app/#logo"
+      },
+      "image": {
+        "@id": "https://soc-2-compliance.vercel.app/#logo"
+      },
+      "email": "deepakgandhi2007@gmail.com",
+      "description": "SOC 2 readiness and evidence management for 5-50 person B2B SaaS startups.",
+      "founder": {
+        "@id": "https://soc-2-compliance.vercel.app/#deepak"
+      },
+      "knowsAbout": [
+        "SOC 2",
+        "SOC 2 Type 2",
+        "Trust Services Criteria",
+        "Security compliance",
+        "Evidence collection",
+        "Access reviews",
+        "Information security policies"
+      ],
+      "contactPoint": {
+        "@type": "ContactPoint",
+        "email": "deepakgandhi2007@gmail.com",
+        "contactType": "customer support",
+        "availableLanguage": "English",
+        "url": "https://soc-2-compliance.vercel.app/contact"
+      }
+    },
+    {
+      "@type": "ImageObject",
+      "@id": "https://soc-2-compliance.vercel.app/#logo",
+      "url": "https://soc-2-compliance.vercel.app/assets/og-image.png",
+      "contentUrl": "https://soc-2-compliance.vercel.app/assets/og-image.png",
+      "width": 1200,
+      "height": 630,
+      "caption": "SOC2Starter"
+    },
+    {
+      "@type": "Person",
+      "@id": "https://soc-2-compliance.vercel.app/#deepak",
+      "name": "Deepak Gandhi",
+      "url": "https://soc-2-compliance.vercel.app/about",
+      "jobTitle": "Founder",
+      "worksFor": {
+        "@id": "https://soc-2-compliance.vercel.app/#organization"
+      },
+      "knowsAbout": [
+        "SOC 2 readiness",
+        "Security compliance for startups",
+        "Evidence management"
+      ],
+      "description": "Builds SOC2Starter, a SOC 2 readiness and evidence tool for small B2B SaaS teams."
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://soc-2-compliance.vercel.app/#website",
+      "url": "https://soc-2-compliance.vercel.app/",
+      "name": "SOC2Starter",
+      "description": "SOC 2 readiness and evidence management for 5-50 person B2B SaaS startups.",
+      "publisher": {
+        "@id": "https://soc-2-compliance.vercel.app/#organization"
+      },
+      "inLanguage": "en"
+    },
+    {
+      "@type": "WebPage",
+      "@id": "https://soc-2-compliance.vercel.app/blog/soc-2-scope-boundary#webpage",
+      "url": "https://soc-2-compliance.vercel.app/blog/soc-2-scope-boundary",
+      "name": "SOC 2 Scope: How to Define Your System Boundary",
+      "description": "What goes inside your SOC 2 system boundary, what you can leave out, how carve-outs work for AWS and other providers, and how to write a scope statement.",
+      "isPartOf": {
+        "@id": "https://soc-2-compliance.vercel.app/#website"
+      },
+      "inLanguage": "en",
+      "datePublished": "2026-12-23",
+      "dateModified": "2026-12-23",
+      "primaryImageOfPage": {
+        "@id": "https://soc-2-compliance.vercel.app/#logo"
+      },
+      "breadcrumb": {
+        "@id": "https://soc-2-compliance.vercel.app/blog/soc-2-scope-boundary#breadcrumb"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://soc-2-compliance.vercel.app/blog/soc-2-scope-boundary#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://soc-2-compliance.vercel.app/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Guides",
+          "item": "https://soc-2-compliance.vercel.app/blog"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Scope and boundary",
+          "item": "https://soc-2-compliance.vercel.app/blog/soc-2-scope-boundary"
+        }
+      ]
+    },
+    {
+      "@type": "BlogPosting",
+      "@id": "https://soc-2-compliance.vercel.app/blog/soc-2-scope-boundary#post",
+      "headline": "SOC 2 Scope: How to Define Your System Boundary",
+      "description": "What goes inside your SOC 2 system boundary, what you can leave out, how carve-outs work for AWS and other providers, and how to write a scope statement.",
+      "url": "https://soc-2-compliance.vercel.app/blog/soc-2-scope-boundary",
+      "datePublished": "2026-12-23",
+      "dateModified": "2026-12-23",
+      "author": {
+        "@id": "https://soc-2-compliance.vercel.app/#deepak"
+      },
+      "publisher": {
+        "@id": "https://soc-2-compliance.vercel.app/#organization"
+      },
+      "mainEntityOfPage": {
+        "@id": "https://soc-2-compliance.vercel.app/blog/soc-2-scope-boundary#webpage"
+      },
+      "image": "https://soc-2-compliance.vercel.app/assets/og-image.png",
+      "inLanguage": "en",
+      "articleSection": "Readiness",
+      "wordCount": 1370,
+      "timeRequired": "PT7M"
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://soc-2-compliance.vercel.app/blog/soc-2-scope-boundary#faq",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "What is the system boundary in SOC 2?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "It is the line around the service your report covers and the infrastructure, software, people, procedures and data used to deliver it. What is inside is described and tested; what is outside is not covered, and customers should not assume otherwise."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Can we exclude part of our product?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes, if it is genuinely separate: its own infrastructure and data, or controls that stop it affecting what is in scope. A module that shares the same application, database and administrators is hard to exclude credibly, and the description should say clearly what is left out."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What is a carve-out?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "It is a way of presenting a provider you rely on, such as a cloud host, without including its controls in your audit. Your report names the provider and the types of control you assume it operates, and your auditor tests your side, including how you monitor it."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Does our marketing site need to be in scope?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Usually not, if it is hosted separately, holds no customer data and gives no route into production. It comes into scope if it shares accounts, credentials or databases with the product, or collects data your service depends on."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Can we add systems later?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. You can widen scope in a later period. Plan additions around the start of an observation window so the new system has evidence for the full period, and tell your auditor early about significant changes during a window."
+          }
+        }
+      ]
+    }
+  ]
+}
+</script>
+</body>
+</html>

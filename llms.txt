@@ -59,6 +59,7 @@ Written for founders preparing for a first audit. Each opens with a direct answe
 - [SOC 1 vs SOC 2 vs SOC 3: which report do you need?](https://soc-2-compliance.vercel.app/blog/soc-1-vs-soc-2-vs-soc-3): SOC 1 is for customers' financial-statement auditors, SOC 2 for their security reviewers, SOC 3 is the public summary of a SOC 2. Which one a SaaS startup needs (almost always SOC 2 Type 2), and what to say when a customer asks for the wrong one.
 - [SOC 2 logging and monitoring requirements, without a SIEM](https://soc-2-compliance.vercel.app/blog/soc-2-logging-and-monitoring): CC7.2 asks you to monitor systems for anomalies and review what you find; no SIEM, 24/7 monitoring or retention period is required. What to log, the short platform defaults that expire logs before fieldwork, twelve months as the usual retention, and the evidence an auditor samples.
 - [SOC 2 encryption requirements in practice](https://soc-2-compliance.vercel.app/blog/soc-2-encryption-requirements): SOC 2 mandates no algorithm or TLS version; TLS 1.2 or higher in transit and AES-256 at rest are the common expectation. What AWS and Google Cloud encrypt by default and what must be switched on, key custody, questionnaire wording and the evidence to collect.
+- [Defining the system boundary for SOC 2](https://soc-2-compliance.vercel.app/blog/soc-2-scope-boundary): What the report covers: infrastructure, software, people, procedures and data. What can honestly be excluded, carve-out versus inclusive method for cloud providers, a sample scope statement and a checklist.
 
 ## Product
 
