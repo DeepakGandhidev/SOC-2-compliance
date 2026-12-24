@@ -23,7 +23,7 @@
 <meta property="og:url" content="https://soc-2-compliance.vercel.app/blog/soc-2-timeline">
 <meta property="og:site_name" content="SOC2Starter">
 <meta property="article:published_time" content="2026-09-06T00:00:00+00:00">
-<meta property="article:modified_time" content="2026-09-06T00:00:00+00:00">
+<meta property="article:modified_time" content="2026-12-24T00:00:00+00:00">
 <meta property="article:author" content="Deepak Gandhi">
 <meta property="article:section" content="Timeline">
 <meta property="article:tag" content="SOC 2">
@@ -53,7 +53,7 @@
   <div class="wrap">
     <p class="crumbs"><a href="/">Home</a> &rsaquo; <a href="/blog">Guides</a> &rsaquo; Timeline</p>
     <h1>How long does SOC 2 take?</h1>
-    <p class="post-meta">Updated 2026-09-06 &middot; 6 min read &middot; by Deepak Gandhi, who builds
+    <p class="post-meta">Updated 2026-12-24 &middot; 8 min read &middot; by Deepak Gandhi, who builds
     <a href="/features">SOC2Starter</a></p>
 
     <div class="answer">
@@ -62,8 +62,8 @@
       <strong>Type 2</strong> takes 6&ndash;9 months with a three-month observation window, or
       14&ndash;18 months with a twelve-month one.</p>
       <p>Readiness work is 1&ndash;3 months of that. The observation window is calendar time
-      and cannot be compressed by money, tooling or consultants &mdash; which is why starting
-      before a customer asks is worth more than anything you can buy.</p>
+      and cannot be compressed by money, tooling or consultants. After it closes, allow another one
+      to three months for fieldwork, the draft and the issued report.</p>
     </div>
 
     <nav class="toc" aria-label="On this page">
@@ -71,6 +71,8 @@
       <ol>
         <li><a href="#the-four-phases">The four phases</a></li>
         <li><a href="#realistic-totals">Realistic totals</a></li>
+        <li><a href="#a-worked-plan-month-by-month">A worked plan, month by month</a></li>
+        <li><a href="#when-the-window-can-open">When the window can open</a></li>
         <li><a href="#why-the-window-cannot-be-shortened">Why the window cannot be shortened</a></li>
         <li><a href="#what-actually-causes-delays">What actually causes delays</a></li>
         <li><a href="#how-to-compress-it-honestly">How to compress it honestly</a></li>
@@ -94,7 +96,7 @@
       <tr><td>1. Scoping and quotes</td><td>1&ndash;3 weeks</td><td>Deciding Type 1 or Type 2, which criteria are in scope, choosing an audit firm</td></tr>
       <tr><td>2. Readiness work</td><td>1&ndash;3 months</td><td>Policies written and approved, MFA enforced, access cleaned up, evidence practices started</td></tr>
       <tr><td>3. Observation window <em>(Type 2 only)</em></td><td>3&ndash;12 months</td><td>Nothing to build &mdash; the controls simply have to operate, and be seen to</td></tr>
-      <tr><td>4. Fieldwork and report</td><td>3&ndash;8 weeks</td><td>Auditor requests evidence, samples it, asks follow-ups, drafts and issues the report</td></tr>
+      <tr><td>4. Fieldwork and report</td><td>1&ndash;3 months</td><td>Auditor requests evidence, samples it, asks follow-ups, drafts and issues the report</td></tr>
     </tbody>
     </table>
     </div>
@@ -112,6 +114,49 @@
     <p>A first Type 2 usually uses a three-month window, with subsequent reports moving to
     six or twelve so coverage is continuous year to year. Choosing between the two is
     covered in <a href="/blog/soc-2-year-two">SOC 2 year two</a>.</p>
+
+    <h2 id="a-worked-plan-month-by-month">A worked plan, month by month</h2>
+
+    <p>This is one plausible route to a first Type 2 for a small team starting from
+    nothing: Security criteria only, a three-month window, and an auditor booked early.
+    It lands in month eight.</p>
+
+    <div class="table-wrap">
+    <table>
+    <thead><tr><th>Month</th><th>What gets done</th><th>Finished when</th></tr></thead>
+    <tbody>
+      <tr><td>1</td><td>Name an owner, settle the <a href="/blog/soc-2-scope-boundary">system boundary</a>, ask for auditor quotes, enforce MFA</td><td>The scope fits on one page and quotes are in</td></tr>
+      <tr><td>2</td><td>Write and approve policies, run the <a href="/blog/soc-2-risk-assessment">risk assessment</a>, fix offboarding, sign the auditor</td><td>Every policy has an approver and a date</td></tr>
+      <tr><td>3</td><td>Run each recurring control once, starting with an <a href="/blog/soc-2-access-review">access review</a>, and fix what breaks</td><td>Each control has left one dated record</td></tr>
+      <tr><td>4&ndash;6</td><td>The observation window. Controls run on schedule; check once a month that the records exist</td><td>Three months have passed with no gaps</td></tr>
+      <tr><td>7</td><td>Fieldwork: walkthroughs, samples and follow-up questions</td><td>The last evidence request is closed</td></tr>
+      <tr><td>8</td><td>Review the draft, write any management responses, receive the report</td><td>The signed report is in your hands</td></tr>
+    </tbody>
+    </table>
+    </div>
+
+    <p>Month three is the easiest one to skip. It is a rehearsal: a control that fails there
+    costs you an afternoon, and the same failure in month five can end up as an exception in the
+    report.</p>
+
+    <h2 id="when-the-window-can-open">When the window can open</h2>
+
+    <p>The window can open once the controls you describe are actually operating. Agree the
+    exact start date with your auditor in advance, because they have to be willing to test
+    from it. Three things people commonly get wrong:</p>
+
+    <ul>
+      <li><strong>There is no official minimum length.</strong> The AICPA does not set one.
+      In practice three months is the shortest window many audit firms will accept, and some
+      buyers ask for six, so check with both before you commit.</li>
+      <li><strong>You do not need a Type 1 first.</strong> If you do get one, the Type 2
+      window can usually start straight after the Type 1 date, so the months between
+      are not wasted.</li>
+      <li><strong>The start date is sometimes earlier than you think.</strong> If controls
+      were already running and left dated records, some auditors will agree to a window that
+      begins before you signed with them. Ask. Never assume it, and never recreate records
+      to fit.</li>
+    </ul>
 
     <h2 id="why-the-window-cannot-be-shortened">Why the window cannot be shortened</h2>
 
@@ -165,7 +210,7 @@
     <h2 id="what-to-tell-a-customer-who-is-waiting">What to tell a customer who is waiting</h2>
 
     <p>Be specific rather than optimistic. "Our Type 2 observation window opens in March and
-    closes in June, with the report expected in July" is credible and checkable. "We're
+    closes at the end of May, with the report expected by August" is credible and checkable. "We're
     working on SOC 2" is what everybody says and buys you nothing.</p>
 
     <p>If the deal genuinely cannot wait, the usual instruments are a completed security
@@ -178,7 +223,9 @@
 <h3 id="can-you-get-soc-2-in-30-days">Can you get SOC 2 in 30 days?</h3>
 <p>Not a Type 2, because the observation window alone is three to twelve months of calendar time. A Type 1 in thirty days is only realistic if the controls already operate and the policies are already approved, leaving just fieldwork. Claims of a compliant report in weeks generally refer to readiness tooling, not to an issued auditor's opinion.</p>
 <h3 id="how-long-is-the-soc-2-observation-period">How long is the SOC 2 observation period?</h3>
-<p>Three months is typical for a first Type 2 report. Subsequent reports usually move to six or twelve months so that coverage is continuous from one year to the next.</p>
+<p>Three months is typical for a first Type 2 report. The AICPA sets no minimum, but three months is the shortest many audit firms will accept. Subsequent reports usually move to six or twelve months so that coverage is continuous from one year to the next.</p>
+<h3 id="how-long-after-the-window-closes-do-you-get-the-report">How long after the observation window closes do you get the SOC 2 report?</h3>
+<p>Usually one to three months. Fieldwork takes roughly two to five weeks for a prepared startup, the draft and your review take another one to three, and the final report follows about a week after you sign off. It is quickest when the auditor is booked before the window closes and evidence requests are answered the same day.</p>
 <h3 id="what-delays-a-soc-2-audit-most">What delays a SOC 2 audit most?</h3>
 <p>Evidence that has to be reconstructed. Recurring artefacts such as quarterly access reviews cannot be created after the fact, so a gap becomes either an exception in the report or a restarted observation window. The second most common delay is slow evidence handover during fieldwork, which stretches weeks into months and increases the fee.</p>
 <h3 id="should-i-start-soc-2-before-a-customer-asks">Should I start SOC 2 before a customer asks?</h3>
@@ -337,7 +384,7 @@
         "@id": "https://soc-2-compliance.vercel.app/#logo"
       },
       "datePublished": "2026-09-06",
-      "dateModified": "2026-09-06",
+      "dateModified": "2026-12-24",
       "inLanguage": "en",
       "mainEntity": {
         "@id": "https://soc-2-compliance.vercel.app/blog/soc-2-timeline#post"
@@ -384,9 +431,9 @@
       "description": "How long SOC 2 takes: 2-4 months for Type 1, 6-9 months for a first Type 2, why the observation window cannot be compressed, and what actually causes delays.",
       "url": "https://soc-2-compliance.vercel.app/blog/soc-2-timeline",
       "datePublished": "2026-09-06",
-      "dateModified": "2026-09-06",
-      "wordCount": 1193,
-      "timeRequired": "PT6M",
+      "dateModified": "2026-12-24",
+      "wordCount": 1633,
+      "timeRequired": "PT8M",
       "articleSection": "Timeline",
       "keywords": [
         "SOC 2",
@@ -436,7 +483,15 @@
           "name": "How long is the SOC 2 observation period?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Three months is typical for a first Type 2 report. Subsequent reports usually move to six or twelve months so that coverage is continuous from one year to the next."
+            "text": "Three months is typical for a first Type 2 report. The AICPA sets no minimum, but three months is the shortest many audit firms will accept. Subsequent reports usually move to six or twelve months so that coverage is continuous from one year to the next."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How long after the observation window closes do you get the SOC 2 report?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Usually one to three months. Fieldwork takes roughly two to five weeks for a prepared startup, the draft and your review take another one to three, and the final report follows about a week after you sign off. It is quickest when the auditor is booked before the window closes and evidence requests are answered the same day."
           }
         },
         {
