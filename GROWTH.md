@@ -15,7 +15,7 @@ Open Graph and Twitter cards, and exactly one JSON-LD graph with no dangling ref
 | `robots.txt` | Explicitly allows 18 AI crawlers by name — GPTBot, OAI-SearchBot, ClaudeBot, PerplexityBot, Google-Extended, Applebot-Extended and the rest — because a citation in an answer is worth more to an unknown company than a click |
 | `llms.txt` | The emerging convention for telling an LLM what a site is, in the words you want used. States plainly that the product prepares you for SOC 2 and does not certify you, so a model quoting it does not overclaim |
 | Entity graph | `Organization`, `Person`, `WebSite`, `ImageObject`, `WebPage`/`AboutPage`/`ContactPage`/`CollectionPage`, `BreadcrumbList` on every page, linked by `@id` rather than repeated |
-| Rich-result types | `SoftwareApplication` with all three `Offer`s, `FAQPage` (131 questions across the guides), `BlogPosting` with word counts and reading time, `HowTo` with five anchored steps, `ItemList` of the 28 evidence items |
+| Rich-result types | `SoftwareApplication` with all three `Offer`s, `FAQPage` (132 questions across the guides), `BlogPosting` with word counts and reading time, `HowTo` with five anchored steps, `ItemList` of the 28 evidence items |
 | `max-snippet:-1` | Lets Google quote a whole answer rather than 160 characters. `max-image-preview:large` for the card |
 | Section anchors + contents | Every `h2`/`h3` in a guide has a stable id, and each `HowTo` step links to the exact section it describes — so an answer engine can cite one section, not a page |
 | `404.html` | A real one, `noindex, follow`, linking everything |
@@ -23,7 +23,7 @@ Open Graph and Twitter cards, and exactly one JSON-LD graph with no dangling ref
 | Cache headers | Immutable for the fingerprinted app bundle, a week for `/assets` |
 | Twenty-six guides at `/blog` | 1,200–1,850 words each, targeting the questions buyers actually search before a first audit |
 | Answer-shaped structure | Every guide opens with a **short answer** block that stands alone, so Google's featured snippets and AI answer engines can lift it without the surrounding page |
-| `FAQPage` schema on every guide | At least 5 questions each, 131 total, phrased as people ask them and answered in full sentences |
+| `FAQPage` schema on every guide | At least 5 questions each, 132 total, phrased as people ask them and answered in full sentences |
 | `BlogPosting` + `BreadcrumbList` schema | Author, publisher, dates, and the position of each page in the site |
 | Internal linking | Every guide links to two or three others and to `/features`; the homepage, `/features` and `/pricing` link into the guides |
 | `sitemap.xml`, canonicals, Open Graph | All 35 public URLs, with `lastmod` on the guides |
