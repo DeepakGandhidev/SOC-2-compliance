@@ -23,7 +23,7 @@
 <meta property="og:url" content="https://soc-2-compliance.vercel.app/blog/soc-2-type-1-vs-type-2">
 <meta property="og:site_name" content="SOC2Starter">
 <meta property="article:published_time" content="2026-09-06T00:00:00+00:00">
-<meta property="article:modified_time" content="2026-09-06T00:00:00+00:00">
+<meta property="article:modified_time" content="2026-12-26T00:00:00+00:00">
 <meta property="article:author" content="Deepak Gandhi">
 <meta property="article:section" content="Basics">
 <meta property="article:tag" content="SOC 2">
@@ -53,7 +53,7 @@
   <div class="wrap">
     <p class="crumbs"><a href="/">Home</a> &rsaquo; <a href="/blog">Guides</a> &rsaquo; Basics</p>
     <h1>SOC 2 Type 1 vs Type 2: which one do you actually need?</h1>
-    <p class="post-meta">Updated 2026-09-06 &middot; 7 min read &middot; by Deepak Gandhi, who builds
+    <p class="post-meta">Updated 2026-12-26 &middot; 8 min read &middot; by Deepak Gandhi, who builds
     <a href="/features">SOC2Starter</a></p>
 
     <div class="answer">
@@ -72,6 +72,8 @@
         <li><a href="#the-difference-in-one-table">The difference in one table</a></li>
         <li><a href="#what-a-type-1-actually-is">What a Type 1 actually is</a></li>
         <li><a href="#what-a-type-2-actually-is">What a Type 2 actually is</a></li>
+        <li><a href="#how-long-should-the-first-window-be">How long should the first window be?</a></li>
+        <li><a href="#how-to-tell-which-type-a-report-is">How to tell which type a report is</a></li>
         <li><a href="#which-one-do-you-need">Which one do you need?</a></li>
         <li><a href="#how-long-each-takes">How long each takes</a></li>
         <li><a href="#what-about-the-gap-between-reports">What about the gap between reports?</a></li>
@@ -108,15 +110,17 @@
     Services Criteria. Do you have an access control policy? Is MFA enforced? Is there a
     documented offboarding process?</p>
 
-    <p>What it does not say is whether any of it happened more than once. You can enforce
-    MFA on Monday, be audited on Tuesday, and hold a clean Type 1 report on Wednesday.
-    Sophisticated buyers know this, which is why a Type 1 rarely closes a deal on its own.</p>
+    <p>What it does not say is whether any of it kept happening. You can switch on MFA the
+    week before the report date and still get a clean Type 1, because the opinion covers
+    that date and nothing after it. Sophisticated buyers know this, which is why a Type 1
+    is usually accepted as a stopgap rather than as the final answer.</p>
 
     <h2 id="what-a-type-2-actually-is">What a Type 2 actually is</h2>
 
-    <p>A Type 2 is a film. The auditor picks an observation window &mdash; commonly three
-    months for a first report, six or twelve thereafter &mdash; and tests whether controls
-    <em>operated effectively</em> throughout it. They sample. If your policy says access is
+    <p>A Type 2 is a film. You choose an observation window and agree it with your auditor
+    &mdash; commonly three months for a first report, six or twelve thereafter &mdash; and
+    the auditor tests whether controls were suitably designed <em>and operated
+    effectively</em> throughout it. They sample. If your policy says access is
     reviewed quarterly, they check that each quarter's review happened, was dated, and led
     to action.</p>
 
@@ -125,6 +129,47 @@
     and that is an exception in the report your customers will read. What an exception
     does to the opinion, and to the deal, is covered in
     <a href="/blog/soc-2-exceptions-and-qualified-opinions">SOC 2 exceptions and qualified opinions</a>.</p>
+
+    <h2 id="how-long-should-the-first-window-be">How long should the first window be?</h2>
+
+    <p>The AICPA sets no minimum. In practice three months is the shortest window many audit
+    firms will accept, and some buyers ask for six. The length matters because it decides
+    how many times each control can be seen to work:</p>
+
+    <div class="table-wrap">
+    <table>
+    <thead><tr><th>Window</th><th>What a quarterly control can show</th><th>When it fits</th></tr></thead>
+    <tbody>
+      <tr><td>3 months</td><td>One occurrence, so a missed review leaves nothing to test</td><td>A first report, when a customer is waiting</td></tr>
+      <tr><td>6 months</td><td>Two occurrences</td><td>A first report for buyers who find three months too thin</td></tr>
+      <tr><td>12 months</td><td>Four occurrences, covering the whole year</td><td>Annual renewals, with no gap between periods</td></tr>
+    </tbody>
+    </table>
+    </div>
+
+    <p>A short window is not a lesser report type. It is still a Type 2, but the dates are
+    printed in it and a careful reviewer reads them. Ask your customer whether they have a
+    minimum period before you agree one. Choosing the second window is covered in
+    <a href="/blog/soc-2-year-two">SOC 2 year two</a>.</p>
+
+    <h2 id="how-to-tell-which-type-a-report-is">How to tell which type a report is</h2>
+
+    <p>This is useful when a vendor sends you a report, and it shows what your own customers
+    will look for in yours. Three places settle it:</p>
+
+    <ul>
+      <li><strong>The dates.</strong> A Type 1 speaks &ldquo;as of&rdquo; one date. A Type 2
+      speaks &ldquo;throughout the period&rdquo; from one date to another.</li>
+      <li><strong>The auditor's opinion.</strong> Both types cover the system description and
+      the design of the controls. Only a Type 2 also says the controls operated
+      effectively.</li>
+      <li><strong>The tests and results.</strong> A Type 2 lists each control with the test
+      the auditor performed and what they found, including any exceptions. A Type 1 has no
+      results of operating tests, because none were performed.</li>
+    </ul>
+
+    <p>If somebody says &ldquo;we have SOC 2&rdquo; without naming the type, ask for the type
+    and the period. Answer the same question about your own report before you are asked.</p>
 
     <h2 id="which-one-do-you-need">Which one do you need?</h2>
 
@@ -171,16 +216,18 @@
       that cannot be compressed, followed by fieldwork.</li>
     </ul>
 
-    <p>So a Type 1 is realistically 2&ndash;4 months away, and a first Type 2 is 6&ndash;12.
-    The observation window is the reason to start now rather than when the deal appears:
+    <p>So a Type 1 is realistically 2&ndash;4 months away. A first Type 2 is 6&ndash;9 months
+    away with a three-month window, or 14&ndash;18 with a twelve-month one. If you do both,
+    the Type 2 window can usually open straight after the Type 1 date, so agree that with
+    the auditor up front. The observation window is the reason to start now rather than when the deal appears:
     it is the one part no amount of money shortens.
     <a href="/blog/soc-2-timeline">The full timeline is here.</a></p>
 
     <h2 id="what-about-the-gap-between-reports">What about the gap between reports?</h2>
 
     <p>A Type 2 covers a fixed period, and time passes after it. When a customer asks for
-    coverage between your report's end date and today, the answer is a <strong>bridge
-    letter</strong> (also called a gap letter) &mdash; a short statement from you, not the
+    coverage between your report's end date and today, the answer is a
+    <a href="/blog/soc-2-bridge-letter">bridge letter</a> (also called a gap letter) &mdash; a short statement from you, not the
     auditor, confirming no material changes to the control environment since the period
     ended. Auditors do not attest to bridge letters, and most buyers accept them for three
     months or so.</p>
@@ -197,6 +244,8 @@
 <p>A Type 1 report gives an opinion on whether controls are suitably designed at a single point in time. A Type 2 report gives an opinion on whether those controls operated effectively across a period, typically three to twelve months, and requires the auditor to sample evidence throughout that period.</p>
 <h3 id="should-a-startup-get-soc-2-type-1-or-type-2-first">Should a startup get SOC 2 Type 1 or Type 2 first?</h3>
 <p>Ask the customer who requested it. If nothing is blocked right now, go straight to Type 2 and pay one audit fee instead of two. Do a Type 1 first only when a specific deal is blocked today and the customer has confirmed a Type 1 is enough to proceed.</p>
+<h3 id="can-you-skip-soc-2-type-1-and-go-straight-to-type-2">Can you skip SOC 2 Type 1 and go straight to Type 2?</h3>
+<p>Yes. A Type 1 is not a prerequisite for a Type 2, and skipping it saves an audit fee. The trade-off is that you have no report to show until the observation window has closed and the auditor has finished, so a customer who needs something sooner may still want a Type 1 or another interim document.</p>
 <h3 id="how-long-is-the-soc-2-type-2-observation-period">How long is the SOC 2 Type 2 observation period?</h3>
 <p>Commonly three months for a first report and six or twelve months for subsequent ones. It is calendar time and cannot be compressed, which is the main reason to begin readiness work before a customer asks.</p>
 <h3 id="does-a-soc-2-report-expire">Does a SOC 2 report expire?</h3>
@@ -357,7 +406,7 @@
         "@id": "https://soc-2-compliance.vercel.app/#logo"
       },
       "datePublished": "2026-09-06",
-      "dateModified": "2026-09-06",
+      "dateModified": "2026-12-26",
       "inLanguage": "en",
       "mainEntity": {
         "@id": "https://soc-2-compliance.vercel.app/blog/soc-2-type-1-vs-type-2#post"
@@ -404,9 +453,9 @@
       "description": "The real difference between SOC 2 Type 1 and Type 2, what each costs, how long each takes, and how to decide which one to buy without paying two audit fees.",
       "url": "https://soc-2-compliance.vercel.app/blog/soc-2-type-1-vs-type-2",
       "datePublished": "2026-09-06",
-      "dateModified": "2026-09-06",
-      "wordCount": 1266,
-      "timeRequired": "PT7M",
+      "dateModified": "2026-12-26",
+      "wordCount": 1680,
+      "timeRequired": "PT8M",
       "articleSection": "Basics",
       "keywords": [
         "SOC 2",
@@ -449,6 +498,14 @@
           "acceptedAnswer": {
             "@type": "Answer",
             "text": "Ask the customer who requested it. If nothing is blocked right now, go straight to Type 2 and pay one audit fee instead of two. Do a Type 1 first only when a specific deal is blocked today and the customer has confirmed a Type 1 is enough to proceed."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Can you skip SOC 2 Type 1 and go straight to Type 2?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. A Type 1 is not a prerequisite for a Type 2, and skipping it saves an audit fee. The trade-off is that you have no report to show until the observation window has closed and the auditor has finished, so a customer who needs something sooner may still want a Type 1 or another interim document."
           }
         },
         {
