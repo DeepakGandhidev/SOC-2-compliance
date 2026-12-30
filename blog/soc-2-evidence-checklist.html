@@ -23,7 +23,7 @@
 <meta property="og:url" content="https://soc-2-compliance.vercel.app/blog/soc-2-evidence-checklist">
 <meta property="og:site_name" content="SOC2Starter">
 <meta property="article:published_time" content="2026-09-06T00:00:00+00:00">
-<meta property="article:modified_time" content="2026-09-06T00:00:00+00:00">
+<meta property="article:modified_time" content="2026-12-30T00:00:00+00:00">
 <meta property="article:author" content="Deepak Gandhi">
 <meta property="article:section" content="Evidence">
 <meta property="article:tag" content="SOC 2">
@@ -53,7 +53,7 @@
   <div class="wrap">
     <p class="crumbs"><a href="/">Home</a> &rsaquo; <a href="/blog">Guides</a> &rsaquo; Evidence</p>
     <h1>What evidence does a SOC 2 auditor actually ask for?</h1>
-    <p class="post-meta">Updated 2026-09-06 &middot; 9 min read &middot; by Deepak Gandhi, who builds
+    <p class="post-meta">Updated 2026-12-30 &middot; 10 min read &middot; by Deepak Gandhi, who builds
     <a href="/features">SOC2Starter</a></p>
 
     <div class="answer">
@@ -64,7 +64,9 @@
       approved policies plus eighteen operational artefacts, of which access reviews,
       offboarding records, MFA enforcement settings, backup restore tests and vendor reviews
       are the most heavily tested.</p>
-      <p>The full list is below, with what satisfies each one.</p>
+      <p>For a Type 2 they also ask for complete lists, such as every hire, leaver and
+      production change in the period, and pick samples from them. The full checklist is
+      below, with what satisfies each item.</p>
     </div>
 
     <nav class="toc" aria-label="On this page">
@@ -74,6 +76,7 @@
         <li><a href="#the-ten-policies">The ten policies</a></li>
         <li><a href="#the-eighteen-pieces-of-evidence">The eighteen pieces of evidence</a></li>
         <li><a href="#the-four-requests-that-catch-people-out">The four requests that catch people out</a></li>
+        <li><a href="#what-lists-does-the-auditor-sample-from">What lists does the auditor sample from?</a></li>
         <li><a href="#what-evidence-has-to-look-like">What evidence has to look like</a></li>
         <li><a href="#where-to-collect-it-from">Where to collect it from</a></li>
         <li><a href="#a-sensible-order-to-do-this-in">A sensible order to do this in</a></li>
@@ -191,6 +194,33 @@
     perfectly acceptable artefact &mdash; the control being tested is that you would have
     recorded one. The <a href="/blog/soc-2-incident-response-plan">response plan itself</a> still needs exercising, though.</p>
 
+    <h2 id="what-lists-does-the-auditor-sample-from">What lists does the auditor sample from?</h2>
+
+    <p>The twenty-eight items are not the whole request. For anything that happens more than
+    once, a Type 2 auditor first asks for the <strong>population</strong>: a complete list of
+    every time it happened in the observation period. They pick from that list and ask for the
+    proof behind each pick. Check now that you can export these five:</p>
+
+    <div class="table-wrap">
+    <table>
+    <thead><tr><th>List for the period</th><th>Where it usually comes from</th><th>What gets asked for each pick</th></tr></thead>
+    <tbody>
+<tr><td><strong>New hires</strong></td><td>HR or payroll system</td><td>Onboarding checklist, signed agreements, training record, access approval</td></tr>
+<tr><td><strong>Leavers</strong></td><td>HR or payroll system</td><td>Last working day against the date each account was closed</td></tr>
+<tr><td><strong>Production changes</strong></td><td>Merged pull requests or deployment history</td><td>Who reviewed it, that tests ran, who approved the release</td></tr>
+<tr><td><strong>Access requests</strong></td><td>Ticketing system or a request channel</td><td>Who approved it, and that the access granted matches the request</td></tr>
+<tr><td><strong>Security incidents</strong></td><td>Incident log or ticketing system</td><td>Timeline, severity, resolution and follow-up actions</td></tr>
+    </tbody>
+    </table>
+    </div>
+
+    <p>Take the hires and leavers from a system rather than from memory, and add contractors,
+    who are easy to miss because they are often not in payroll. A sample from a list with
+    gaps proves nothing. How many items
+    get picked depends on how often the control runs and on the audit firm&rsquo;s method. The
+    <a href="/blog/soc-2-what-happens-during-fieldwork#how-sampling-works">fieldwork guide</a>
+    has the typical ranges.</p>
+
     <h2 id="what-evidence-has-to-look-like">What evidence has to look like</h2>
 
     <p>Auditors reject artefacts for boring reasons far more often than substantive ones.
@@ -208,6 +238,29 @@
       <li><strong>Reproducible.</strong> If the auditor asks how you produced it, the answer
       should be a procedure, not a memory.</li>
     </ul>
+
+    <p>Auditors have a name for the reports and exports you hand over:
+    <em>information produced by the entity</em>. They have to satisfy themselves that it is
+    complete and accurate before relying on it, so they look at
+    <a href="https://linfordco.com/blog/iuc-ipe-audit-procedures-for-soc-audits/">the source data, the report logic and the filters</a>,
+    not only the result. The same fact can pass or bounce depending on how you captured it:</p>
+
+    <div class="table-wrap">
+    <table>
+    <thead><tr><th>Evidence</th><th>Likely to be sent back</th><th>Likely to be accepted</th></tr></thead>
+    <tbody>
+<tr><td>MFA setting</td><td>A cropped image of one toggle</td><td>The whole screen, showing the system or URL, the full setting and the date and time</td></tr>
+<tr><td>User list</td><td>Names typed into a spreadsheet</td><td>An export from the system, with the export date, any filters used and the total count</td></tr>
+<tr><td>Pull requests</td><td>Three good examples you chose</td><td>Every merged change in the period, plus the search that produced the list</td></tr>
+<tr><td>Access review</td><td>A note saying &ldquo;reviewed, all fine&rdquo;</td><td>The user list that was reviewed, the reviewer, the date and the decision on each account</td></tr>
+<tr><td>Policy</td><td>An undated document in a shared drive</td><td>The approved version, with approver, approval date and next review date</td></tr>
+    </tbody>
+    </table>
+    </div>
+
+    <p>A useful test: could a colleague follow your notes and produce the same file? If so,
+    the auditor can too. Schneider Downs, a CPA firm, publishes
+    <a href="https://schneiderdowns.com/our-thoughts-on/soc-audit-ipe-explained-how-to-avoid-delays-rework-exceptions/">a similar list from the auditor&rsquo;s side</a>.</p>
 
     <h2 id="where-to-collect-it-from">Where to collect it from</h2>
 
@@ -242,11 +295,15 @@
 <h3 id="what-is-the-difference-between-a-policy-and-evidence-in-soc-2">What is the difference between a policy and evidence in SOC 2?</h3>
 <p>A policy states that a control exists and who owns it. Evidence proves the control actually operated. A Type 1 report tests mainly the first; a Type 2 report tests the second across an observation period, which is why policies written just before fieldwork carry little weight.</p>
 <h3 id="can-i-create-soc-2-evidence-retroactively">Can I create SOC 2 evidence retroactively?</h3>
-<p>Not for controls that are supposed to recur. An auditor tests whether a quarterly access review happened each quarter, and a review dated the week before fieldwork shows the control did not operate during the period. Point-in-time artefacts such as configuration settings can be captured at any time, but recurring evidence only accumulates forwards, which is the main argument for starting early.</p>
+<p>Not for controls that are supposed to recur. An auditor tests whether a quarterly access review happened each quarter, and a review dated the week before fieldwork shows the control did not operate during the period. Configuration settings can be captured when the auditor asks, though for a Type 2 they may also want to see that the setting was in place throughout the period. Recurring evidence only accumulates forwards, which is the main argument for starting early.</p>
 <h3 id="what-is-the-most-common-soc-2-finding-for-startups">What is the most common SOC 2 finding for startups?</h3>
 <p>Access management: quarterly reviews that were never performed, and offboarding where accounts outlived employment. Both are provable from timestamps, so they are sampled early and cannot be argued away after the fact.</p>
 <h3 id="do-i-need-a-penetration-test-for-soc-2">Do I need a penetration test for SOC 2?</h3>
-<p>SOC 2 does not name a penetration test as a requirement. It expects a vulnerability management process, and most auditors accept a combination of automated scanning and evidence that findings get remediated. Many customers ask for a pen test separately in security questionnaires, which is usually the real reason startups buy one.</p>
+<p>The criteria never name a penetration test, but many auditors expect one, and enterprise customers often ask for the report separately. Some auditors accept vulnerability scanning plus evidence that findings were fixed. Ask yours in writing before the observation period starts, because the answer changes both your budget and your timeline.</p>
+<h3 id="are-screenshots-acceptable-as-soc-2-evidence">Are screenshots acceptable as SOC 2 evidence?</h3>
+<p>Yes, for settings and for systems that cannot export. Capture the whole screen so the system or URL, the full setting and the date and time are all visible. For lists such as users, leavers or code changes, an export from the source system is stronger, because the auditor has to check that the list is complete.</p>
+<h3 id="what-is-a-population-in-a-soc-2-audit">What is a population in a SOC 2 audit?</h3>
+<p>A population is the complete list of every time a control should have operated during the observation period, such as every employee who left or every change released to production. The auditor checks that the list is complete, picks a sample from it, and asks for evidence on each item picked. If you cannot produce the list, the control cannot be tested properly.</p>
 
     <div class="callout">
       <p><strong>See this against your own company.</strong> SOC2Starter turns 19 questions
@@ -402,7 +459,7 @@
         "@id": "https://soc-2-compliance.vercel.app/#logo"
       },
       "datePublished": "2026-09-06",
-      "dateModified": "2026-09-06",
+      "dateModified": "2026-12-30",
       "inLanguage": "en",
       "mainEntity": {
         "@id": "https://soc-2-compliance.vercel.app/blog/soc-2-evidence-checklist#post"
@@ -449,9 +506,9 @@
       "description": "The 28 items a SOC 2 auditor requests from a startup: 10 policies and 18 operational artefacts, what satisfies each one, and the four requests that catch teams out.",
       "url": "https://soc-2-compliance.vercel.app/blog/soc-2-evidence-checklist",
       "datePublished": "2026-09-06",
-      "dateModified": "2026-09-06",
-      "wordCount": 1841,
-      "timeRequired": "PT9M",
+      "dateModified": "2026-12-30",
+      "wordCount": 2456,
+      "timeRequired": "PT10M",
       "articleSection": "Evidence",
       "keywords": [
         "SOC 2",
@@ -651,7 +708,7 @@
           "name": "Can I create SOC 2 evidence retroactively?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Not for controls that are supposed to recur. An auditor tests whether a quarterly access review happened each quarter, and a review dated the week before fieldwork shows the control did not operate during the period. Point-in-time artefacts such as configuration settings can be captured at any time, but recurring evidence only accumulates forwards, which is the main argument for starting early."
+            "text": "Not for controls that are supposed to recur. An auditor tests whether a quarterly access review happened each quarter, and a review dated the week before fieldwork shows the control did not operate during the period. Configuration settings can be captured when the auditor asks, though for a Type 2 they may also want to see that the setting was in place throughout the period. Recurring evidence only accumulates forwards, which is the main argument for starting early."
           }
         },
         {
@@ -667,7 +724,23 @@
           "name": "Do I need a penetration test for SOC 2?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "SOC 2 does not name a penetration test as a requirement. It expects a vulnerability management process, and most auditors accept a combination of automated scanning and evidence that findings get remediated. Many customers ask for a pen test separately in security questionnaires, which is usually the real reason startups buy one."
+            "text": "The criteria never name a penetration test, but many auditors expect one, and enterprise customers often ask for the report separately. Some auditors accept vulnerability scanning plus evidence that findings were fixed. Ask yours in writing before the observation period starts, because the answer changes both your budget and your timeline."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Are screenshots acceptable as SOC 2 evidence?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes, for settings and for systems that cannot export. Capture the whole screen so the system or URL, the full setting and the date and time are all visible. For lists such as users, leavers or code changes, an export from the source system is stronger, because the auditor has to check that the list is complete."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What is a population in a SOC 2 audit?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "A population is the complete list of every time a control should have operated during the observation period, such as every employee who left or every change released to production. The auditor checks that the list is complete, picks a sample from it, and asks for evidence on each item picked. If you cannot produce the list, the control cannot be tested properly."
           }
         }
       ],

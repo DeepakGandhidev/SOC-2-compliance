@@ -34,7 +34,7 @@ Operated by Deepak Gandhi (trading as SOC2Starter). Contact: deepakgandhi2007@gm
 
 Written for founders preparing for a first audit. Each opens with a direct answer.
 
-- [What evidence does a SOC 2 auditor actually ask for?](https://soc-2-compliance.vercel.app/blog/soc-2-evidence-checklist): The complete request list — 10 policies and 18 operational artefacts, what satisfies each, and the four requests that catch teams out.
+- [What evidence does a SOC 2 auditor actually ask for?](https://soc-2-compliance.vercel.app/blog/soc-2-evidence-checklist): The complete request list — 10 policies and 18 operational artefacts, what satisfies each, the four requests that catch teams out, the five lists auditors sample from, and what makes a screenshot or export acceptable.
 - [A SOC 2 readiness checklist for a 10-person startup](https://soc-2-compliance.vercel.app/blog/soc-2-readiness-checklist): Week-by-week plan, the fast wins, when to start the evidence clock, and the five costly mistakes.
 - [What SOC 2 really costs a startup](https://soc-2-compliance.vercel.app/blog/soc-2-cost-for-startups): $15,000–$50,000 in year one. Audit fees for Type 1 and Type 2, tooling, pen tests, the 100–300 unbilled internal hours, what recurs in year two, and how to compare audit quotes.
 - [The 10 policies SOC 2 requires, and what each one has to say](https://soc-2-compliance.vercel.app/blog/soc-2-policies-you-need): SOC 2 names no policies; these ten are standard. What each must contain and why templates cause failures.
