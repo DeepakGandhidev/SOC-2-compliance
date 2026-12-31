@@ -63,7 +63,7 @@
   "readNext": [
     ["/blog/soc-2-incident-response-plan", "The SOC 2 incident response plan, and testing it"],
     ["/blog/soc-2-evidence-checklist", "What evidence a SOC 2 auditor actually asks for"],
-    ["/blog/soc-2-policies-you-need", "The 10 policies SOC 2 requires, and what each one has to say"],
+    ["/blog/soc-2-policies-you-need", "The 10 policies a SOC 2 audit expects, and what each one has to say"],
     ["/blog/soc-2-trust-services-criteria", "The Trust Services Criteria in plain English"],
     ["/blog/soc-2-what-happens-during-fieldwork", "What actually happens during SOC 2 fieldwork"]
   ]

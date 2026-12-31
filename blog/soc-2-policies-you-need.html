@@ -23,7 +23,7 @@
 <meta property="og:url" content="https://soc-2-compliance.vercel.app/blog/soc-2-policies-you-need">
 <meta property="og:site_name" content="SOC2Starter">
 <meta property="article:published_time" content="2026-09-06T00:00:00+00:00">
-<meta property="article:modified_time" content="2026-09-06T00:00:00+00:00">
+<meta property="article:modified_time" content="2026-12-31T00:00:00+00:00">
 <meta property="article:author" content="Deepak Gandhi">
 <meta property="article:section" content="Policies">
 <meta property="article:tag" content="SOC 2">
@@ -52,8 +52,8 @@
 <article class="article">
   <div class="wrap">
     <p class="crumbs"><a href="/">Home</a> &rsaquo; <a href="/blog">Guides</a> &rsaquo; Policies</p>
-    <h1>The 10 policies SOC 2 requires, and what each one has to say</h1>
-    <p class="post-meta">Updated 2026-09-06 &middot; 8 min read &middot; by Deepak Gandhi, who builds
+    <h1>The 10 policies a SOC 2 audit expects, and what each one has to say</h1>
+    <p class="post-meta">Updated 2026-12-31 &middot; 12 min read &middot; by Deepak Gandhi, who builds
     <a href="/features">SOC2Starter</a></p>
 
     <div class="answer">
@@ -64,17 +64,20 @@
       Change Management, Vendor Management, Data Retention, Business Continuity, Acceptable
       Use, and Security Awareness</strong>.</p>
       <p>Each needs a named approver, an approval date and a review date &mdash; and must
-      describe what you genuinely do, because every sentence is a control the auditor can
-      test you against.</p>
+      describe what you genuinely do, because the auditor can test you against any commitment
+      in it. Related policies can share a document; what matters is that each topic is covered.</p>
     </div>
 
     <nav class="toc" aria-label="On this page">
       <p class="toc-title">On this page</p>
       <ol>
         <li><a href="#the-ten-and-what-each-is-for">The ten, and what each is for</a></li>
+        <li><a href="#do-you-need-any-others">Do you need any others?</a></li>
         <li><a href="#what-makes-a-policy-count">What makes a policy count</a></li>
         <li><a href="#each-one-and-what-it-has-to-contain">Each one, and what it has to contain</a></li>
         <li><a href="#the-order-to-write-them-in">The order to write them in</a></li>
+        <li><a href="#showing-people-have-read-them">Showing that people have read them</a></li>
+        <li><a href="#changing-a-policy-mid-window">Changing a policy in the middle of the window</a></li>
         <li><a href="#policies-are-not-the-finish-line">Policies are not the finish line</a></li>
         <li><a href="#questions-people-ask">Questions people ask</a></li>
       </ol>
@@ -90,43 +93,69 @@
 
     <div class="table-wrap">
     <table>
-    <thead><tr><th>Policy</th><th>What it is for</th></tr></thead>
+    <thead><tr><th>Policy</th><th>What it is for</th><th>Main criteria</th></tr></thead>
     <tbody>
-<tr><td><strong>Information Security Policy</strong></td><td>The parent document. States that security is governed, who owns it, and how the other policies hang off it.</td></tr>
-<tr><td><strong>Access Control Policy</strong></td><td>Who gets access to what, how it is granted, how it is reviewed, how it ends.</td></tr>
-<tr><td><strong>Password Management Policy</strong></td><td>The credential rules, including what your password manager enforces.</td></tr>
-<tr><td><strong>Incident Response Policy</strong></td><td>What counts as an incident, who is called, and what happens in the first hour.</td></tr>
-<tr><td><strong>Change Management Policy</strong></td><td>How code reaches production without one person being able to do it silently.</td></tr>
-<tr><td><strong>Vendor Management Policy</strong></td><td>How you decide a third party is safe to hand data to.</td></tr>
-<tr><td><strong>Data Retention Policy</strong></td><td>How long you keep data and how it gets deleted.</td></tr>
-<tr><td><strong>Business Continuity Policy</strong></td><td>What happens when infrastructure fails.</td></tr>
-<tr><td><strong>Acceptable Use Policy</strong></td><td>What employees may do with company systems and devices.</td></tr>
-<tr><td><strong>Security Awareness Policy</strong></td><td>That people are trained, and how you know.</td></tr>
+<tr><td><strong>Information Security Policy</strong></td><td>The parent document. States that security is governed, who owns it, and how the other policies hang off it.</td><td>CC1, CC2.2, CC5.3</td></tr>
+<tr><td><strong>Access Control Policy</strong></td><td>Who gets access to what, how it is granted, how it is reviewed, how it ends.</td><td>CC6.1&ndash;CC6.3</td></tr>
+<tr><td><strong>Password Management Policy</strong></td><td>The credential rules, including what your password manager enforces.</td><td>CC6.1</td></tr>
+<tr><td><strong>Incident Response Policy</strong></td><td>What counts as an incident, who is called, and what happens in the first hour.</td><td>CC7.3&ndash;CC7.5</td></tr>
+<tr><td><strong>Change Management Policy</strong></td><td>How code reaches production without one person being able to do it silently.</td><td>CC8.1</td></tr>
+<tr><td><strong>Vendor Management Policy</strong></td><td>How you decide a third party is safe to hand data to.</td><td>CC9.2</td></tr>
+<tr><td><strong>Data Retention Policy</strong></td><td>How long you keep data and how it gets deleted.</td><td>CC6.5; C1.2 if Confidentiality is in scope</td></tr>
+<tr><td><strong>Business Continuity Policy</strong></td><td>What happens when infrastructure fails.</td><td>CC7.5, CC9.1; A1.2 and A1.3 if Availability is in scope</td></tr>
+<tr><td><strong>Acceptable Use Policy</strong></td><td>What employees may do with company systems and devices.</td><td>CC1.1, CC2.2</td></tr>
+<tr><td><strong>Security Awareness Policy</strong></td><td>That people are trained, and how you know.</td><td>CC1.4, CC2.2</td></tr>
     </tbody>
     </table>
     </div>
 
+    <p>The last column shows where each policy usually does its work in the
+    <a href="/blog/soc-2-trust-services-criteria">Trust Services Criteria</a>. It is a guide, not
+    an official mapping: your auditor may place a policy against different criteria, and most
+    policies support more than one.</p>
+
+    <h2 id="do-you-need-any-others">Do you need any others?</h2>
+
+    <p>Possibly, but often as a section rather than a new document. Auditors commonly ask about
+    these too:</p>
+
+    <ul>
+      <li><strong>Code of conduct.</strong> CC1.1 is about integrity and ethical values. Many
+      small companies cover it in the employee handbook or the acceptable use policy.</li>
+      <li><strong>Risk assessment method.</strong> How you identify and score risk, and how often.
+      A paragraph in the information security policy can be enough, provided the
+      <a href="/blog/soc-2-risk-assessment">risk assessment itself</a> exists.</li>
+      <li><strong>Encryption, and logging and monitoring.</strong> Usually a section of the
+      information security or access control policy. The guides to
+      <a href="/blog/soc-2-encryption-requirements">encryption</a> and
+      <a href="/blog/soc-2-logging-and-monitoring">logging</a> cover what to state.</li>
+    </ul>
+
+    <p>Before you write anything, ask your auditor for their document request list. It is the
+    only list that decides your audit.</p>
+
     <h2 id="what-makes-a-policy-count">What makes a policy count</h2>
 
-    <p>Auditors reject policies for three reasons, and none of them is writing quality.</p>
+    <p>Policies usually get sent back for one of three reasons, and none of them is writing quality.</p>
 
     <ul>
       <li><strong>It was never approved.</strong> A document in a Google Drive folder is a
       draft. A policy has an approver, an approval date, and a version. If you cannot show
       who approved it and when, it does not exist for audit purposes.</li>
-      <li><strong>It has no review date.</strong> Policies are expected to be reviewed at
-      least annually. A policy approved two years ago with no review is evidence of a
-      control that stopped operating.</li>
+      <li><strong>It has no review date.</strong> The criteria set no fixed interval, but
+      a yearly review is the convention, and it is what most policies promise. If yours says
+      annual and the last review was two years ago, that is a control that stopped operating.</li>
       <li><strong>It describes a company you are not.</strong> This is the expensive one. A
       downloaded template that promises quarterly penetration tests and a 24/7 SOC commits
-      you to controls the auditor will then test. You will fail against your own document.
-      Understating is safe; overstating is a self-inflicted finding.</li>
+      you to controls the auditor will then test. You collect exceptions against your own
+      document. Leaving a topic out is not the answer either, because a criterion with nothing
+      behind it is a gap. Cover every topic, and promise only what you do.</li>
     </ul>
 
     <div class="callout">
-      <p><strong>The template trap.</strong> The fastest way to fail a first audit is to
-      adopt an enterprise policy pack unedited. Every sentence in a policy is a control an
-      auditor may test. Write what your ten-person company genuinely does, and no more.</p>
+      <p><strong>The template trap.</strong> One of the easiest ways to create findings in a first
+      audit is to adopt an enterprise policy pack unedited. Any commitment in a policy is
+      something an auditor may test. Write what your ten-person company genuinely does, and no more.</p>
     </div>
 
     <h2 id="each-one-and-what-it-has-to-contain">Each one, and what it has to contain</h2>
@@ -136,10 +165,10 @@
     <p><strong>Must cover:</strong> Scope, roles and responsibilities, the security objectives, how often it is reviewed, who approved it.</p>
     <h3 id="access-control-policy">Access Control Policy</h3>
     <p>Who gets access to what, how it is granted, how it is reviewed, how it ends.</p>
-    <p><strong>Must cover:</strong> Least privilege, the approval path, MFA requirements, the review cadence, revocation on termination.</p>
+    <p><strong>Must cover:</strong> Least privilege, the approval path, MFA requirements, the review cadence, revocation on termination. See <a href="/blog/soc-2-access-review">running an access review</a> and <a href="/blog/soc-2-offboarding-checklist">the offboarding checklist</a>.</p>
     <h3 id="password-management-policy">Password Management Policy</h3>
     <p>The credential rules, including what your password manager enforces.</p>
-    <p><strong>Must cover:</strong> Minimum length, reuse and rotation rules, MFA, where secrets may and may not be stored.</p>
+    <p><strong>Must cover:</strong> Minimum length, reuse, when a password must be changed, MFA, where secrets may and may not be stored. <a href="/blog/soc-2-password-requirements">Why forced 90-day rotation is a mistake</a>.</p>
     <h3 id="incident-response-policy">Incident Response Policy</h3>
     <p>What counts as an incident, who is called, and what happens in the first hour.</p>
     <p><strong>Must cover:</strong> Severity definitions, roles, escalation path, customer notification, post-incident review. <a href="/blog/soc-2-incident-response-plan">How to write it and test it</a>.</p>
@@ -179,10 +208,46 @@
 
     <p>The remaining six are quicker once the first four set the tone.</p>
 
+    <h2 id="showing-people-have-read-them">Showing that people have read them</h2>
+
+    <p>CC2.2 is about communicating internally, so an approved policy nobody has seen is only
+    half done. The usual proof is an acknowledgement: each person confirms, with a date, that
+    they have read the policies that apply to them. Three things make it hold up:</p>
+
+    <ul>
+      <li><strong>It covers everyone in scope.</strong> The auditor can compare your
+      acknowledgements with your staff list, including contractors who have system access.</li>
+      <li><strong>New hires do it by a stated deadline.</strong> Pick one you will hit, such as
+      the first week or two, because joiners during the window are likely to be sampled.</li>
+      <li><strong>It names the version.</strong> When a policy changes materially, tell people,
+      and ask for a new acknowledgement if your policy says you will.</li>
+    </ul>
+
+    <p>You do not need a tool for this. A form that records name, date and policy version, or a
+    signed page in the onboarding pack, does the job.</p>
+
+    <h2 id="changing-a-policy-mid-window">Changing a policy in the middle of the window</h2>
+
+    <p>You can, and sometimes you should. If a policy promises monthly access reviews and you
+    only manage quarterly, correcting it is better than missing it again. Do it openly:</p>
+
+    <ol>
+      <li>Tell your auditor before the change, not during fieldwork.</li>
+      <li>Approve the new version with its real date. Never backdate it.</li>
+      <li>Keep the old version. Expect activity before the change to be tested against the
+      policy that was in force at the time.</li>
+      <li>Check that the new commitment still meets the criterion. Lowering a promise to match
+      a weak practice moves the problem rather than fixing it.</li>
+    </ol>
+
+    <p>A change does not erase anything already missed. Those items can still be reported as
+    <a href="/blog/soc-2-exceptions-and-qualified-opinions">exceptions</a>.</p>
+
     <h2 id="policies-are-not-the-finish-line">Policies are not the finish line</h2>
 
     <p>A policy is a claim. The audit tests the claim. Your access control policy says
-    access is reviewed quarterly, so the auditor asks for four reviews with dates on them
+    access is reviewed quarterly, so over a twelve-month window the auditor asks for four
+    reviews with dates on them
     &mdash; and that is evidence, not documentation.
     <a href="/blog/soc-2-evidence-checklist">The eighteen artefacts that go with these ten
     policies are listed here.</a></p>
@@ -195,13 +260,17 @@
 <h3 id="what-policies-are-required-for-soc-2">What policies are required for SOC 2?</h3>
 <p>SOC 2 does not name required policies; it states criteria and the auditor judges whether your documentation demonstrates them. In practice, B2B SaaS companies are expected to have ten: Information Security, Access Control, Password Management, Incident Response, Change Management, Vendor Management, Data Retention, Business Continuity, Acceptable Use, and Security Awareness.</p>
 <h3 id="can-i-use-soc-2-policy-templates">Can I use SOC 2 policy templates?</h3>
-<p>Yes, but edit them down to what your company actually does. Every sentence in a policy is a control the auditor may test, so an unedited enterprise template that promises quarterly penetration tests and 24/7 monitoring commits you to controls you will then fail. Understating is safe; overstating is a self-inflicted finding.</p>
+<p>Yes, but edit them down to what your company actually does. The auditor may test any commitment in a policy, so an unedited enterprise template that promises quarterly penetration tests and 24/7 monitoring creates exceptions you did not need. Do not cut whole topics to stay safe, though: a criterion with nothing behind it is a gap.</p>
 <h3 id="who-has-to-approve-a-soc-2-policy">Who has to approve a SOC 2 policy?</h3>
 <p>Someone with authority to approve it, usually a founder, CTO or the designated security owner. What matters for the audit is that the approval is recorded: a named approver, an approval date, and a version. An unapproved draft does not count as a policy.</p>
 <h3 id="how-often-do-soc-2-policies-need-to-be-reviewed">How often do SOC 2 policies need to be reviewed?</h3>
-<p>At least annually. A policy approved two years ago with no evidence of review is itself evidence that a control stopped operating, so each policy should carry a next-review date and someone should own hitting it.</p>
+<p>Once a year is the convention, though the criteria set no fixed interval. What you are tested against is the interval your own policy states, so give each policy a next-review date, name someone who owns hitting it, and record the review even when nothing changes.</p>
 <h3 id="how-long-should-a-soc-2-policy-be">How long should a SOC 2 policy be?</h3>
 <p>Long enough to state the control and short enough that it is true. For a startup, most of these fit in one to three pages. Length impresses nobody and every extra commitment is another thing to be tested against.</p>
+<h3 id="do-employees-have-to-sign-soc-2-policies">Do employees have to sign SOC 2 policies?</h3>
+<p>A handwritten signature is not required, but auditors commonly expect proof that people have seen the policies that apply to them. A dated acknowledgement from each employee, and from contractors with system access, is the usual evidence. An online form or an onboarding checklist works if it records the name, the date and the policy version.</p>
+<h3 id="can-you-combine-soc-2-policies-into-one-document">Can you combine SOC 2 policies into one document?</h3>
+<p>Yes. SOC 2 does not require separately titled documents, so a small company can put several topics in one policy, as long as each topic is covered and has a clear owner. Separate documents are easier to update and to send to a customer who asks for only one.</p>
 
     <div class="callout">
       <p><strong>See this against your own company.</strong> SOC2Starter turns 19 questions
@@ -355,7 +424,7 @@
         "@id": "https://soc-2-compliance.vercel.app/#logo"
       },
       "datePublished": "2026-09-06",
-      "dateModified": "2026-09-06",
+      "dateModified": "2026-12-31",
       "inLanguage": "en",
       "mainEntity": {
         "@id": "https://soc-2-compliance.vercel.app/blog/soc-2-policies-you-need#post"
@@ -389,7 +458,7 @@
         {
           "@type": "ListItem",
           "position": 3,
-          "name": "The 10 policies SOC 2 requires, and what each one has to say"
+          "name": "The 10 policies a SOC 2 audit expects, and what each one has to say"
         }
       ]
     },
@@ -397,14 +466,14 @@
       "@type": "BlogPosting",
       "@id": "https://soc-2-compliance.vercel.app/blog/soc-2-policies-you-need#post",
       "headline": "SOC 2 Policies: The 10 You Need and What Each Must Contain",
-      "alternativeHeadline": "The 10 policies SOC 2 requires, and what each one has to say",
-      "name": "The 10 policies SOC 2 requires, and what each one has to say",
+      "alternativeHeadline": "The 10 policies a SOC 2 audit expects, and what each one has to say",
+      "name": "The 10 policies a SOC 2 audit expects, and what each one has to say",
       "description": "SOC 2 names no policies, but ten are standard for B2B SaaS. What each must contain, the three reasons auditors reject them, and why templates cause audit failures.",
       "url": "https://soc-2-compliance.vercel.app/blog/soc-2-policies-you-need",
       "datePublished": "2026-09-06",
-      "dateModified": "2026-09-06",
-      "wordCount": 1404,
-      "timeRequired": "PT8M",
+      "dateModified": "2026-12-31",
+      "wordCount": 2124,
+      "timeRequired": "PT12M",
       "articleSection": "Policies",
       "keywords": [
         "SOC 2",
@@ -446,7 +515,7 @@
           "name": "Can I use SOC 2 policy templates?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Yes, but edit them down to what your company actually does. Every sentence in a policy is a control the auditor may test, so an unedited enterprise template that promises quarterly penetration tests and 24/7 monitoring commits you to controls you will then fail. Understating is safe; overstating is a self-inflicted finding."
+            "text": "Yes, but edit them down to what your company actually does. The auditor may test any commitment in a policy, so an unedited enterprise template that promises quarterly penetration tests and 24/7 monitoring creates exceptions you did not need. Do not cut whole topics to stay safe, though: a criterion with nothing behind it is a gap."
           }
         },
         {
@@ -462,7 +531,7 @@
           "name": "How often do SOC 2 policies need to be reviewed?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "At least annually. A policy approved two years ago with no evidence of review is itself evidence that a control stopped operating, so each policy should carry a next-review date and someone should own hitting it."
+            "text": "Once a year is the convention, though the criteria set no fixed interval. What you are tested against is the interval your own policy states, so give each policy a next-review date, name someone who owns hitting it, and record the review even when nothing changes."
           }
         },
         {
@@ -471,6 +540,22 @@
           "acceptedAnswer": {
             "@type": "Answer",
             "text": "Long enough to state the control and short enough that it is true. For a startup, most of these fit in one to three pages. Length impresses nobody and every extra commitment is another thing to be tested against."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Do employees have to sign SOC 2 policies?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "A handwritten signature is not required, but auditors commonly expect proof that people have seen the policies that apply to them. A dated acknowledgement from each employee, and from contractors with system access, is the usual evidence. An online form or an onboarding checklist works if it records the name, the date and the policy version."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Can you combine SOC 2 policies into one document?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. SOC 2 does not require separately titled documents, so a small company can put several topics in one policy, as long as each topic is covered and has a clear owner. Separate documents are easier to update and to send to a customer who asks for only one."
           }
         }
       ],
