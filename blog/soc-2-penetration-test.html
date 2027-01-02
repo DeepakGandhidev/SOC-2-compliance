@@ -6,7 +6,7 @@
 <meta name="theme-color" content="#f4f6f9" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#0b1018" media="(prefers-color-scheme: dark)">
 <title>Do You Need a Penetration Test for SOC 2?</title>
-<meta name="description" content="SOC 2 never names a penetration test, yet most auditors expect one. What that contradiction means in practice, what scope to buy, when to run it, and what it costs.">
+<meta name="description" content="No SOC 2 criterion requires a penetration test, but many auditors and customers expect one. What the AICPA text says, what scope to buy, when to test, and the cost.">
 <link rel="preload" href="/assets/fonts/public-sans.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/assets/fonts/newsreader.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/assets/style.css?v=1403bdb6">
@@ -18,7 +18,7 @@
 <link rel="alternate" hreflang="x-default" href="https://soc-2-compliance.vercel.app/blog/soc-2-penetration-test">
 <meta name="author" content="Deepak Gandhi">
 <meta property="og:title" content="Do You Need a Penetration Test for SOC 2?">
-<meta property="og:description" content="SOC 2 never names a penetration test, yet most auditors expect one. What that contradiction means in practice, what scope to buy, when to run it, and what it costs.">
+<meta property="og:description" content="No SOC 2 criterion requires a penetration test, but many auditors and customers expect one. What the AICPA text says, what scope to buy, when to test, and the cost.">
 <meta property="og:type" content="article">
 <meta property="og:url" content="https://soc-2-compliance.vercel.app/blog/soc-2-penetration-test">
 <meta property="og:site_name" content="SOC2Starter">
@@ -53,23 +53,24 @@
   <div class="wrap">
     <p class="crumbs"><a href="/">Home</a> &rsaquo; <a href="/blog">Guides</a> &rsaquo; Penetration test</p>
     <h1>Do you need a penetration test for SOC 2?</h1>
-    <p class="post-meta">Updated 2026-10-17 &middot; 8 min read &middot; by Deepak Gandhi, who builds
+    <p class="post-meta">Updated 2027-01-02 &middot; 10 min read &middot; by Deepak Gandhi, who builds
     <a href="/features">SOC2Starter</a></p>
 
     <div class="answer">
       <span class="label">The short answer</span>
-      <p><strong>Strictly, no.</strong> The Trust Services Criteria never use the words &ldquo;penetration test&rdquo;, so no rule obliges you to buy one. <strong>Practically, usually yes.</strong> Most auditors read the criteria on vulnerability management and change detection as expecting independent testing, and most enterprise customers ask for the report separately during security review. Budget for one annually unless your auditor tells you otherwise in writing.</p>
+      <p><strong>Strictly, no.</strong> No Trust Services Criterion requires a penetration test. The AICPA&rsquo;s supporting guidance for CC4.1 lists one as an example of how to evaluate your controls, but that guidance is not a checklist you must complete. <strong>Practically, often yes.</strong> Many auditors expect independent testing, and enterprise customers often ask for the report during security review. Budget for one a year unless your auditor tells you otherwise in writing.</p>
     </div>
 
     <nav class="toc" aria-label="On this page">
       <p class="toc-title">On this page</p>
       <ol>
-        <li><a href="#why-the-answer-is-not-simply-written-down">Why the answer is not simply written down</a></li>
-        <li><a href="#why-most-auditors-expect-one-anyway">Why most auditors expect one anyway</a></li>
+        <li><a href="#what-the-criteria-actually-say">What the criteria actually say</a></li>
+        <li><a href="#why-many-auditors-expect-one-anyway">Why many auditors expect one anyway</a></li>
         <li><a href="#the-customer-is-often-the-real-reason">The customer is often the real reason</a></li>
         <li><a href="#a-vulnerability-scan-is-not-a-penetration-test">A vulnerability scan is not a penetration test</a></li>
         <li><a href="#what-scope-to-actually-buy">What scope to actually buy</a></li>
         <li><a href="#when-to-run-it">When to run it</a></li>
+        <li><a href="#what-to-settle-before-testing-starts">What to settle before testing starts</a></li>
         <li><a href="#what-the-auditor-wants-in-the-file">What the auditor wants in the file</a></li>
         <li><a href="#how-to-choose-the-firm">How to choose the firm</a></li>
         <li><a href="#what-it-costs-honestly">What it costs, honestly</a></li>
@@ -77,18 +78,29 @@
       </ol>
     </nav>
 
-    <h2 id="why-the-answer-is-not-simply-written-down">Why the answer is not simply written down</h2>
-    <p>SOC 2 is not a checklist standard. It is a set of criteria you meet with controls of your own design, and an independent CPA firm forms an opinion on whether those controls were suitably designed and operating. Nowhere in the Trust Services Criteria is a penetration test named as a required control.</p>
-    <p>What the criteria do require is that you identify vulnerabilities, assess the risk they carry, and act on them &mdash; and that you detect changes that could introduce new ones. A penetration test is the most common way companies demonstrate they are doing that, but it is an <em>answer</em> to the criteria rather than a requirement of them.</p>
-    <p>This is why you will find confident articles claiming both that SOC 2 requires a penetration test and that it does not. Both are describing something real. The standard does not require it; the practice around the standard largely does.</p>
+    <h2 id="what-the-criteria-actually-say">What the criteria actually say</h2>
+    <p>SOC 2 is not a checklist standard. It is a set of <a href="/blog/soc-2-trust-services-criteria">criteria</a> you meet with controls of your own design, and an independent CPA firm gives an opinion on those controls. None of the criteria says you must have a penetration test.</p>
+    <p>The confusion comes from the layer underneath. The AICPA publishes <em>points of focus</em> for each criterion: characteristics to consider when designing and assessing controls. They are guidance, and you do not have to address every one. Two of them matter here.</p>
+    <div class="table-wrap">
+    <table>
+    <thead><tr><th>Criterion</th><th>What it asks for</th><th>What its points of focus mention</th><th>Usual evidence</th></tr></thead>
+    <tbody>
+<tr><td><strong>CC4.1</strong></td><td>Evaluations that check whether your controls are present and working</td><td>Penetration testing, as one example among several kinds of evaluation</td><td>A penetration test, an internal audit or another periodic assessment</td></tr>
+<tr><td><strong>CC7.1</strong></td><td>Detecting configuration changes that introduce vulnerabilities, and newly discovered vulnerabilities</td><td>Vulnerability scans, run periodically and after significant changes</td><td>Scan results, and tickets showing that findings were fixed</td></tr>
+    </tbody>
+    </table>
+    </div>
+    <p>This is why confident articles claim both that SOC 2 requires a penetration test and that it never mentions one. Neither is quite right. The guidance mentions it, the criteria do not require it, and the practice around them often expects it.</p>
 
-    <h2 id="why-most-auditors-expect-one-anyway">Why most auditors expect one anyway</h2>
-    <p>Put yourself in the auditor's position. They have to sign an opinion that your vulnerability management control operated effectively for a period of months. If your only evidence is that you ran an automated scanner against your own code, you have shown diligence but not independence &mdash; nobody outside the company ever tried to break in.</p>
-    <p>An independent test closes that gap cheaply. That is why the question is usually settled not by the standard but by your auditor's expectations, and those vary between firms.</p>
-    <p><strong>So ask them, early, and get the answer in writing.</strong> &ldquo;For our scope, will you accept authenticated vulnerability scanning and a documented remediation process, or do you expect an independent penetration test?&rdquo; That one email can save you a five-figure expense or a restarted observation window. Ask it before fieldwork, not during.</p>
+
+    <h2 id="why-many-auditors-expect-one-anyway">Why many auditors expect one anyway</h2>
+    <p>Put yourself in the auditor's position. They have to form an opinion on whether you find and deal with weaknesses. If your only evidence is an automated scanner run by your own team, you have shown diligence, but nobody outside the company has tried to break in.</p>
+    <p>An independent test closes that gap, which is why many firms treat an annual one as the norm. Others accept regular scanning, documented fixes and another periodic assessment, especially for a small scope.</p>
+    <p><strong>So ask them, early, and get the answer in writing.</strong> &ldquo;For our scope, will you accept authenticated vulnerability scanning and a documented remediation process, or do you expect an independent penetration test?&rdquo; Ask it while you are <a href="/blog/soc-2-choosing-an-auditor">choosing an auditor</a>, not during fieldwork, because the answer changes both your budget and your timeline.</p>
+
 
     <h2 id="the-customer-is-often-the-real-reason">The customer is often the real reason</h2>
-    <p>Even where an auditor is relaxed, your buyers frequently are not. &ldquo;Do you perform annual penetration testing by an independent third party?&rdquo; appears on nearly every enterprise security questionnaire, and a no there stalls deals in the same way a missing SOC 2 report does.</p>
+    <p>Even where an auditor is relaxed, your buyers frequently are not. &ldquo;Do you perform annual penetration testing by an independent third party?&rdquo; is a common question on <a href="/blog/soc-2-security-questionnaire">enterprise security questionnaires</a>, and a plain no can stall a deal.</p>
     <p>This matters for how you think about the cost. If you are buying the test purely to satisfy an auditor, it is a compliance expense. If it also unblocks enterprise deals &mdash; and for most B2B SaaS companies it does &mdash; it belongs in the sales budget as much as the compliance one.</p>
 
     <h2 id="a-vulnerability-scan-is-not-a-penetration-test">A vulnerability scan is not a penetration test</h2>
@@ -106,13 +118,28 @@
       <li><strong>Your API.</strong> Often where authorisation logic actually lives, and frequently weaker than the interface in front of it.</li>
       <li><strong>Your cloud configuration.</strong> A review of IAM roles, storage permissions and network exposure. Cheap relative to what it catches.</li>
     </ul>
-    <p>What you usually do not need at this stage: physical testing, social engineering, or a full red team exercise. They are legitimate services, they cost considerably more, and no startup auditor is expecting them.</p>
+    <p>What you usually do not need at this stage: physical testing, social engineering, or a full red team exercise. They are legitimate services, but they add cost and are rarely expected for a first SOC 2.</p>
     <p>Insist on <strong>authenticated, multi-tenant testing</strong>. A cheap unauthenticated scan of your marketing site technically produces a report with the words &ldquo;penetration test&rdquo; on it, and proves nothing about the product holding your customers' data.</p>
 
     <h2 id="when-to-run-it">When to run it</h2>
-    <p>Run the test <strong>before</strong> your observation window opens, not during it, and certainly not after.</p>
-    <p>The reason is remediation. A test almost always produces findings. If the test runs inside the observation window, the window now contains a period where a known vulnerability existed and was not yet fixed &mdash; which the auditor must consider. If the test runs before, you fix the findings first and the window contains only the remediated state.</p>
-    <p>The sequence that works: run the test, remediate, obtain a retest or a written confirmation that findings were resolved, then open the observation window. Build roughly six to eight weeks into your timeline for that loop, because scheduling a reputable firm takes longer than founders expect.</p>
+    <p>For a first audit, run the test <strong>before your observation window opens</strong> if you can. A test usually produces findings, and fixing them first means the window starts from a cleaner position.</p>
+    <p>The sequence that works: run the test, fix the findings, get a retest or written confirmation that they are closed, then open the window. Allow roughly six to eight weeks, because good firms are often booked ahead.</p>
+    <p>After the first year, windows usually run for twelve months, so an annual test will fall inside one. <strong>That is normal, and a finding inside the window is not automatically an exception.</strong> What the auditor looks at is whether you handled it the way your own policy says: rated it, assigned it, and fixed it within your stated deadline. Trouble starts when a policy promises critical fixes in seven days and the ticket closed in forty.</p>
+    <p>Two checks before you book:</p>
+    <ul>
+      <li><strong>Ask how recent the test must be.</strong> If your controls say you test annually, the auditor will look for a test that supports that claim for the period. One completed shortly before a short first window is often accepted, but confirm it.</li>
+      <li><strong>Do not leave it to the last month.</strong> You need time inside the period to show the fixes, not just the findings.</li>
+    </ul>
+
+    <h2 id="what-to-settle-before-testing-starts">What to settle before testing starts</h2>
+    <p>A penetration test is an authorised attack on a live company. Put four things in writing first.</p>
+    <ul>
+      <li><strong>Permission and scope.</strong> The domains, APIs and accounts that may be tested, signed by somebody with authority to allow it.</li>
+      <li><strong>Your hosting provider's rules.</strong> As of January 2027, AWS lets you test a listed set of services without prior approval, Google Cloud does not require you to contact it first, and Microsoft allows testing of your own Azure assets under its rules of engagement. AWS and Microsoft prohibit denial-of-service testing. Read the current <a href="https://aws.amazon.com/security/penetration-testing/" rel="noopener">AWS</a>, <a href="https://support.google.com/cloud/answer/6262505" rel="noopener">Google Cloud</a> or <a href="https://www.microsoft.com/en-us/msrc/pentest-rules-of-engagement" rel="noopener">Microsoft</a> policy before you start, and ask any other host for theirs.</li>
+      <li><strong>Environment and data.</strong> A staging copy that matches production is safer. If you test production, use test tenants so that nobody reads real customer data.</li>
+      <li><strong>Who to call.</strong> A named contact on each side, for when something breaks or a critical finding cannot wait for the report.</li>
+    </ul>
+
 
     <h2 id="what-the-auditor-wants-in-the-file">What the auditor wants in the file</h2>
     <p>Not the raw technical report, usually. What goes into evidence is:</p>
@@ -135,24 +162,29 @@
       <li><strong>Is a retest included?</strong> Frequently billed separately, and you need it to close findings before your observation window opens.</li>
       <li><strong>Will you produce a shareable summary?</strong> You will need one for customers who ask, and you do not want to be redacting the technical report yourself.</li>
     </ul>
-    <p>Give every firm the identical scope statement when you ask for a quote. Otherwise the cheapest number will simply be the narrowest test, and you will not find that out until the report arrives.
+    <p>Give every firm the identical scope statement when you ask for a quote. Otherwise the cheapest number will simply be the narrowest test, and you will not find that out until the report arrives.</p>
 
     <h2 id="what-it-costs-honestly">What it costs, honestly</h2>
-    <p>Prices vary enormously for what is nominally the same service, and the variation is not mostly about quality &mdash; it is about scope, firm size, and how much manual effort is actually spent.</p>
-    <p>What moves the number: how many applications and APIs are in scope, whether testing is authenticated and multi-tenant, whether a retest is included, and whether you need the report by a specific date. What to check before signing: that a retest is included rather than billed separately, that you receive a shareable summary as well as the technical report, and that the testers are named humans rather than a rebranded scanner subscription.</p>
+    <p>For a small SaaS product, plan for <strong>$4,000 to $15,000</strong>, the same range as our <a href="/blog/soc-2-cost-for-startups">SOC 2 cost guide</a>. Several applications, a large API or a full cloud review can take a quote well beyond that.</p>
+    <p>What moves the number: how many applications and APIs are in scope, how many user roles are tested, how much of the work is manual, whether a retest is included, and how soon you need the report. Be wary of a price far below the others. It often means an automated scan with a cover page.</p>
     <p>Get three quotes with an identical scope statement, or you will be comparing numbers that describe different work.</p>
+
 
 <h2 id="questions-people-ask">Questions people ask</h2>
 <h3 id="does-soc-2-require-a-penetration-test">Does SOC 2 require a penetration test?</h3>
-<p>Not literally. The Trust Services Criteria never name a penetration test, so nothing in the standard obliges you to buy one. In practice most auditors expect independent testing as evidence for the criteria covering vulnerability management, and most enterprise customers ask for the report during security review. Ask your auditor directly and get their answer in writing before you budget.</p>
+<p>No. None of the Trust Services Criteria requires one. The AICPA's points of focus for CC4.1 mention penetration testing as one example of how to evaluate controls, but points of focus are guidance rather than requirements. In practice many auditors expect independent testing and enterprise customers often ask for the report, so get your auditor's answer in writing before you budget.</p>
 <h3 id="how-often-do-you-need-a-penetration-test-for-soc-2">How often do you need a penetration test for SOC 2?</h3>
-<p>Annually is the common expectation, and it is what most enterprise security questionnaires ask for. Many companies also test after a significant architectural change, since a new authorisation model or a migration can introduce exactly the class of flaw a test is good at finding.</p>
+<p>Once a year is the common expectation, and it is what enterprise security questionnaires usually ask about. SOC 2 itself sets no frequency, but if your own policy says annual, the auditor can hold you to it. Many companies also test after a major change, such as a new authorisation model or a migration.</p>
 <h3 id="is-a-vulnerability-scan-enough-instead-of-a-penetration-test">Is a vulnerability scan enough instead of a penetration test?</h3>
 <p>Sometimes for the auditor, rarely for the customer. A scan is automated pattern matching against known issues; a penetration test is a person attempting to chain weaknesses into real access. Some auditors accept documented scanning plus a remediation process for a small scope, but enterprise questionnaires usually ask specifically for independent testing, and attaching a scan report in its place damages your credibility.</p>
 <h3 id="when-should-the-penetration-test-happen-relative-to-the-audit">When should the penetration test happen relative to the audit?</h3>
-<p>Before the observation window opens. A test almost always produces findings, and if it runs inside the window then the window contains a period where a known vulnerability was unremediated. Test first, fix the findings, obtain a retest or closure confirmation, then start the window. Allow six to eight weeks, because booking a reputable firm takes longer than expected.</p>
+<p>For a first audit, before the observation window opens, so you can fix the findings first. Allow six to eight weeks for booking, testing, fixes and a retest. In later years the window usually covers twelve months, so the test will fall inside it. That is fine as long as findings are fixed within the deadlines in your own policy.</p>
 <h3 id="do-i-have-to-give-customers-the-full-penetration-test-report">Do I have to give customers the full penetration test report?</h3>
 <p>No, and you generally should not. The full technical report is effectively a map of your weaknesses. Most testing firms produce an executive summary intended for sharing; offer that under NDA and keep the detailed version internal. Reviewers understand and expect this, provided you say so rather than simply not responding.</p>
+<h3 id="will-we-fail-soc-2-without-a-penetration-test">Will we fail SOC 2 without a penetration test?</h3>
+<p>Not automatically. An auditor gives an opinion on whether your controls meet the criteria, and other evidence, such as regular vulnerability scans, documented fixes and another periodic assessment, can support the same criteria. The risk is finding out late that your auditor expected a test, or having a policy that promises one you never ran.</p>
+<h3 id="do-we-need-permission-from-aws-google-cloud-or-azure-to-run-a-penetration-test">Do we need permission from AWS, Google Cloud or Azure to run a penetration test?</h3>
+<p>Usually not for your own resources, within each provider's rules. AWS allows testing of a listed set of services without prior approval, Google Cloud does not require you to contact it, and Microsoft allows testing of your own Azure assets under its rules of engagement. AWS and Microsoft prohibit denial-of-service testing. Check the current policy before each test.</p>
 
     <div class="callout">
       <p><strong>See this against your own company.</strong> SOC2Starter turns 19 questions
@@ -168,6 +200,7 @@
       <li><a href="/blog/soc-2-evidence-checklist">What evidence a SOC 2 auditor actually asks for</a></li>
       <li><a href="/blog/soc-2-security-questionnaire">How to answer an enterprise security questionnaire</a></li>
       <li><a href="/blog/soc-2-cost-for-startups">What SOC 2 really costs a startup</a></li>
+      <li><a href="/blog/soc-2-choosing-an-auditor">How to choose a SOC 2 auditor</a></li>
       </ul>
     </div>
   </div>
@@ -297,13 +330,13 @@
       "@id": "https://soc-2-compliance.vercel.app/blog/soc-2-penetration-test#webpage",
       "url": "https://soc-2-compliance.vercel.app/blog/soc-2-penetration-test",
       "name": "Do You Need a Penetration Test for SOC 2?",
-      "description": "SOC 2 never names a penetration test, yet most auditors expect one. What that contradiction means in practice, what scope to buy, when to run it, and what it costs.",
+      "description": "No SOC 2 criterion requires a penetration test, but many auditors and customers expect one. What the AICPA text says, what scope to buy, when to test, and the cost.",
       "isPartOf": {
         "@id": "https://soc-2-compliance.vercel.app/#website"
       },
       "inLanguage": "en",
       "datePublished": "2026-10-17",
-      "dateModified": "2026-10-17",
+      "dateModified": "2027-01-02",
       "primaryImageOfPage": {
         "@id": "https://soc-2-compliance.vercel.app/#logo"
       },
@@ -339,10 +372,10 @@
       "@type": "BlogPosting",
       "@id": "https://soc-2-compliance.vercel.app/blog/soc-2-penetration-test#post",
       "headline": "Do You Need a Penetration Test for SOC 2?",
-      "description": "SOC 2 never names a penetration test, yet most auditors expect one. What that contradiction means in practice, what scope to buy, when to run it, and what it costs.",
+      "description": "No SOC 2 criterion requires a penetration test, but many auditors and customers expect one. What the AICPA text says, what scope to buy, when to test, and the cost.",
       "url": "https://soc-2-compliance.vercel.app/blog/soc-2-penetration-test",
       "datePublished": "2026-10-17",
-      "dateModified": "2026-10-17",
+      "dateModified": "2027-01-02",
       "author": {
         "@id": "https://soc-2-compliance.vercel.app/#deepak"
       },
@@ -355,8 +388,8 @@
       "image": "https://soc-2-compliance.vercel.app/assets/og-image.png",
       "inLanguage": "en",
       "articleSection": "Evidence",
-      "wordCount": 1263,
-      "timeRequired": "PT8M"
+      "wordCount": 2239,
+      "timeRequired": "PT10M"
     },
     {
       "@type": "FAQPage",
@@ -367,7 +400,7 @@
           "name": "Does SOC 2 require a penetration test?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Not literally. The Trust Services Criteria never name a penetration test, so nothing in the standard obliges you to buy one. In practice most auditors expect independent testing as evidence for the criteria covering vulnerability management, and most enterprise customers ask for the report during security review. Ask your auditor directly and get their answer in writing before you budget."
+            "text": "No. None of the Trust Services Criteria requires one. The AICPA's points of focus for CC4.1 mention penetration testing as one example of how to evaluate controls, but points of focus are guidance rather than requirements. In practice many auditors expect independent testing and enterprise customers often ask for the report, so get your auditor's answer in writing before you budget."
           }
         },
         {
@@ -375,7 +408,7 @@
           "name": "How often do you need a penetration test for SOC 2?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Annually is the common expectation, and it is what most enterprise security questionnaires ask for. Many companies also test after a significant architectural change, since a new authorisation model or a migration can introduce exactly the class of flaw a test is good at finding."
+            "text": "Once a year is the common expectation, and it is what enterprise security questionnaires usually ask about. SOC 2 itself sets no frequency, but if your own policy says annual, the auditor can hold you to it. Many companies also test after a major change, such as a new authorisation model or a migration."
           }
         },
         {
@@ -391,7 +424,7 @@
           "name": "When should the penetration test happen relative to the audit?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Before the observation window opens. A test almost always produces findings, and if it runs inside the window then the window contains a period where a known vulnerability was unremediated. Test first, fix the findings, obtain a retest or closure confirmation, then start the window. Allow six to eight weeks, because booking a reputable firm takes longer than expected."
+            "text": "For a first audit, before the observation window opens, so you can fix the findings first. Allow six to eight weeks for booking, testing, fixes and a retest. In later years the window usually covers twelve months, so the test will fall inside it. That is fine as long as findings are fixed within the deadlines in your own policy."
           }
         },
         {
@@ -400,6 +433,22 @@
           "acceptedAnswer": {
             "@type": "Answer",
             "text": "No, and you generally should not. The full technical report is effectively a map of your weaknesses. Most testing firms produce an executive summary intended for sharing; offer that under NDA and keep the detailed version internal. Reviewers understand and expect this, provided you say so rather than simply not responding."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Will we fail SOC 2 without a penetration test?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Not automatically. An auditor gives an opinion on whether your controls meet the criteria, and other evidence, such as regular vulnerability scans, documented fixes and another periodic assessment, can support the same criteria. The risk is finding out late that your auditor expected a test, or having a policy that promises one you never ran."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Do we need permission from AWS, Google Cloud or Azure to run a penetration test?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Usually not for your own resources, within each provider's rules. AWS allows testing of a listed set of services without prior approval, Google Cloud does not require you to contact it, and Microsoft allows testing of your own Azure assets under its rules of engagement. AWS and Microsoft prohibit denial-of-service testing. Check the current policy before each test."
           }
         }
       ]
